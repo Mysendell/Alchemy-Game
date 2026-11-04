@@ -21,7 +21,6 @@ public class Terminal implements ITerminal{
         System.out.print(texto);
     }
 
-    @Override
     public String lerEntrada() {
         return scanner.nextLine();
     }

@@ -33,7 +33,7 @@ public class Main {
     }
 
     private static void ir(Comando comando) {
-        terminal.imprimirTexto(comando.getComandoPrincipal().toString());
-        terminal.imprimirTexto(comando.getModificador());
+        terminal.imprimirTexto(comando.getComandoPrincipal().toString()+"\n");
+        terminal.imprimirTexto(comando.getParametros()+"\n");
     }
 }
