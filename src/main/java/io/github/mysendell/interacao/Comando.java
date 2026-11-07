@@ -16,4 +16,8 @@ public class Comando {
     public String getParametros() {
         return parametros;
     }
+
+    public boolean executar(){ // TODO criar classe Resultado
+        return comandoPrincipal.executar(parametros);
+    }
 }
