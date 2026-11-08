@@ -13,6 +13,13 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
@@ -21,7 +28,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.4</version>
                 <configuration>
-                    <mainClass>io.github.mysendell.gui.Main</mainClass>
+                    <mainClass>io.github.mysendell.Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>

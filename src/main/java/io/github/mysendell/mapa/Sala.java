@@ -1,0 +1,65 @@
+package io.github.mysendell.mapa;
+
+import io.github.mysendell.item.Inventario;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Sala implements ILocal {
+    private String nome, descricao, codigo;
+    private final Map<String, Sala> saidas;
+    private final Inventario inventario;
+
+    public Sala(@NonNull String nome, @NonNull String descricao, String codigo) {
+        this.nome = nome;
+        this.descricao = descricao;
+        this.codigo = codigo;
+        saidas = new HashMap<>();
+        inventario = new Inventario();
+    }
+
+    public void adicionarSaida(@NonNull String direcao, @Nullable Sala sala){
+        saidas.put(direcao, sala);
+    }
+
+    @Override
+    public ILocal getSaida(@NonNull String direcao){
+        return saidas.get(direcao);
+    }
+
+    @Override
+    public boolean estaAberta(){
+        return true;
+    }
+
+    @Override
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public Map<String, Sala> getSaidas() {
+        return saidas;
+    }
+
+    public Inventario getInventario() {
+        return inventario;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+}
