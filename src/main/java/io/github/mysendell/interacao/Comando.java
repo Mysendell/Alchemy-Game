@@ -17,7 +17,7 @@ public class Comando {
         return parametros;
     }
 
-    public boolean executar(){ // TODO criar classe Resultado
+    public Resultado executar(){
         return comandoPrincipal.executar(parametros);
     }
 }

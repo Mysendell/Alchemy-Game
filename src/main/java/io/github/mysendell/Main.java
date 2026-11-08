@@ -1,9 +1,6 @@
 package io.github.mysendell;
 
-import io.github.mysendell.interacao.Comando;
-import io.github.mysendell.interacao.ITerminal;
-import io.github.mysendell.interacao.Leitor;
-import io.github.mysendell.interacao.Terminal;
+import io.github.mysendell.interacao.*;
 import io.github.mysendell.item.Inventario;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
@@ -26,18 +23,24 @@ public class Main {
         boolean saindo = false;
 
         while(!saindo) {
-            terminal.imprimirTexto(">");
+            terminal.imprimirTexto("> ");
             Comando comando = leitor.proximoComando();
-            saindo = processarComando(comando);
+            Resultado resultado = processarComando(comando);
+            saindo = resultado.estaSaindo();
+            terminal.imprimirTexto(resultado.getMensagem() + "\n");
+
         }
     }
 
-    private static boolean processarComando(Comando comando){
+    private static Resultado processarComando(Comando comando){
         return comando.executar();
     }
 
-    private static void ir(Comando comando) {
-        terminal.imprimirTexto(comando.getComandoPrincipal().toString()+"\n");
-        terminal.imprimirTexto(comando.getParametros()+"\n");
+    public static Jogador getJogador(){
+        return jogador;
+    }
+
+    public static Mapa getMapa() {
+        return mapa;
     }
 }

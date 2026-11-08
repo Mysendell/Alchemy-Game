@@ -12,9 +12,10 @@ public class Sala implements ILocal {
     private final Map<String, Sala> saidas;
     private final Inventario inventario;
 
-    public Sala(@NonNull String nome, @NonNull String descricao) {
+    public Sala(@NonNull String nome, @NonNull String descricao, String codigo) {
         this.nome = nome;
         this.descricao = descricao;
+        this.codigo = codigo;
         saidas = new HashMap<>();
         inventario = new Inventario();
     }

@@ -10,6 +10,6 @@ public class Leitor {
     public Comando proximoComando(){
         String[] entrada = terminal.lerEntrada().trim().toUpperCase().split("\\s+", 2);
 
-        return new Comando(ComandosValidos.valueOf(entrada[0]), entrada[1]);
+        return new Comando(ComandosValidos.valueOf(entrada[0]), entrada.length > 1 ? entrada[1] : null);
     }
 }
