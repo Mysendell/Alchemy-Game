@@ -1,7 +1,7 @@
 package io.github.mysendell.interacao;
 
 public class Resultado {
-    private final String mensagem; // TODO trad
+    private final String mensagem;
     private final boolean saindo, sucesso;
 
     public Resultado(String mensagem, boolean saindo, boolean sucesso) {
@@ -18,7 +18,7 @@ public class Resultado {
         return saindo;
     }
 
-    public boolean sucediu() { // TODO rename this
+    public boolean sucediu() {
         return sucesso;
     }
 }

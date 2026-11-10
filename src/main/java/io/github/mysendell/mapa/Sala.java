@@ -8,7 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Sala implements ILocal {
-    private String nome, descricao, codigo;
+    private String nome, descricao;
+    private final String codigo;
     private final Map<String, Sala> saidas;
     private final Inventario inventario;
 

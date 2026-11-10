@@ -6,10 +6,15 @@ import io.github.mysendell.mapa.ILocal;
 
 public enum ComandosValidos {
     IR((parametros) -> {
-        parametros = parametros.trim().toUpperCase(); // TODO trad
+        Direcoes direcao = Main.getLinguagem().getDirecao(parametros);
+        String direcaoString;
+        if(direcao != null)
+            direcaoString = direcao.toString();
+        else
+            direcaoString = parametros;
 
         Jogador jogador = Main.getJogador();
-        ILocal novoLocal = jogador.getLocalAtual().getSaida(parametros);
+        ILocal novoLocal = jogador.getLocalAtual().getSaida(direcaoString);
 
         if(novoLocal == null)
             return new Resultado("Saida não existe", false, false);
@@ -21,9 +26,7 @@ public enum ComandosValidos {
         return new Resultado("Movido com sucesso", false, true);
     }),
 
-    OBSERVAR((parametros) -> {
-        return new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true);
-    });
+    OBSERVAR((parametros) -> new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true));
 
     private final ComandoFuncao funcao;
 

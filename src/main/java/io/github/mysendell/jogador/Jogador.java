@@ -4,7 +4,7 @@ import io.github.mysendell.item.Inventario;
 import io.github.mysendell.mapa.ILocal;
 
 public class Jogador {
-    private Inventario mochila;
+    private final Inventario mochila;
     private String nome;
     private ILocal localAtual;
 
