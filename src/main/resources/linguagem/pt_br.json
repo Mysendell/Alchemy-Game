@@ -1,12 +1,21 @@
 {
   "comandos": {
-    "ir": "comando.ir"
+    "ir": "comando.ir",
+    "observar": "comando.observar"
   },
   "direcoes": {
-    "norte": "direcao.norte"
+    "norte": "direcao.norte",
+    "sul": "direcao.sul"
   },
   "texto": {
     "misc.teste1": "Marco",
-    "misc.teste2": "Polo"
+    "misc.teste2": "Polo",
+    "resultado.ir.sucesso": "Movido com sucesso",
+    "resultado.ir.saidaFalha": "Saida não existe",
+    "resultado.ir.saidaFechada": "Saida não esta aberta",
+    "salas.SalaA": "Sala A",
+    "salas.SalaADesc": "Esta sala contem um A",
+    "salas.SalaB": "Sala B",
+    "salas.SalaBDesc": "Esta sala contem um B"
   }
 }

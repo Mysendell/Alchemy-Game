@@ -10,7 +10,7 @@ import java.util.Map;
 public class Sala implements ILocal {
     private String nome, descricao;
     private final String codigo;
-    private final Map<String, Sala> saidas;
+    private final Map<String, ILocal> saidas;
     private final Inventario inventario;
 
     public Sala(@NonNull String nome, @NonNull String descricao, String codigo) {
@@ -20,8 +20,13 @@ public class Sala implements ILocal {
         saidas = new HashMap<>();
         inventario = new Inventario();
     }
+    public Sala(){
+        codigo = null;
+        saidas = new HashMap<>();
+        inventario = new Inventario();
+    }
 
-    public void adicionarSaida(@NonNull String direcao, @Nullable Sala sala){
+    public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
     }
 
@@ -48,7 +53,7 @@ public class Sala implements ILocal {
         return descricao;
     }
 
-    public Map<String, Sala> getSaidas() {
+    public Map<String, ILocal> getSaidas() {
         return saidas;
     }
 

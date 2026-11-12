@@ -27,7 +27,13 @@ public class Main {
             terminal.imprimirTexto("Linguagem nao encontrada");
             return; // Todo tratar esse erro
         }
-        mapa = new Mapa();
+
+        try {
+            mapa = new Mapa("mapaBase");
+        } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Mapa nao encontrada");
+            return; // Todo tratar esse erro
+        }
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 

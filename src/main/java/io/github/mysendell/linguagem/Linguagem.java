@@ -37,8 +37,7 @@ public class Linguagem {
     private TypeToken<Map<String, String>> textosMapType = new TypeToken<>() {};
 
     public Linguagem(String codigoLinguagem) throws FileNotFoundException {
-        JsonReader reader = null;
-        reader = new JsonReader(new FileReader(basePath.resolve( "linguagem/"+codigoLinguagem + ".json").toString()));
+        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "linguagem/"+codigoLinguagem + ".json").toString()));
         JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
         Gson gson = new Gson();
         comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
@@ -54,7 +53,7 @@ public class Linguagem {
     }
 
     public @NonNull String getTextoFormatado(@NonNull String texto){
-        Pattern pattern = Pattern.compile("!\\{\\w*}!");
+        Pattern pattern = Pattern.compile("!\\{[\\w.]*}!");
         Matcher matcher = pattern.matcher(texto);
         if(!matcher.find())
             return texto;
@@ -83,7 +82,7 @@ public class Linguagem {
     }
 
     public @Nullable String getTexto(@NonNull String chave){
-        return textosMap.get(tratarChave(chave));
+        return textosMap.get(chave);
     }
 
     public @NonNull String getTextoTratado(@NonNull String chave){
