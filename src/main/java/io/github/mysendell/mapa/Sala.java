@@ -7,6 +7,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Representa uma sala no jogo, salas estão sempre abertas e possuem um inventário
+ * @see io.github.mysendell.mapa.ILocal
+ */
 public class Sala implements ILocal {
     private String nome, descricao;
     private final String codigo;
@@ -20,6 +24,8 @@ public class Sala implements ILocal {
         saidas = new HashMap<>();
         inventario = new Inventario();
     }
+
+    // Construtor sem parametros para uso com Json
     public Sala(){
         codigo = null;
         saidas = new HashMap<>();

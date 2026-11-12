@@ -5,16 +5,29 @@ import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Representa um inventario, armazenado em uma {@code Map<String, Item>}
+ * <br>
+ * Pode conter um limite de peso, ou ser ilimitado
+ * @see Item
+ */
 public class Inventario {
     private Double pesoAtual, pesoMaximo;
     private final Map<String, Item> itens;
 
+    /**
+     * Instancia um inventário com limite de peso
+     * @param pesoMaximo o peso máximo
+     */
     public Inventario(Double pesoMaximo) {
         this.pesoMaximo = pesoMaximo;
         pesoAtual = 0.0;
         itens = new HashMap<>();
     }
 
+    /**
+     * Instancia um inventário sem limite de peso
+     */
     public Inventario() {
         this.pesoMaximo = null;
         pesoAtual = 0.0;

@@ -5,6 +5,9 @@ import io.github.mysendell.Main;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.ILocal;
 
+/**
+ * Representa um comando executável
+ */
 public enum ComandosValidos {
     @SerializedName("comando.ir")
     IR((parametros) -> {
@@ -26,6 +29,10 @@ public enum ComandosValidos {
     @SerializedName("comando.observar")
     OBSERVAR((parametros) -> new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true));
 
+    /**
+     * Variável do tipo {@code ComandoFuncao} que contém a funcionalidade do comando
+     * @see ComandoFuncao
+     */
     private final ComandoFuncao funcao;
 
     ComandosValidos(ComandoFuncao funcao){

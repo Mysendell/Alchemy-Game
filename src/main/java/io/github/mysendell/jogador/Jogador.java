@@ -3,6 +3,9 @@ package io.github.mysendell.jogador;
 import io.github.mysendell.item.Inventario;
 import io.github.mysendell.mapa.ILocal;
 
+/**
+ * Representa o jogador
+ */
 public class Jogador {
     private final Inventario mochila;
     private String nome;

@@ -47,7 +47,7 @@ public class Main {
             Comando comando = leitor.proximoComando(linguagem);
             Resultado resultado = processarComando(comando);
             saindo = resultado.estaSaindo();
-            terminal.imprimirTexto(linguagem.getTexto(resultado.getMensagem()) + "\n");
+            terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
 
         }
     }
