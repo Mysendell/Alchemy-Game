@@ -26,7 +26,7 @@ public class Sala implements ILocal {
     }
 
     @Override
-    public ILocal getSaida(@NonNull String direcao){
+    public ILocal getSaida(@Nullable String direcao){
         return saidas.get(direcao);
     }
 
@@ -56,11 +56,11 @@ public class Sala implements ILocal {
         return inventario;
     }
 
-    public void setNome(String nome) {
+    public void setNome(@NonNull String nome) {
         this.nome = nome;
     }
 
-    public void setDescricao(String descricao) {
+    public void setDescricao(@NonNull String descricao) {
         this.descricao = descricao;
     }
 }

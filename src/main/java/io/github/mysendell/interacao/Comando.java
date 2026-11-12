@@ -16,7 +16,7 @@ public class Comando {
         return comandoPrincipal;
     }
 
-    public String getParametros() {
+    public @Nullable String getParametros() {
         return parametros;
     }
 

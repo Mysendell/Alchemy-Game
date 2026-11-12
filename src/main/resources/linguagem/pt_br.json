@@ -1,11 +1,12 @@
 {
   "comandos": {
-
+    "ir": "comando.ir"
   },
   "direcoes": {
-
+    "norte": "direcao.norte"
   },
-  "outros": {
-
+  "texto": {
+    "misc.teste1": "Marco",
+    "misc.teste2": "Polo"
   }
 }

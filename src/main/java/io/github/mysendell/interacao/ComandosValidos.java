@@ -1,20 +1,17 @@
 package io.github.mysendell.interacao;
 
+import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.ILocal;
 
 public enum ComandosValidos {
+    @SerializedName("comando.ir")
     IR((parametros) -> {
-        Direcoes direcao = Main.getLinguagem().getDirecao(parametros);
-        String direcaoString;
-        if(direcao != null)
-            direcaoString = direcao.toString();
-        else
-            direcaoString = parametros;
+        String direcao = Main.getLinguagem().getDirecao(parametros);
 
         Jogador jogador = Main.getJogador();
-        ILocal novoLocal = jogador.getLocalAtual().getSaida(direcaoString);
+        ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
 
         if(novoLocal == null)
             return new Resultado("Saida não existe", false, false);
