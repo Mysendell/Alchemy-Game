@@ -10,6 +10,9 @@ public enum ComandosValidos {
     IR((parametros) -> {
         String direcao = Main.getLinguagem().getDirecao(parametros);
 
+        if(direcao == null)
+            return new Resultado("resultado.ir.saidaFalha", false, false);
+
         Jogador jogador = Main.getJogador();
         ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
 
