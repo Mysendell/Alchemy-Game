@@ -1,29 +1,33 @@
 package io.github.mysendell.interacao;
 
+import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.ILocal;
 
 public enum ComandosValidos {
+    @SerializedName("comando.ir")
     IR((parametros) -> {
-        parametros = parametros.trim().toUpperCase(); // TODO trad
+        String direcao = Main.getLinguagem().getDirecao(parametros);
+
+        if(direcao == null)
+            return new Resultado("resultado.ir.saidaFalha", false, false);
 
         Jogador jogador = Main.getJogador();
-        ILocal novoLocal = jogador.getLocalAtual().getSaida(parametros);
+        ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
 
         if(novoLocal == null)
-            return new Resultado("Saida não existe", false, false);
+            return new Resultado("resultado.ir.saidaFalha", false, false);
         if(!novoLocal.estaAberta())
-            return new Resultado("Saida não esta aberta", false, false);
+            return new Resultado("resultado.ir.saidaFechada", false, false);
 
         Main.getMapa().moverJogador(jogador, novoLocal);
 
-        return new Resultado("Movido com sucesso", false, true);
+        return new Resultado("resultado.ir.sucesso", false, true);
     }),
 
-    OBSERVAR((parametros) -> {
-        return new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true);
-    });
+    @SerializedName("comando.observar")
+    OBSERVAR((parametros) -> new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true));
 
     private final ComandoFuncao funcao;
 

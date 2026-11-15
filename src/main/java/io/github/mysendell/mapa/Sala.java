@@ -8,8 +8,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Sala implements ILocal {
-    private String nome, descricao, codigo;
-    private final Map<String, Sala> saidas;
+    private String nome, descricao;
+    private final String codigo;
+    private final Map<String, ILocal> saidas;
     private final Inventario inventario;
 
     public Sala(@NonNull String nome, @NonNull String descricao, String codigo) {
@@ -19,13 +20,18 @@ public class Sala implements ILocal {
         saidas = new HashMap<>();
         inventario = new Inventario();
     }
+    public Sala(){
+        codigo = null;
+        saidas = new HashMap<>();
+        inventario = new Inventario();
+    }
 
-    public void adicionarSaida(@NonNull String direcao, @Nullable Sala sala){
+    public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
     }
 
     @Override
-    public ILocal getSaida(@NonNull String direcao){
+    public ILocal getSaida(@Nullable String direcao){
         return saidas.get(direcao);
     }
 
@@ -47,7 +53,7 @@ public class Sala implements ILocal {
         return descricao;
     }
 
-    public Map<String, Sala> getSaidas() {
+    public Map<String, ILocal> getSaidas() {
         return saidas;
     }
 
@@ -55,11 +61,11 @@ public class Sala implements ILocal {
         return inventario;
     }
 
-    public void setNome(String nome) {
+    public void setNome(@NonNull String nome) {
         this.nome = nome;
     }
 
-    public void setDescricao(String descricao) {
+    public void setDescricao(@NonNull String descricao) {
         this.descricao = descricao;
     }
 }

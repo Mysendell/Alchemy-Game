@@ -1,16 +1,13 @@
 package io.github.mysendell.item;
 
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
 
 public class Inventario {
     private Double pesoAtual, pesoMaximo;
-    private Map<String, Item> itens;
+    private final Map<String, Item> itens;
 
     public Inventario(Double pesoMaximo) {
         this.pesoMaximo = pesoMaximo;

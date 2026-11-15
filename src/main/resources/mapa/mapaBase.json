@@ -1,0 +1,36 @@
+{
+  "salas": [
+    {
+      "codigo": "SalaA",
+      "descricao": "salas.SalaADesc",
+      "nome": "salas.SalaA",
+      "tipo": 1,
+      "items": [
+
+      ]
+    },
+    {
+      "codigo": "SalaB",
+      "descricao": "salas.SalaBDesc",
+      "nome": "salas.SalaB",
+      "tipo": 1,
+      "items": [
+      ]
+    }
+  ],
+
+  "transicoes": {
+    "SalaA": [
+      {
+        "direcao": "direcao.norte",
+        "para": "SalaB"
+      }],
+    "SalaB": [
+      {
+        "direcao": "direcao.sul",
+        "para": "SalaA"
+      }]
+  },
+
+  "inicio": "SalaA"
+}
