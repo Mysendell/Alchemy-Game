@@ -1,6 +1,7 @@
 package io.github.mysendell;
 
 import io.github.mysendell.interacao.*;
+import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.Mapa;
@@ -14,6 +15,7 @@ public class Main {
     private static ITerminal terminal;
     private static Leitor leitor;
     private static Mapa mapa;
+    private static ItemControlador itemControlador;
     private static Jogador jogador;
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
@@ -29,10 +31,17 @@ public class Main {
         }
 
         try {
-            mapa = new Mapa("mapaBase");
+            itemControlador = new ItemControlador("itensBase");
+        } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Itens nao encontrados");
+            return;
+        }
+
+        try {
+            mapa = new Mapa("mapaBase", itemControlador);
         } catch (FileNotFoundException e) {
             terminal.imprimirTexto("Mapa nao encontrada");
-            return; // Todo tratar esse erro
+            return;
         }
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
@@ -49,7 +58,7 @@ public class Main {
 
     private static boolean processarComando(Comando comando){
         Resultado resultado = comando.executar(jogador, mapa);
-        terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
+        terminal.imprimirTexto(linguagem.getTextoFormatado(resultado.getMensagem()) + "\n");
         return resultado.estaSaindo();
     }
 

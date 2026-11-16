@@ -1,0 +1,16 @@
+[
+  {
+    "codigo": "chavePrateada",
+    "nome": "itens.chavePrateada",
+    "descricao": "itens.chavePrateada.desc",
+    "peso": 0.01,
+    "requerimentos": [0]
+  },
+  {
+    "codigo": "chaveDourada",
+    "nome": "itens.chaveDourada",
+    "descricao": "itens.chaveDourada.desc",
+    "peso": 0.02,
+    "requerimentos": [0]
+  }
+]

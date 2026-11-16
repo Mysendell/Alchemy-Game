@@ -72,8 +72,12 @@ public class Linguagem {
     public @NonNull String getTextoFormatado(@NonNull String texto){
         Pattern pattern = Pattern.compile("!\\{[\\w.]*}!");
         Matcher matcher = pattern.matcher(texto);
-        if(!matcher.find())
-            return texto;
+        if(!matcher.find()) {
+            String resultado = getTexto(texto);
+            if(resultado == null)
+                return texto;
+            return resultado;
+        }
 
         StringBuilder resultado = new StringBuilder();
         int ultimoIndex = 0;
@@ -118,11 +122,13 @@ public class Linguagem {
      * @return o texto traduzido, ou {@code DESCONHECIDO} caso ele não exista
      */
     public @NonNull String getTextoTratado(@NonNull String chave){
-        String resultado = getTexto(tratarChave(chave));
+        String resultado = getTexto(chave);
         if(resultado == null) {
             resultado = textosMap.get(DESCONHECIDO);
             if (resultado == null)
-                resultado = "Error, texto desconhecido!";
+                resultado = "Error, texto desconhecido! "  + chave;
+            else
+                resultado += "| " + chave;
         }
         return resultado;
     }

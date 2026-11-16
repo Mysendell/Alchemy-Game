@@ -59,7 +59,7 @@ public class Inventario {
     public String toString(){
         StringBuilder descricao = new StringBuilder();
         for(Item item : itens.values()){
-            descricao.append("\t").append(item.descricaoCompleta()).append("\n");
+            descricao.append("\t").append(item.descricaoCompleta());
         }
         return descricao.toString();
     }

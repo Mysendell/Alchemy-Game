@@ -32,10 +32,12 @@ public class Sala implements ILocal {
         inventario = new Inventario();
     }
 
+    @Override
     public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
     }
 
+    @Override
     public String descricaoCompleta(){
         String descricaoCompleta =  "!{" + nome + "}!\n" + "!{" + descricao + "}!\n";
         if(!inventario.vazio())

@@ -14,5 +14,6 @@ public interface ILocal {
     boolean estaAberta();
     String getDescricao();
     String getCodigo();
+    String descricaoCompleta();
     String getNome();
 }

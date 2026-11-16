@@ -2,6 +2,8 @@ package io.github.mysendell.mapa;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
+import io.github.mysendell.item.Item;
+import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
 import org.jspecify.annotations.NonNull;
 
@@ -29,13 +31,14 @@ public class Mapa {
     private final String transicoesKey = "transicoes";
     private final String direcaoKey = "direcao";
     private final String paraKey = "para";
+    private final String itensKey = "itens";
 
 
-    public Mapa() throws FileNotFoundException {
-        inicializarMapa("mapaBase");
+    public Mapa(ItemControlador itemControlador) throws FileNotFoundException {
+        inicializarMapa("mapaBase", itemControlador);
     }
-    public Mapa(String mapaString) throws FileNotFoundException {
-        inicializarMapa(mapaString);
+    public Mapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException {
+        inicializarMapa(mapaString, itemControlador);
     }
 
     /**
@@ -43,7 +46,7 @@ public class Mapa {
      * @param mapaString o nome do arquivo a ser carregado
      * @throws FileNotFoundException caso o arquivo não exista
      */
-    private void inicializarMapa(String mapaString) throws FileNotFoundException {
+    private void inicializarMapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException {
         JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
         JsonObject mapaJson = JsonParser.parseReader(reader).getAsJsonObject();
         JsonArray locaisJson = mapaJson.getAsJsonArray(salasKey);
@@ -51,11 +54,15 @@ public class Mapa {
 
         // Instancia as salas
         for(JsonElement localJEl : locaisJson){
-            JsonObject LocalJObj = localJEl.getAsJsonObject();
-            switch (LocalJObj.get(tiposKey).getAsInt()){
+            JsonObject localJObj = localJEl.getAsJsonObject();
+            switch (localJObj.get(tiposKey).getAsInt()){
                 case 1 -> {
-                    Sala sala = gson.fromJson(LocalJObj, Sala.class);
+                    Sala sala = gson.fromJson(localJObj, Sala.class);
                     adicionarLocal(sala);
+                    for(JsonElement itemJEl : localJObj.getAsJsonArray(itensKey)){
+                        Item item = itemControlador.getItem(itemJEl.getAsString());
+                        sala.getInventario().adicionarItem(item);
+                    }
                 }
             }
         }
