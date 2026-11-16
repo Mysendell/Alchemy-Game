@@ -21,6 +21,11 @@ import java.util.regex.Pattern;
 
 import static io.github.mysendell.Main.basePath;
 
+/**
+ * Representa uma linguagem a ser utilizada no jogo
+ * <br>
+ * Instancias dessa classe representam uma linguagem specífica e não devem ser armazenadas fora da classe Main
+ */
 public class Linguagem {
     private final Map<String, ComandosValidos> comandosMap;
     private final Map<String, String> direcoesMap;
@@ -36,14 +41,21 @@ public class Linguagem {
     private TypeToken<Map<String, String>> direcoesMapType = new TypeToken<>() {};
     private TypeToken<Map<String, String>> textosMapType = new TypeToken<>() {};
 
+    /**
+     *
+     * @param codigoLinguagem o codigo da linguagem a ser lido, ex: pt_br, en_us, es_mx
+     * @throws FileNotFoundException caso o {@code codigoLinguagem} seja invalido
+     */
     public Linguagem(String codigoLinguagem) throws FileNotFoundException {
         JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "linguagem/"+codigoLinguagem + ".json").toString()));
         JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
         Gson gson = new Gson();
+        // Lê os mapas do arquivo json
         comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
         direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), direcoesMapType);
         textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), textosMapType);
 
+        // Adiciona os comandos e direcoes a texto
         for(String chave : comandosMap.keySet()){
             textosMap.put(comandosMap.get(chave).toString(), chave);
         }
@@ -52,6 +64,11 @@ public class Linguagem {
         }
     }
 
+    /**
+     * Mantem o texto original e traduz chaves no formato !{chave}!
+     * @param texto o texto a ser formatado
+     * @return o texto traduzido
+     */
     public @NonNull String getTextoFormatado(@NonNull String texto){
         Pattern pattern = Pattern.compile("!\\{[\\w.]*}!");
         Matcher matcher = pattern.matcher(texto);
@@ -73,18 +90,33 @@ public class Linguagem {
         return resultado.toString();
     }
 
+    /**
+     *
+     * @param chave o nome do comando a ser traduzido
+     * @return o valor de {@code ComandosValidos} equivalente a {@code chave}
+     */
     public @Nullable ComandosValidos getComando(@NonNull String chave){
         return comandosMap.get(tratarChave(chave));
     }
 
+    /**
+     *
+     * @param chave o nome da direcao a ser traduzido
+     * @return a direcao equivalente a {@code chave}
+     */
     public @Nullable String getDirecao(@NonNull String chave){
         return direcoesMap.get(tratarChave(chave));
     }
 
-    public @Nullable String getTexto(@NonNull String chave){
+    private @Nullable String getTexto(@NonNull String chave){
         return textosMap.get(chave);
     }
 
+    /**
+     * Traduz o texto tratando para que o retorno não seja {@code null}
+     * @param chave o texto a ser traduzido
+     * @return o texto traduzido, ou {@code DESCONHECIDO} caso ele não exista
+     */
     public @NonNull String getTextoTratado(@NonNull String chave){
         String resultado = getTexto(tratarChave(chave));
         if(resultado == null) {

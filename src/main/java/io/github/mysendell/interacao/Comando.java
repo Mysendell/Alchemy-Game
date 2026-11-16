@@ -3,8 +3,18 @@ package io.github.mysendell.interacao;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Representa um comando digitado pelo usuario
+ */
 public class Comando {
+    /**
+     * Um enum do tipo {@code ComandosValidos} que contém o comando principal
+     * @see ComandosValidos
+     */
     ComandosValidos comandoPrincipal;
+    /**
+     * Os parametros desse comando
+     */
     String parametros;
 
     public Comando(@NonNull ComandosValidos comandoPrincipal, @Nullable String parametros) {
@@ -20,6 +30,12 @@ public class Comando {
         return parametros;
     }
 
+    /**
+     * Executa a função do comando principal
+     * @return o {@code Resultado} do comando
+     * @see ComandosValidos
+     * @see Resultado
+     */
     public Resultado executar(){
         return comandoPrincipal.executar(parametros);
     }

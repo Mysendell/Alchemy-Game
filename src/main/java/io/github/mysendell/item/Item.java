@@ -1,5 +1,8 @@
 package io.github.mysendell.item;
 
+/**
+ * Representa um item
+ */
 public class Item {
     private String nome;
     private String descricao;

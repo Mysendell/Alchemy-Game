@@ -13,7 +13,12 @@ import java.util.Set;
 
 import static io.github.mysendell.Main.basePath;
 
-
+/**
+ * Representa o Mapa a ser utilizada no jogo, os locais são armazenados em um {@code Map<String, ILocal>}
+ * <br>
+ * Instancias dessa classe representam um mapa specífico e não devem ser armazenadas fora da classe Main
+ * @see ILocal
+ */
 public class Mapa {
     private final Map<String, ILocal> locaisMap = new HashMap<>();
     private ILocal inicio;
@@ -33,23 +38,18 @@ public class Mapa {
         inicializarMapa(mapaString);
     }
 
-    private void inicializarMapa(){
-        /*Sala salaA = new Sala("SalaA", "Esta sala contém um A", "SalaA");
-        Sala salaB = new Sala("SalaB", "Esta sala contém um B", "SalaB");
-
-        salaA.adicionarSaida("direcao.norte", salaB);
-        salaB.adicionarSaida("direcao.sul", salaA);
-
-        adicionarLocal(salaA);
-        adicionarLocal(salaB);
-        inicio = salaA;*/
-    }
-
+    /**
+     * Carrega o arquivo Json contendo o mapa, inicializando todas as salas
+     * @param mapaString o nome do arquivo a ser carregado
+     * @throws FileNotFoundException caso o arquivo não exista
+     */
     private void inicializarMapa(String mapaString) throws FileNotFoundException {
         JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
         JsonObject mapaJson = JsonParser.parseReader(reader).getAsJsonObject();
         JsonArray locaisJson = mapaJson.getAsJsonArray(salasKey);
         Gson gson = new Gson();
+
+        // Instancia as salas
         for(JsonElement localJEl : locaisJson){
             JsonObject LocalJObj = localJEl.getAsJsonObject();
             switch (LocalJObj.get(tiposKey).getAsInt()){
@@ -59,6 +59,8 @@ public class Mapa {
                 }
             }
         }
+
+        // Adiciona as transições
         JsonObject transicoes = mapaJson.getAsJsonObject(transicoesKey);
         Set<String> transicoesKeys = transicoes.keySet();
         for(String transicoesKey : transicoesKeys){
@@ -70,17 +72,31 @@ public class Mapa {
                 local.adicionarSaida(direcao, para);
             }
         }
+
         inicio = getLocal(mapaJson.get(inicioKey).getAsString());
     }
 
-    public void moverJogador(Jogador jogador, ILocal local){
-        jogador.setLocalAtual(local);
+    /**
+     * Trata o movimento do jogador entre dois locais
+     * @param jogador O jogador a ser movido
+     * @param destino O local de destino
+     */
+    public void moverJogador(Jogador jogador, ILocal destino){
+        jogador.setLocalAtual(destino);
     }
 
+    /**
+     * Adiciona um novo local ao mapa
+     * @param local o local a ser adicionado
+     */
     public void adicionarLocal(@NonNull ILocal local){
         locaisMap.put(local.getCodigo(), local);
     }
 
+    /**
+     * Remove um local do mapa
+     * @param local o local a ser removido
+     */
     public void removerLocal(@NonNull ILocal local){
         locaisMap.remove(local.getCodigo());
     }

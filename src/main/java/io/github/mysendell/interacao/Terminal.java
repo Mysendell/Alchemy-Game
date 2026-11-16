@@ -3,6 +3,10 @@ package io.github.mysendell.interacao;
 
 import java.util.Scanner;
 
+/**
+ * Implementa {@code ITerminal} usando o terminal base do sistema operacional
+ * @see ITerminal
+ */
 public class Terminal implements ITerminal{
     private static Terminal terminal;
     private final Scanner scanner;
