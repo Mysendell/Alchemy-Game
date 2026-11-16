@@ -8,14 +8,16 @@
     "sul": "direcao.sul"
   },
   "texto": {
-    "misc.teste1": "Marco",
-    "misc.teste2": "Polo",
     "resultado.ir.sucesso": "Movido com sucesso",
-    "resultado.ir.saidaFalha": "Saida não existe",
-    "resultado.ir.saidaFechada": "Saida não esta aberta",
+    "resultado.ir.saida.falha": "Saida não existe",
+    "resultado.ir.saida.fechada": "Saida não esta aberta",
     "salas.SalaA": "Sala A",
-    "salas.SalaADesc": "Esta sala contem um A",
+    "salas.SalaA.desc": "Esta sala contem um A",
     "salas.SalaB": "Sala B",
-    "salas.SalaBDesc": "Esta sala contem um B"
+    "salas.SalaB.desc": "Esta sala contem um B",
+    "salas.itens": "Este local contém alguns itens:",
+    "salas.observar": "Você observa os seus arredores:",
+    "misc.kilos": "Kg"
+
   }
 }

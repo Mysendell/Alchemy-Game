@@ -2,7 +2,7 @@
   "salas": [
     {
       "codigo": "SalaA",
-      "descricao": "salas.SalaADesc",
+      "descricao": "salas.SalaA.desc",
       "nome": "salas.SalaA",
       "tipo": 1,
       "items": [
@@ -11,7 +11,7 @@
     },
     {
       "codigo": "SalaB",
-      "descricao": "salas.SalaBDesc",
+      "descricao": "salas.SalaB.desc",
       "nome": "salas.SalaB",
       "tipo": 1,
       "items": [

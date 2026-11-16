@@ -55,6 +55,19 @@ public class Inventario {
         return pesoMaximo == null || (item.getPeso() <= pesoMaximo - pesoAtual);
     }
 
+    @Override
+    public String toString(){
+        StringBuilder descricao = new StringBuilder();
+        for(Item item : itens.values()){
+            descricao.append("\t").append(item.descricaoCompleta()).append("\n");
+        }
+        return descricao.toString();
+    }
+
+    public boolean vazio(){
+        return itens.isEmpty();
+    }
+
     public Double getPesoMaximo() {
         return pesoMaximo;
     }

@@ -36,6 +36,14 @@ public class Sala implements ILocal {
         saidas.put(direcao, sala);
     }
 
+    public String descricaoCompleta(){
+        String descricaoCompleta =  "!{" + nome + "}!\n" + "!{" + descricao + "}!\n";
+        if(!inventario.vazio())
+            descricaoCompleta += "!{salas.itens}!\n" + inventario;
+
+        return descricaoCompleta;
+    }
+
     @Override
     public ILocal getSaida(@Nullable String direcao){
         return saidas.get(direcao);

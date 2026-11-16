@@ -4,6 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.ILocal;
+import io.github.mysendell.mapa.Mapa;
 
 /**
  * Representa um comando executável
@@ -16,15 +17,15 @@ public enum ComandosValidos {
             String direcao = Main.getLinguagem().getDirecao(parametros);
 
             if (direcao == null)
-                return new Resultado("resultado.ir.saidaFalha", false, false);
+                return new Resultado("resultado.ir.saida.falha", false, false);
 
             Jogador jogador = Main.getJogador();
             ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
 
             if (novoLocal == null)
-                return new Resultado("resultado.ir.saidaFalha", false, false);
+                return new Resultado("resultado.ir.saida.falha", false, false);
             if (!novoLocal.estaAberta())
-                return new Resultado("resultado.ir.saidaFechada", false, false);
+                return new Resultado("resultado.ir.saida.fechada", false, false);
 
             Main.getMapa().moverJogador(jogador, novoLocal);
 
