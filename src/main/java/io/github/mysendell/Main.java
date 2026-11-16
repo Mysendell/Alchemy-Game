@@ -47,6 +47,7 @@ public class Main {
         jogador.setLocalAtual(mapa.getInicio());
 
         terminal.imprimirTexto("Bem Vindo!\n");
+        terminal.imprimirTexto(linguagem.getTextoFormatado(jogador.getLocalAtual().descricaoCompleta())+"\n");
         boolean saindo = false;
 
         while(!saindo) {

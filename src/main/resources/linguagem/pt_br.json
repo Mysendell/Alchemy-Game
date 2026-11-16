@@ -1,24 +1,40 @@
 {
   "comandos": {
     "ir": "comando.ir",
-    "observar": "comando.observar"
+    "observar": "comando.observar",
+    "inventario": "comando.inventario",
+    "pegar": "comando.pegar",
+    "largar": "comando.largar"
   },
   "direcoes": {
     "norte": "direcao.norte",
+    "sul": "direcao.sul"
+  },
+  "itens": {
+    "chv-prtd": "chavePrateada",
+    "chv-drd": "chaveDourada",
     "sul": "direcao.sul"
   },
   "texto": {
     "resultado.ir.sucesso": "Movido com sucesso, você se encontra em:",
     "resultado.ir.saida.falha": "Saida não existe",
     "resultado.ir.saida.fechada": "Saida não esta aberta",
+    "resultado.observar": "Você observa os seus arredores: Você está em",
+    "resultado.inventario": "Você confere a sua mochila:",
+    "resultado.inventario.inexistente": "Este item não foi encontrado",
+    "resultado.inventario.espaco": "Este item é muito pesado",
+    "resultado.pegar.sucesso": "Item pego com sucesso",
+    "resultado.largar.sucesso": "Item largado com sucesso",
+    "resultado.parametros.faltando": "Numero insuficiente de parâmetros, este comando precisa de: ",
 
     "salas.SalaA": "Sala A",
     "salas.SalaA.desc": "Esta sala contem um A",
     "salas.SalaB": "Sala B",
     "salas.SalaB.desc": "Esta sala contem um B",
     "salas.itens": "Este local contém alguns itens:",
-    "salas.observar": "Você observa os seus arredores: Você está em",
+    "salas.item": "Este local contém um item:",
 
+    "itens.vazio": "Não há nenhum item aqui",
     "itens.chavePrateada": "Chave Prateada",
     "itens.chavePrateada.desc": "Uma chave prateada ornamental",
     "itens.chaveDourada": "Chave Dourada",

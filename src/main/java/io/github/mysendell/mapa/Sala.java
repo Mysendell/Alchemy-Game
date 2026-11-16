@@ -39,9 +39,11 @@ public class Sala implements ILocal {
 
     @Override
     public String descricaoCompleta(){
-        String descricaoCompleta =  "!{" + nome + "}!\n" + "!{" + descricao + "}!\n";
-        if(!inventario.vazio())
-            descricaoCompleta += "!{salas.itens}!\n" + inventario;
+        String descricaoCompleta =  "!{" + nome + "}!\n" + "!{" + descricao + "}!";
+        if(inventario.tamanho() > 1)
+            descricaoCompleta += "\n!{salas.itens}!\n" + inventario;
+        else if (inventario.tamanho() == 1)
+            descricaoCompleta += "\n!{salas.item}!\n" + inventario;
 
         return descricaoCompleta;
     }

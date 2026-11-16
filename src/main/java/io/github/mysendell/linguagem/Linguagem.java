@@ -1,7 +1,6 @@
 package io.github.mysendell.linguagem;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
@@ -12,9 +11,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,17 +25,19 @@ import static io.github.mysendell.Main.basePath;
 public class Linguagem {
     private final Map<String, ComandosValidos> comandosMap;
     private final Map<String, String> direcoesMap;
-    // private Map<String, Item> items; // TODO necessario?
+    private Map<String, String> itemsMap;
     private final Map<String, String> textosMap;
     private static final String DESCONHECIDO = "erro.desconhecido";
 
     private final String comandosKey = "comandos";
     private final String direcoesKey = "direcoes";
     private final String textoKey = "texto";
+    private final String itensKey = "itens";
 
     private TypeToken<Map<String, ComandosValidos>> comandosMapType = new TypeToken<>() {};
     private TypeToken<Map<String, String>> direcoesMapType = new TypeToken<>() {};
     private TypeToken<Map<String, String>> textosMapType = new TypeToken<>() {};
+    private TypeToken<Map<String, String>> itemsMapType = new TypeToken<>() {};
 
     /**
      *
@@ -54,13 +52,18 @@ public class Linguagem {
         comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
         direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), direcoesMapType);
         textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), textosMapType);
+        itemsMap = gson.fromJson(jsonObject.getAsJsonObject(itensKey), itemsMapType);
 
-        // Adiciona os comandos e direcoes a texto
+
+        // Adiciona os comandos, direcoes e itens a texto
         for(String chave : comandosMap.keySet()){
             textosMap.put(comandosMap.get(chave).toString(), chave);
         }
         for(String chave : direcoesMap.keySet()){
             textosMap.put(direcoesMap.get(chave), chave);
+        }
+        for(String chave : itemsMap.keySet()){
+            textosMap.put(itemsMap.get(chave), chave);
         }
     }
 
@@ -110,6 +113,10 @@ public class Linguagem {
      */
     public @Nullable String getDirecao(@NonNull String chave){
         return direcoesMap.get(tratarChave(chave));
+    }
+
+    public @Nullable String getItem(@NonNull String chave){
+        return itemsMap.get(tratarChave(chave));
     }
 
     private @Nullable String getTexto(@NonNull String chave){
