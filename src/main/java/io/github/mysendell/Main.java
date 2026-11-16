@@ -39,21 +39,18 @@ public class Main {
 
         terminal.imprimirTexto("Bem Vindo!\n");
         boolean saindo = false;
-        terminal.imprimirTexto(linguagem.getTextoFormatado("Texto Formatado 123 '!{misc.teste1}!' voce ouviu isso?? '!{misc.teste2}!'\n"));
-        terminal.imprimirTexto(linguagem.getTextoFormatado("!{misc.teste1}!\n"));
 
         while(!saindo) {
             terminal.imprimirTexto("> ");
             Comando comando = leitor.proximoComando(linguagem);
-            Resultado resultado = processarComando(comando);
-            saindo = resultado.estaSaindo();
-            terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
-
+            saindo = processarComando(comando);
         }
     }
 
-    private static Resultado processarComando(Comando comando){
-        return comando.executar();
+    private static boolean processarComando(Comando comando){
+        Resultado resultado = comando.executar(jogador, mapa);
+        terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
+        return resultado.estaSaindo();
     }
 
     public static Jogador getJogador(){

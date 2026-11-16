@@ -13,13 +13,12 @@ public enum ComandosValidos {
     @SerializedName("comando.ir")
     IR{
         @Override
-        public Resultado executar(String parametros) {
+        public Resultado executar(String parametros, Jogador jogador, Mapa mapa) {
             String direcao = Main.getLinguagem().getDirecao(parametros);
 
             if (direcao == null)
                 return new Resultado("resultado.ir.saida.falha", false, false);
 
-            Jogador jogador = Main.getJogador();
             ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
 
             if (novoLocal == null)
@@ -27,7 +26,7 @@ public enum ComandosValidos {
             if (!novoLocal.estaAberta())
                 return new Resultado("resultado.ir.saida.fechada", false, false);
 
-            Main.getMapa().moverJogador(jogador, novoLocal);
+            mapa.moverJogador(jogador, novoLocal);
 
             return new Resultado("resultado.ir.sucesso", false, true);
         }
@@ -36,10 +35,10 @@ public enum ComandosValidos {
     @SerializedName("comando.observar")
     OBSERVAR{
         @Override
-        public Resultado executar(String parametros) {
-            return new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true);
+        public Resultado executar(String parametros, Jogador jogador, Mapa mapa) {
+            return new Resultado("!{salas.observar}!" + jogador.getLocalAtual().getDescricao(), false, true);
         }
     };
 
-    public abstract Resultado executar(String parametros);
+    public abstract Resultado executar(String parametros, Jogador jogador, Mapa mapa);
 }
