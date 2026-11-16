@@ -51,6 +51,7 @@ public class Sala implements ILocal {
         return codigo;
     }
 
+    @Override
     public String getNome() {
         return nome;
     }
