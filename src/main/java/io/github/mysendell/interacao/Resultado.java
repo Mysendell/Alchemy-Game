@@ -1,38 +1,45 @@
 package io.github.mysendell.interacao;
 
 /**
- * Representa o resultado de um comando
+ * Representa o resultado de uma operacao
  * @see Comando
  */
-public class Resultado {
+public class Resultado<T> {
     /**
-     * A mensagem retornada pelo comando
+     * A mensagem retornada pela operacao
      */
     private final String mensagem;
     /**
-     * Boolean representando se o usuário deseja sair do jogo
-     */
-    private final boolean saindo;
-    /**
-     * Boolean representando se o comando foi um sucesso
+     * Boolean representando se a operacao foi um sucesso
      */
     private final boolean sucesso;
+    /**
+     * Valor representado o retorno da operacao
+    */
+    private final T valor;
 
-    public Resultado(String mensagem, boolean saindo, boolean sucesso) {
+    public Resultado(String mensagem, boolean sucesso, T valor) {
         this.mensagem = mensagem;
-        this.saindo = saindo;
         this.sucesso = sucesso;
+        this.valor = valor;
+    }
+
+    public Resultado(String mensagem, boolean sucesso) {
+        this.mensagem = mensagem;
+        this.sucesso = sucesso;
+        this.valor = null;
     }
 
     public String getMensagem() {
         return mensagem;
     }
 
-    public boolean estaSaindo() {
-        return saindo;
-    }
-
     public boolean sucediu() {
         return sucesso;
     }
+
+    public T getValor() {
+        return valor;
+    }
 }
+

@@ -1,5 +1,6 @@
 package io.github.mysendell.mapa;
 
+import io.github.mysendell.interacao.Resultado;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -9,11 +10,8 @@ import org.jspecify.annotations.Nullable;
  * Todo local tem que possuir ao menos uma saida, descricao e codigo, podendo tambem estar fechada ou aberta
  */
 public interface ILocal {
-    ILocal getSaida(@Nullable String direcao);
-    void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala);
+    Resultado<Sala> getSaida(@NonNull String direcao);
     boolean estaAberta();
-    String getDescricao();
     String getCodigo();
     String descricaoCompleta();
-    String getNome();
 }

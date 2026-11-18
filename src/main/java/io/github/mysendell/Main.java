@@ -60,7 +60,7 @@ public class Main {
     private static boolean processarComando(Comando comando){
         Resultado resultado = comando.executar(jogador, mapa);
         terminal.imprimirTexto(linguagem.getTextoFormatado(resultado.getMensagem()) + "\n");
-        return resultado.estaSaindo();
+        return false;
     }
 
     public static Jogador getJogador(){

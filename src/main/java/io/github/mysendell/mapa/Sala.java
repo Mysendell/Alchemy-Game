@@ -1,5 +1,7 @@
 package io.github.mysendell.mapa;
 
+import com.google.errorprone.annotations.DoNotCall;
+import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.item.Inventario;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -32,12 +34,10 @@ public class Sala implements ILocal {
         inventario = new Inventario();
     }
 
-    @Override
     public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
     }
 
-    @Override
     public String descricaoCompleta(){
         String descricaoCompleta =  "!{" + nome + "}!\n" + "!{" + descricao + "}!";
         if(inventario.tamanho() > 1)
@@ -48,22 +48,24 @@ public class Sala implements ILocal {
         return descricaoCompleta;
     }
 
-    @Override
-    public ILocal getSaida(@Nullable String direcao){
-        return saidas.get(direcao);
+    public Resultado<Sala> getSaida(@NonNull String direcao){
+        ILocal local = saidas.get(direcao);
+        if(local instanceof Sala sala)
+            return new Resultado<>("", true, sala);
+        else if(local == null)
+            return new Resultado<>("", false, this);
+        else
+            return local.getSaida(direcao);
     }
 
-    @Override
     public boolean estaAberta(){
         return true;
     }
 
-    @Override
     public String getCodigo() {
         return codigo;
     }
 
-    @Override
     public String getNome() {
         return nome;
     }
