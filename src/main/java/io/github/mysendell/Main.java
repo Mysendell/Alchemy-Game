@@ -19,7 +19,8 @@ public class Main {
     private static final double PESO_MAXIMO = 50.0;
 
     public static void main(String[] args) {
-        terminal = Terminal.getInstance();
+        terminal = Janela.getInstance();
+        //terminal.inicio(args);
         leitor = new Leitor(terminal);
         try {
             linguagem = new Linguagem("pt_br");
