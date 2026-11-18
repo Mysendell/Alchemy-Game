@@ -20,7 +20,7 @@ public class Main {
 
     public static void main(String[] args) {
         terminal = Janela.getInstance();
-        //terminal.inicio(args);
+        Janela.main(args);
         leitor = new Leitor(terminal);
         try {
             linguagem = new Linguagem("pt_br");
