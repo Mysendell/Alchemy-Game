@@ -1,8 +1,9 @@
 package io.github.mysendell.mapa;
 
-import com.google.errorprone.annotations.DoNotCall;
 import io.github.mysendell.interacao.Resultado;
+import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Inventario;
+import io.github.mysendell.mapa.objeto.Objeto;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -17,6 +18,7 @@ public class Sala implements ILocal {
     private String nome, descricao;
     private final String codigo;
     private final Map<String, ILocal> saidas;
+    private final Map<String, Objeto> objetosMap;
     private final Inventario inventario;
 
     public Sala(@NonNull String nome, @NonNull String descricao, String codigo) {
@@ -24,18 +26,24 @@ public class Sala implements ILocal {
         this.descricao = descricao;
         this.codigo = codigo;
         saidas = new HashMap<>();
+        objetosMap = new HashMap<>();
         inventario = new Inventario();
     }
 
-    // Construtor sem parametros para uso com Json
+    // Construtor sem parâmetros para uso com reflexão
     public Sala(){
         codigo = null;
         saidas = new HashMap<>();
+        objetosMap = new HashMap<>();
         inventario = new Inventario();
     }
 
     public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
+    }
+
+    public void adicionarObjeto(@NonNull String codigo, @Nullable Objeto objeto){
+        objetosMap.put(codigo, objeto);
     }
 
     public String descricaoCompleta(){
@@ -48,16 +56,22 @@ public class Sala implements ILocal {
         return descricaoCompleta;
     }
 
-    public Resultado<Sala> getSaida(@NonNull String direcao){
+    @Override
+    public ResultadoSimples usarItem(@NonNull String codigo) {
+        return new ResultadoSimples("!{salas.porta.semUso}!", false);
+    }
+
+    public Resultado<Sala> acharSaida(@NonNull String direcao){
         ILocal local = saidas.get(direcao);
         if(local instanceof Sala sala)
             return new Resultado<>("", true, sala);
         else if(local == null)
             return new Resultado<>("", false, this);
         else
-            return local.getSaida(direcao);
+            return local.acharSaida(direcao);
     }
 
+    @Override
     public boolean estaAberta(){
         return true;
     }
@@ -88,5 +102,13 @@ public class Sala implements ILocal {
 
     public void setDescricao(@NonNull String descricao) {
         this.descricao = descricao;
+    }
+
+    public @Nullable ILocal getSaida(@NonNull String direcao){
+        return saidas.get(direcao);
+    }
+
+    public @Nullable Objeto getObjeto(@NonNull String codigo){
+        return objetosMap.get(codigo);
     }
 }

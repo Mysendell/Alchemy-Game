@@ -1,11 +1,11 @@
 package io.github.mysendell.mapa;
 
 import io.github.mysendell.interacao.Resultado;
+import io.github.mysendell.interacao.ResultadoSimples;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 public class PortaSimples implements ILocal{
-    private String descricao;
+    private String descricao, chave;
     private Sala saida1, saida2;
     private String saida1Direcao, saida2Direcao;
     private boolean aberta;
@@ -20,7 +20,7 @@ public class PortaSimples implements ILocal{
     }
 
     @Override
-    public Resultado<Sala> getSaida(@NonNull String direcao) {
+    public Resultado<Sala> acharSaida(@NonNull String direcao) {
         if(!aberta){
             return new Resultado<>("!{salas.porta.fechada}!", false, null);
         }
@@ -33,7 +33,17 @@ public class PortaSimples implements ILocal{
 
     @Override
     public String descricaoCompleta() {
-        return "DESCRICAO AQUI PORTA PORTA";
+        return descricao;
+    }
+
+    @Override
+    public ResultadoSimples usarItem(@NonNull String codigo) {
+        if(chave.equals(codigo) && !aberta){
+            aberta = true;
+            return new ResultadoSimples("!{salas.porta.aberta}!", true);
+        }
+        else
+            return new ResultadoSimples("!{salas.porta.chaveErrada}!", false);
     }
 
     @Override
@@ -43,6 +53,10 @@ public class PortaSimples implements ILocal{
 
     public void setAberta(boolean aberta){
         this.aberta = aberta;
+    }
+
+    public void mudarAberta(){
+        aberta = !aberta;
     }
 
     @Override
@@ -55,21 +69,5 @@ public class PortaSimples implements ILocal{
         this.saida1 = saida1;
         this.saida2Direcao = saida2Direcao;
         this.saida2 = saida2;
-    }
-
-    public void setSaida1(Sala saida1) {
-        this.saida1 = saida1;
-    }
-
-    public void setSaida2(Sala saida2) {
-        this.saida2 = saida2;
-    }
-
-    public void setSaida1Direcao(String saida1Direcao) {
-        this.saida1Direcao = saida1Direcao;
-    }
-
-    public void setSaida2Direcao(String saida2Direcao) {
-        this.saida2Direcao = saida2Direcao;
     }
 }

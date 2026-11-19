@@ -4,6 +4,7 @@ import io.github.mysendell.interacao.*;
 import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
+import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
 
 import java.io.FileNotFoundException;
@@ -39,7 +40,7 @@ public class Main {
 
         try {
             mapa = new Mapa("mapaBase", itemControlador);
-        } catch (FileNotFoundException e) {
+        } catch (FileNotFoundException | InvalidMapException e) {
             terminal.imprimirTexto("Mapa nao encontrada");
             return;
         }

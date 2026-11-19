@@ -7,7 +7,8 @@
       "tipo": 1,
       "itens": [
         "chavePrateada"
-      ]
+      ],
+      "objetos": ["alavancaAC"]
     },
     {
       "codigo": "salaB",
@@ -15,7 +16,7 @@
       "nome": "salas.salaB",
       "tipo": 1,
       "itens": [
-        "chaveDourada"
+        "chaveDourada", "luvaCouro"
       ]
     },
     {
@@ -31,6 +32,13 @@
       "aberta": false,
       "chave": "chavePrateada",
       "componentes": []
+    },
+    {
+      "codigo": "portaAC",
+      "descricao": "salas.portaAB.desc",
+      "tipo": 2,
+      "aberta": false,
+      "componentes": []
     }
   ],
 
@@ -44,9 +52,11 @@
         "porta": "portaAB"
       },
       {
-        "bidirecional": false,
+        "bidirecional": true,
         "direcao1": "direcao.leste",
-        "para": "salaC"
+        "direcao2": "direcao.oeste",
+        "para": "salaC",
+        "porta": "portaAC"
       }
     ]
   },

@@ -26,6 +26,7 @@ public class Linguagem {
     private final Map<String, ComandosValidos> comandosMap;
     private final Map<String, String> direcoesMap;
     private Map<String, String> itemsMap;
+    private Map<String, String> objetosMap;
     private final Map<String, String> textosMap;
     private static final String DESCONHECIDO = "erro.desconhecido";
 
@@ -33,11 +34,10 @@ public class Linguagem {
     private final String direcoesKey = "direcoes";
     private final String textoKey = "texto";
     private final String itensKey = "itens";
+    private final String objetosKey = "objetos";
 
     private TypeToken<Map<String, ComandosValidos>> comandosMapType = new TypeToken<>() {};
-    private TypeToken<Map<String, String>> direcoesMapType = new TypeToken<>() {};
-    private TypeToken<Map<String, String>> textosMapType = new TypeToken<>() {};
-    private TypeToken<Map<String, String>> itemsMapType = new TypeToken<>() {};
+    private TypeToken<Map<String, String>> StringMapType = new TypeToken<>() {};
 
     /**
      *
@@ -50,9 +50,10 @@ public class Linguagem {
         Gson gson = new Gson();
         // Lê os mapas do arquivo json
         comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
-        direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), direcoesMapType);
-        textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), textosMapType);
-        itemsMap = gson.fromJson(jsonObject.getAsJsonObject(itensKey), itemsMapType);
+        direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), StringMapType);
+        textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), StringMapType);
+        itemsMap = gson.fromJson(jsonObject.getAsJsonObject(itensKey), StringMapType);
+        objetosMap = gson.fromJson(jsonObject.getAsJsonObject(objetosKey), StringMapType);
 
 
         // Adiciona os comandos, direcoes e itens a texto
@@ -64,6 +65,9 @@ public class Linguagem {
         }
         for(String chave : itemsMap.keySet()){
             textosMap.put(itemsMap.get(chave), chave);
+        }
+        for(String chave : objetosMap.keySet()){
+            textosMap.put(objetosMap.get(chave), chave);
         }
     }
 
@@ -115,8 +119,38 @@ public class Linguagem {
         return direcoesMap.get(tratarChave(chave));
     }
 
+    /**
+     *
+     * @param chave o nome do item a ser traduzido
+     * @return o codigo do item
+     */
     public @Nullable String getItem(@NonNull String chave){
         return itemsMap.get(tratarChave(chave));
+    }
+
+    /**
+     *
+     * @param chave o nome do objeto a ser traduzido
+     * @return o objeto do item
+     */
+    public @Nullable String getObjeto(@NonNull String chave){
+        return objetosMap.get(tratarChave(chave));
+    }
+
+    public @Nullable String getEntrada(@NonNull String chave){
+        String resultado = getItem(chave);
+        if(resultado != null) return resultado;
+
+        resultado = getDirecao(chave);
+        if(resultado != null) return resultado;
+
+        resultado = getObjeto(chave);
+        if(resultado != null) return resultado;
+
+        ComandosValidos comando = getComando(chave);
+        if(comando != null) return comando.toString();
+
+        return null;
     }
 
     private @Nullable String getTexto(@NonNull String chave){

@@ -4,17 +4,22 @@
     "observar": "comando.observar",
     "inventario": "comando.inventario",
     "pegar": "comando.pegar",
-    "largar": "comando.largar"
+    "largar": "comando.largar",
+    "usar": "comando.usar"
   },
   "direcoes": {
     "norte": "direcao.norte",
     "sul": "direcao.sul",
-    "leste": "direcao.leste"
+    "leste": "direcao.leste",
+    "oeste": "direcao.oeste"
   },
   "itens": {
     "chv-prtd": "chavePrateada",
     "chv-drd": "chaveDourada",
-    "sul": "direcao.sul"
+    "lv-cr": "luvaCouro"
+  },
+  "objetos": {
+    "alavanca": "alavancaAC"
   },
   "texto": {
     "resultado.ir.sucesso": "Movido com sucesso, você se encontra em:",
@@ -43,6 +48,13 @@
     "itens.chavePrateada.desc": "Uma chave prateada ornamental",
     "itens.chaveDourada": "Chave Dourada",
     "itens.chaveDourada.desc": "Uma brilhante chave dourada",
+    "itens.luvaCouro": "Luva de Couro",
+    "itens.luvaCouro.desc": "Uma luva de couro",
+
+    "objetos.alavancaAC.desc": "Uma alavanca de madeira e pedra",
+    "objetos.alavancaAC": "Uma alavanca de madeira e pedra",
+    "objetos.alavancaAC.sucesso": "A porta se abre",
+    "objetos.alavancaAC.falha": "Você não é capaz de puxar a alavanca",
 
     "misc.kilos": "Kg"
 

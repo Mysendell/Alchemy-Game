@@ -12,5 +12,12 @@
     "descricao": "itens.chaveDourada.desc",
     "peso": 0.02,
     "componentes": [0]
+  },
+  {
+    "codigo": "luvaCouro",
+    "nome": "itens.luvaCouro",
+    "descricao": "itens.luvaCouro.desc",
+    "peso": 0.02,
+    "componentes": [0]
   }
 ]

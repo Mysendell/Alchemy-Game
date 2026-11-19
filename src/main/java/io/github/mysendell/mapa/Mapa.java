@@ -5,6 +5,7 @@ import com.google.gson.stream.JsonReader;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
+import io.github.mysendell.mapa.objeto.Alavanca;
 import org.jspecify.annotations.NonNull;
 
 import java.io.FileNotFoundException;
@@ -22,6 +23,7 @@ import static io.github.mysendell.Main.basePath;
  * @see ILocal
  */
 public class Mapa {
+    public static final String objetosKey = "objetos";
     private final Map<String, ILocal> locaisMap = new HashMap<>();
     private Sala inicio;
 
@@ -37,11 +39,14 @@ public class Mapa {
     private final String portaKey = "porta";
 
 
-    public Mapa(ItemControlador itemControlador) throws FileNotFoundException {
-        inicializarMapa("mapaBase", itemControlador);
+    public Mapa(ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+        inicializarMapa("mapaBase", "objetosBase", itemControlador);
     }
-    public Mapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException {
-        inicializarMapa(mapaString, itemControlador);
+    public Mapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+        inicializarMapa(mapaString, "objetosBase", itemControlador);
+    }
+    public Mapa(String mapaString, String objetoString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+        inicializarMapa(mapaString, objetoString, itemControlador);
     }
 
     /**
@@ -49,18 +54,20 @@ public class Mapa {
      * @param mapaString o nome do arquivo a ser carregado
      * @throws FileNotFoundException caso o arquivo não exista
      */
-    private void inicializarMapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException {
-        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
-        JsonObject mapaJson = JsonParser.parseReader(reader).getAsJsonObject();
+    private void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+        JsonReader readerMapa = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
+        JsonObject mapaJson = JsonParser.parseReader(readerMapa).getAsJsonObject();
+        JsonReader readerObjetos = new JsonReader(new FileReader(basePath.resolve( "mapa/"+objetoString + ".json").toString()));
+        JsonObject objetosJson = JsonParser.parseReader(readerObjetos).getAsJsonObject();
 
-        instanciaSalas(itemControlador, mapaJson);
+        instanciaSalas(itemControlador, mapaJson, objetosJson);
 
         instanciarTransicoes(mapaJson);
 
         inicio = (Sala) getLocal(mapaJson.get(inicioKey).getAsString());
     }
 
-    private void instanciaSalas(ItemControlador itemControlador, JsonObject mapaJson) {
+    private void instanciaSalas(ItemControlador itemControlador, @NonNull JsonObject mapaJson, @NonNull JsonObject objetosJson) throws InvalidMapException{
         JsonArray locaisJson = mapaJson.getAsJsonArray(salasKey);
         if(locaisJson == null)
             throw new InvalidMapException("Campo salas não existe");
@@ -75,13 +82,16 @@ public class Mapa {
                     Sala sala = gson.fromJson(localJObj, Sala.class);
                     adicionarLocal(sala);
                     JsonArray itemsArray = localJObj.getAsJsonArray(itensKey);
-                    if(itemsArray == null) break;
-                    for(JsonElement itemJEl : itemsArray){
-                        Item item = itemControlador.getItem(itemJEl.getAsString());
-                        sala.getInventario().adicionarItem(item);
-                    }
+                    if(itemsArray != null)
+                        for(JsonElement itemJEl : itemsArray){
+                            Item item = itemControlador.getItem(itemJEl.getAsString());
+                            sala.getInventario().adicionarItem(item);
+                        }
+                    JsonArray objetosArray = localJObj.getAsJsonArray(objetosKey);
+                    if(objetosArray != null)
+                        instanciarObjetos(sala, objetosArray, objetosJson);
                 }
-                case 2 -> {
+                case 2 -> {  // TODO more compact way to start doors
                     PortaSimples portaSimples = gson.fromJson(localJObj, PortaSimples.class);
                     adicionarLocal(portaSimples);
                 }
@@ -89,7 +99,7 @@ public class Mapa {
         }
     }
 
-    private void instanciarTransicoes(JsonObject mapaJson) {
+    private void instanciarTransicoes(@NonNull JsonObject mapaJson) throws InvalidMapException{
         JsonObject transicoes = mapaJson.getAsJsonObject(transicoesKey);
         if(transicoes == null)
             throw new InvalidMapException("Campo transicoes não existe");
@@ -108,7 +118,7 @@ public class Mapa {
                             PortaSimples porta = (PortaSimples) getLocal(transicaoObj.get(portaKey).getAsString());
                             local.adicionarSaida(direcao1, porta);
                             para.adicionarSaida(direcao2, porta);
-                            porta.setTransicoes(direcao1, local, direcao2, para);
+                            porta.setTransicoes(direcao1, para, direcao2, local);
                         }
                         else{
                             local.adicionarSaida(direcao1, para);
@@ -123,7 +133,18 @@ public class Mapa {
                 }
             }
         } catch (NullPointerException e) {
-            throw new InvalidMapException("transiçoes fora de formato"); // todo trad
+            throw new InvalidMapException("erro.mapa.formato");
+        }
+    }
+
+    private void instanciarObjetos(@NonNull Sala sala, @NonNull JsonArray objetosSalaArray, @NonNull JsonObject objetosJObj){
+        Gson gson = new Gson();
+        for(JsonElement objCodigo : objetosSalaArray){
+            JsonObject objetoJObj = objetosJObj.getAsJsonObject(objCodigo.getAsString());
+            if(objetoJObj == null) continue;
+            switch (objetoJObj.get(tiposKey).getAsString()){
+                case "alavanca" -> sala.adicionarObjeto(objCodigo.getAsString(), gson.fromJson(objetoJObj, Alavanca.class));
+            }
         }
     }
 

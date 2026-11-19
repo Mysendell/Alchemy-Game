@@ -4,8 +4,11 @@ import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
+import io.github.mysendell.linguagem.Linguagem;
+import io.github.mysendell.mapa.ILocal;
 import io.github.mysendell.mapa.Mapa;
 import io.github.mysendell.mapa.Sala;
+import io.github.mysendell.mapa.objeto.Objeto;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -26,7 +29,7 @@ public enum ComandosValidos {
             if (direcao == null)
                 return new ResultadoSimples("resultado.ir.saida.falha", false);
 
-            Resultado<Sala> novoLocal = jogador.getLocalAtual().getSaida(direcao);
+            Resultado<Sala> novoLocal = jogador.getLocalAtual().acharSaida(direcao);
             if (!novoLocal.sucediu()) {
                 if(novoLocal.getValor() == null)
                     return new ResultadoSimples("!{resultado.ir.saida.fechada}!\n" + novoLocal.getMensagem(), false);
@@ -48,7 +51,32 @@ public enum ComandosValidos {
     OBSERVAR{
         @Override
         public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @Nullable Mapa mapa) {
-            return new ResultadoSimples("!{resultado.observar}! " + jogador.getLocalAtual().descricaoCompleta(), true);
+            if(parametros == null)
+                return new ResultadoSimples("!{resultado.observar}! " + jogador.getLocalAtual().descricaoCompleta(), true);
+
+            Linguagem linguagem = Main.getLinguagem();
+
+            Sala sala = jogador.getLocalAtual();
+            String parametroTraduzido = linguagem.getEntrada(parametros);
+            if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
+
+            ILocal local = sala.getSaida(parametroTraduzido);
+            if(local != null){
+                if(local.estaAberta())
+                    return new ResultadoSimples("resultado.observar.aberto", true);
+                else
+                    return new ResultadoSimples(local.descricaoCompleta(), true);
+            }
+
+            Item item = sala.getInventario().getItem(parametroTraduzido);
+            if(item != null)
+                return new ResultadoSimples(item.descricaoCompleta(), true);
+
+            Objeto objeto = sala.getObjeto(parametroTraduzido);
+            if(objeto != null)
+                return new ResultadoSimples(objeto.getDescricao(), true);
+
+            return new ResultadoSimples("resultado.observar.falha", false);
         }
     },
 
@@ -103,6 +131,39 @@ public enum ComandosValidos {
             }
             else
                 return new ResultadoSimples("resultado.inventario.espaco", false);
+        }
+    },
+    @SerializedName("comando.usar")
+    USAR{
+        @Override
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @NonNull Mapa mapa) {
+            if(parametros == null)
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
+            String[] parametrosSeparados = parametros.split(" ");
+
+            Linguagem linguagem = Main.getLinguagem();
+
+            Sala sala = jogador.getLocalAtual();
+            String parametroTraduzido = linguagem.getEntrada(parametrosSeparados[0]);
+            if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
+            String codigoItem = null;
+            if(parametrosSeparados.length == 2)
+                codigoItem = linguagem.getItem(parametrosSeparados[1]);
+
+            Objeto objeto = sala.getObjeto(parametroTraduzido);
+            if(objeto != null)
+                return objeto.usarItem(mapa, jogador, codigoItem);
+
+            if(codigoItem == null)
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 2, false);
+            ILocal local = sala.getSaida(parametroTraduzido);
+            if(local != null){
+                return local.usarItem(codigoItem);
+            }
+
+
+
+            return new ResultadoSimples("resultado.usar.falha", false);
         }
     };
 

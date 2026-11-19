@@ -72,6 +72,10 @@ public class Inventario {
         return itens.get(codigo);
     }
 
+    public boolean possueItem(@NonNull String codigo){
+        return itens.containsKey(codigo);
+    }
+
     public boolean vazio(){
         return itens.isEmpty();
     }
