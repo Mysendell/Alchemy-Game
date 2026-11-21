@@ -106,7 +106,7 @@ public class Linguagem {
      * @param chave o nome do comando a ser traduzido
      * @return o valor de {@code ComandosValidos} equivalente a {@code chave}
      */
-    public @Nullable ComandosValidos getComando(@NonNull String chave){
+    public @Nullable ComandosValidos getComando(@Nullable String chave){
         return comandosMap.get(tratarChave(chave));
     }
 
@@ -115,7 +115,7 @@ public class Linguagem {
      * @param chave o nome da direcao a ser traduzido
      * @return a direcao equivalente a {@code chave}
      */
-    public @Nullable String getDirecao(@NonNull String chave){
+    public @Nullable String getDirecao(@Nullable String chave){
         return direcoesMap.get(tratarChave(chave));
     }
 
@@ -124,7 +124,7 @@ public class Linguagem {
      * @param chave o nome do item a ser traduzido
      * @return o codigo do item
      */
-    public @Nullable String getItem(@NonNull String chave){
+    public @Nullable String getItem(@Nullable String chave){
         return itemsMap.get(tratarChave(chave));
     }
 
@@ -133,11 +133,11 @@ public class Linguagem {
      * @param chave o nome do objeto a ser traduzido
      * @return o objeto do item
      */
-    public @Nullable String getObjeto(@NonNull String chave){
+    public @Nullable String getObjeto(@Nullable String chave){
         return objetosMap.get(tratarChave(chave));
     }
 
-    public @Nullable String getEntrada(@NonNull String chave){
+    public @Nullable String getEntrada(@Nullable String chave){
         String resultado = getItem(chave);
         if(resultado != null) return resultado;
 
@@ -153,7 +153,7 @@ public class Linguagem {
         return null;
     }
 
-    private @Nullable String getTexto(@NonNull String chave){
+    private @Nullable String getTexto(@Nullable String chave){
         return textosMap.get(chave);
     }
 

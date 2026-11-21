@@ -27,7 +27,7 @@
     "resultado.ir.saida.fechada": "Saida não esta aberta",
     "resultado.observar": "Você observa os seus arredores: Você está em",
     "resultado.inventario": "Você confere a sua mochila:",
-    "resultado.inventario.inexistente": "Este item não foi encontrado",
+    "resultado.inventario.item.inexistente": "Este item não foi encontrado",
     "resultado.inventario.espaco": "Este item é muito pesado",
     "resultado.pegar.sucesso": "Item pego com sucesso",
     "resultado.largar.sucesso": "Item largado com sucesso",

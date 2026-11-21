@@ -2,6 +2,8 @@ package io.github.mysendell.interacao;
 
 import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
+import io.github.mysendell.item.Inventario;
+import io.github.mysendell.item.InventarioHelper;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
@@ -9,6 +11,7 @@ import io.github.mysendell.mapa.ILocal;
 import io.github.mysendell.mapa.Mapa;
 import io.github.mysendell.mapa.Sala;
 import io.github.mysendell.mapa.objeto.Objeto;
+import io.github.mysendell.mapa.objeto.ObjetoInventario;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -94,16 +97,26 @@ public enum ComandosValidos {
             if(parametros == null){
                 return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
             }
-            String itemCodigo = Main.getLinguagem().getItem(parametros);
-            if(itemCodigo == null){
-                return new ResultadoSimples("resultado.inventario.inexistente", false);
+            String[] parametrosSeparados = parametros.split(" ");
+            Linguagem linguagem = Main.getLinguagem();
+
+            Inventario inventario;
+            Sala sala = jogador.getLocalAtual();
+            if(parametrosSeparados.length == 2){
+                Resultado<ObjetoInventario> objetoResultado;
+                objetoResultado = InventarioHelper.getObjetoInventario(sala, parametrosSeparados[1], linguagem);
+                if(!objetoResultado.sucediu()) return new ResultadoSimples(objetoResultado.getMensagem(), false);
+                inventario = objetoResultado.getValor().getInventario();
             }
-            Item item = jogador.getLocalAtual().getInventario().getItem(itemCodigo);
-            if(item == null){
-                return new ResultadoSimples("resultado.inventario.inexistente", false);
-            }
+            else
+                inventario = jogador.getLocalAtual().getInventario();
+
+            Resultado<Item> itemResultado = InventarioHelper.getItem(inventario, parametrosSeparados[0], linguagem);
+            if(!itemResultado.sucediu()) return new ResultadoSimples(itemResultado.getMensagem(), false);
+            Item item = itemResultado.getValor();
+
             if(jogador.getMochila().adicionarItem(item)) {
-                jogador.getLocalAtual().getInventario().removeItem(item);
+                inventario.removeItem(item);
                 return new ResultadoSimples("resultado.pegar.sucesso", true);
             }
             else
@@ -117,18 +130,26 @@ public enum ComandosValidos {
             if(parametros == null){
                 return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
             }
-            String itemCodigo = Main.getLinguagem().getItem(parametros);
-            if(itemCodigo == null){
-                return new ResultadoSimples("resultado.inventario.inexistente", false);
+            String[] parametrosSeparados = parametros.split(" ");
+            Linguagem linguagem = Main.getLinguagem();
+
+            Resultado<Item> itemResultado = InventarioHelper.getItem(jogador.getMochila(), parametrosSeparados[0], linguagem);
+            if(!itemResultado.sucediu()) return new ResultadoSimples(itemResultado.getMensagem(), false);
+            Item item = itemResultado.getValor();
+
+            Inventario inventario;
+            Sala sala = jogador.getLocalAtual();
+            if(parametrosSeparados.length == 2){
+                Resultado<ObjetoInventario> objetoResultado;
+                objetoResultado = InventarioHelper.getObjetoInventario(sala, parametrosSeparados[1], linguagem);
+                if(!objetoResultado.sucediu()) return new ResultadoSimples(objetoResultado.getMensagem(), false);
+                inventario = objetoResultado.getValor().getInventario();
             }
-            Item item = jogador.getMochila().getItem(itemCodigo);
-            if(item == null){
-                return new ResultadoSimples("resultado.inventario.inexistente", false);
+            else{
+                inventario = sala.getInventario();
             }
-            if(jogador.getLocalAtual().getInventario().adicionarItem(item)) {
-                jogador.getMochila().removeItem(item);
-                return new ResultadoSimples("resultado.largar.sucesso", true);
-            }
+            if(inventario.adicionarItem(item))
+                return new ResultadoSimples("resultado.inventario.sucesso", true);
             else
                 return new ResultadoSimples("resultado.inventario.espaco", false);
         }
@@ -160,8 +181,6 @@ public enum ComandosValidos {
             if(local != null){
                 return local.usarItem(codigoItem);
             }
-
-
 
             return new ResultadoSimples("resultado.usar.falha", false);
         }

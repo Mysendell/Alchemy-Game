@@ -68,7 +68,7 @@ public class Inventario {
         return descricao.toString();
     }
 
-    public @Nullable Item getItem(@NonNull String codigo){
+    public @Nullable Item getItem(@Nullable String codigo){
         return itens.get(codigo);
     }
 

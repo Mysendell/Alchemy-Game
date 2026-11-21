@@ -104,11 +104,11 @@ public class Sala implements ILocal {
         this.descricao = descricao;
     }
 
-    public @Nullable ILocal getSaida(@NonNull String direcao){
+    public @Nullable ILocal getSaida(@Nullable String direcao){
         return saidas.get(direcao);
     }
 
-    public @Nullable Objeto getObjeto(@NonNull String codigo){
+    public @Nullable Objeto getObjeto(@Nullable String codigo){
         return objetosMap.get(codigo);
     }
 }
