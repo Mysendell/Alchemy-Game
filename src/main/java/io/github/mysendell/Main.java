@@ -4,10 +4,12 @@ import io.github.mysendell.interacao.*;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.Mapa;
+import javafx.application.Platform;
 
 import java.io.FileNotFoundException;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
 
 public class Main {
     public static final Path basePath = FileSystems.getDefault().getPath("src/main/resources").toAbsolutePath();
@@ -18,9 +20,9 @@ public class Main {
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
 
-    public static void main(String[] args) {
-        terminal = Janela.getInstance();
-        Janela.main(args);
+    public static void main(String[] args) throws InterruptedException {
+        terminal = new Janela();
+
         leitor = new Leitor(terminal);
         try {
             linguagem = new Linguagem("pt_br");
@@ -49,7 +51,6 @@ public class Main {
             Resultado resultado = processarComando(comando);
             saindo = resultado.estaSaindo();
             terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
-
         }
     }
 
