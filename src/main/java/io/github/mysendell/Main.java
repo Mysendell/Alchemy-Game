@@ -40,13 +40,12 @@ public class Main {
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
-        terminal.imprimirTexto("Bem Vindo!\n");
+        terminal.imprimirTexto("Bem Vindo!");
         boolean saindo = false;
-        terminal.imprimirTexto(linguagem.getTextoFormatado("Texto Formatado 123 '!{misc.teste1}!' voce ouviu isso?? '!{misc.teste2}!'\n"));
-        terminal.imprimirTexto(linguagem.getTextoFormatado("!{misc.teste1}!\n"));
+        terminal.imprimirTexto(linguagem.getTextoFormatado("Texto Formatado 123 '!{misc.teste1}!' voce ouviu isso?? '!{misc.teste2}!'"));
+        terminal.imprimirTexto(linguagem.getTextoFormatado("!{misc.teste1}!"));
 
         while(!saindo) {
-            terminal.imprimirTexto("> ");
             Comando comando = leitor.proximoComando(linguagem);
             Resultado resultado = processarComando(comando);
             saindo = resultado.estaSaindo();

@@ -15,7 +15,7 @@ public class Terminal implements ITerminal{
     }
 
     public void imprimirTexto(String texto){
-        System.out.print(texto);
+        System.out.println(texto);
     }
 
     public String lerEntrada() {

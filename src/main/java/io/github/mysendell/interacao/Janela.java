@@ -18,9 +18,17 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 
 public class Janela extends Application implements ITerminal {
+    private TextField entrada;
+    private TextArea historico;
+    private VBox root;
+    private Scene scene;
+    private Stage principal;
+    private CompletableFuture<String> entradaFutura;
 
     public Janela() throws InterruptedException {
         CountDownLatch startupLatch = new CountDownLatch(1);
@@ -41,30 +49,42 @@ public class Janela extends Application implements ITerminal {
 
     @Override
     public void imprimirTexto(String texto) {
-
+        historico.appendText("\n"+texto);
     }
 
     @Override
     public String lerEntrada() {
-        return "";
+        entradaFutura = new CompletableFuture<>();
+        try {
+            return entradaFutura.get();
+        } catch (InterruptedException e) { // todo treat
+            throw new RuntimeException(e);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void start(Stage principal) {
+        this.principal = principal;
         principal.setTitle("Instituto de Alquimia");
-        VBox root = new VBox();
-        Scene scene = new Scene(root, 250, 300);
+        root = new VBox();
+        scene = new Scene(root, 250, 300);
         String css = getClass().getResource("/css/alchemia.css").toExternalForm();
         scene.getStylesheets().add(css);
         root.getStyleClass().add("root");
 
-        TextArea historico = new TextArea("button not selected");
-        TextField entrada = new TextField();
+        historico = new TextArea();
+        entrada = new TextField();
         root.getChildren().add(historico);
         root.getChildren().add(entrada);
 
         entrada.getStyleClass().add("entrada");
         entrada.setPromptText("Digite aqui o seu comando");
+        entrada.setOnAction((ActionEvent event) -> {
+            entradaFutura.complete(entrada.getText());
+            entrada.setText("");
+        });
 
         historico.setEditable(false);
         historico.setWrapText(true);
