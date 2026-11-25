@@ -21,4 +21,9 @@ public class Terminal implements ITerminal{
     public String lerEntrada() {
         return scanner.nextLine();
     }
+
+    @Override
+    public void iniciarJogo() {
+
+    }
 }

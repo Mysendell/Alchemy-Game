@@ -6,8 +6,13 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
+import javafx.application.Platform;
+import org.jspecify.annotations.Nullable;
 
 import java.io.FileNotFoundException;
+import java.nio.file.FileSystems;
+import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
 
 public class Main {
     private static ITerminal terminal;
@@ -17,34 +22,14 @@ public class Main {
     private static Jogador jogador;
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
+    private static CountDownLatch latchInicio = new CountDownLatch(1);
 
     public static void main(String[] args) throws InterruptedException {
         terminal = new Janela();
 
+        latchInicio.await();
+        Platform.runLater(() -> terminal.iniciarJogo());
         leitor = new Leitor(terminal);
-        try {
-            linguagem = new Linguagem("pt_br");
-        } catch (FileNotFoundException e) {
-            terminal.imprimirTexto("Linguagem nao encontrada");
-            return; // Todo tratar esse erro
-        }
-
-        try {
-            itemControlador = new ItemControlador("itensBase");
-        } catch (FileNotFoundException e) {
-            terminal.imprimirTexto("Itens nao encontrados");
-            return;
-        }
-
-        try {
-            mapa = new Mapa("mapaBase", itemControlador);
-        } catch (FileNotFoundException e) {
-            terminal.imprimirTexto("Mapa nao encontrada");
-            return;
-        } catch (InvalidMapException e) {
-            terminal.imprimirTexto(e.getMessage());
-            return;
-        }
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
@@ -67,6 +52,36 @@ public class Main {
         terminal.imprimirTexto(linguagem.getTextoFormatado(resultado.getMensagem()) + "\n");
         return false;
     }
+
+    public static void iniciarContexto(@Nullable String linguagemCodigo, @Nullable String mapaCodigo,
+                                       @Nullable String itensCodigo, @Nullable String objetosCodigo){
+        try {
+            linguagem = new Linguagem(linguagemCodigo);
+        } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Linguagem nao encontrada");
+            return; // Todo tratar esse erro
+        }
+
+        try {
+            itemControlador = new ItemControlador(itensCodigo);
+        } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Itens nao encontrados");
+            return;
+        }
+
+        try {
+            mapa = new Mapa(mapaCodigo, objetosCodigo, itemControlador);
+        } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Mapa nao encontrada");
+            return;
+        } catch (InvalidMapException e) {
+            terminal.imprimirTexto(e.getMessage());
+            return;
+        }
+        latchInicio.countDown();
+    }
+
+
 
     public static Jogador getJogador(){
         return jogador;

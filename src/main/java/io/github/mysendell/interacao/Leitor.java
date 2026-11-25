@@ -22,13 +22,15 @@ public class Leitor {
      * @see Comando
      */
     public Comando proximoComando(@NonNull Linguagem linguagem) throws IllegalArgumentException{
-        String[] entrada = terminal.lerEntrada().split("\\s+", 2);
-        ComandosValidos comando = linguagem.getComando(entrada[0]);
+        String entrada = terminal.lerEntrada();
+        terminal.imprimirTexto(entrada);
+        String[] entradaSeparada = entrada.split("\\s+", 2);
+        ComandosValidos comando = linguagem.getComando(entradaSeparada[0]);
 
         if(comando == null)
             throw new IllegalArgumentException("error.invalidCommand"); //TODO error melhor
 
-        String parametros = entrada.length > 1 ? entrada[1] : null;
+        String parametros = entradaSeparada.length > 1 ? entradaSeparada[1] : null;
         if(parametros != null)
             parametros = parametros.trim().toLowerCase();
 

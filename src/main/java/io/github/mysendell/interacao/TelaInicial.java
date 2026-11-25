@@ -1,0 +1,71 @@
+package io.github.mysendell.interacao;
+
+import io.github.mysendell.Main;
+import javafx.event.ActionEvent;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+
+public class TelaInicial extends Scene {
+    public TelaInicial() {
+        super(new ScrollPane());
+        ScrollPane scrollPane = (ScrollPane) super.getRoot();
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+        scrollPane.getStyleClass().add("edge-to-edge");
+
+        VBox root = new VBox();
+        String css = getClass().getResource("/css/alchemia.css").toExternalForm();
+        root.getStylesheets().add(css);
+        root.getStyleClass().add("root");
+        VBox configuracoes = new VBox();
+        configuracoes.getStyleClass().add("root");
+        configuracoes.setId("configuracoes");
+
+        TextField linguagem = new TextField("pt_br");
+        Label linguagemLabel = new Label("Linguagem:");
+        linguagemLabel.setLabelFor(linguagem);
+        linguagem.getStyleClass().add("entrada");
+        linguagemLabel.getStyleClass().add("label");
+
+        TextField mapa = new TextField("mapaBase");
+        Label mapaLabel = new Label("Mapa:");
+        mapaLabel.setLabelFor(mapa);
+        mapa.getStyleClass().add("entrada");
+        mapaLabel.getStyleClass().add("label");
+
+        TextField itens = new TextField("itensBase");
+        Label itensLabel = new Label("Itens:");
+        itensLabel.setLabelFor(itens);
+        itens.getStyleClass().add("entrada");
+        itensLabel.getStyleClass().add("label");
+
+        TextField objetos = new TextField("objetosBase");
+        Label objetosLabel = new Label("Objetos:");
+        objetosLabel.setLabelFor(objetos);
+        objetos.getStyleClass().add("entrada");
+        objetosLabel.getStyleClass().add("label");
+
+        Button botaoJogar = new Button("JOGAR");
+        botaoJogar.setOnAction((ActionEvent event) -> {
+            Main.iniciarContexto(linguagem.getText(), mapa.getText(),
+                    itens.getText(), objetos.getText());
+        });
+
+        scrollPane.setContent(root);
+        root.getChildren().add(botaoJogar);
+        root.getChildren().add(configuracoes);
+        configuracoes.getChildren().add(linguagemLabel);
+        configuracoes.getChildren().add(linguagem);
+        configuracoes.getChildren().add(mapaLabel);
+        configuracoes.getChildren().add(mapa);
+        configuracoes.getChildren().add(itensLabel);
+        configuracoes.getChildren().add(itens);
+        configuracoes.getChildren().add(objetosLabel);
+        configuracoes.getChildren().add(objetos);
+    }
+}
