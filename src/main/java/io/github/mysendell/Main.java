@@ -6,12 +6,8 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
-import javafx.application.Platform;
 
 import java.io.FileNotFoundException;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
-import java.util.concurrent.CountDownLatch;
 
 public class Main {
     private static ITerminal terminal;
@@ -42,8 +38,11 @@ public class Main {
 
         try {
             mapa = new Mapa("mapaBase", itemControlador);
-        } catch (FileNotFoundException | InvalidMapException e) {
+        } catch (FileNotFoundException e) {
             terminal.imprimirTexto("Mapa nao encontrada");
+            return;
+        } catch (InvalidMapException e) {
+            terminal.imprimirTexto(e.getMessage());
             return;
         }
         jogador = new Jogador(PESO_MAXIMO);
@@ -54,8 +53,12 @@ public class Main {
         boolean saindo = false;
 
         while(!saindo) {
-            Comando comando = leitor.proximoComando(linguagem);
-            saindo = processarComando(comando);
+            try {
+                Comando comando = leitor.proximoComando(linguagem);
+                saindo = processarComando(comando);
+            } catch(IllegalArgumentException e) {
+                terminal.imprimirTexto(e.getLocalizedMessage());
+            }
         }
     }
 

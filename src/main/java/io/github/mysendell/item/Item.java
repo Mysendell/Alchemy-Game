@@ -25,7 +25,7 @@ public class Item {
     }
 
     public String descricaoCompleta(){
-        return "!{"+codigo+"}! | !{"+nome+"}! | !{"+descricao+"}! | "+peso+"!{misc.kilos}!";
+        return "[!{"+codigo+"}!] !{"+nome+"}! | !{"+descricao+"}! ("+peso+"!{misc.kilos}!)";
     }
 
     public String getDescricao() {

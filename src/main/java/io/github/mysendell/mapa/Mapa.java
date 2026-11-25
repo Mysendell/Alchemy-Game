@@ -30,8 +30,8 @@ public class Mapa {
     private final String tiposKey = "tipo";
     private final String inicioKey = "inicio";
     private final String transicoesKey = "transicoes";
-    private final String direcao1Key = "direcao1";
-    private final String direcao2Key = "direcao2";
+    private final String direcao1Key = "direcaoIda";
+    private final String direcao2Key = "direcaoVolta";
     private final String paraKey = "para";
     private final String itensKey = "itens";
     private final String bidirecionalKey = "bidirecional";

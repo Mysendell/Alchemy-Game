@@ -11,7 +11,11 @@
     "norte": "direcao.norte",
     "sul": "direcao.sul",
     "leste": "direcao.leste",
-    "oeste": "direcao.oeste"
+    "oeste": "direcao.oeste",
+    "noroeste": "direcao.noroeste",
+    "sudeste": "direcao.sudeste",
+    "sudoeste": "direcao.sudoeste",
+    "nordeste": "direcao.nordeste"
   },
   "itens": {
     "chv-prtd": "chavePrateada",
@@ -36,12 +40,12 @@
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
     "salas.porta.fechada": "A porta está trancada",
-    "salas.salaA": "Sala A",
-    "salas.salaA.desc": "Esta sala contem um A",
-    "salas.salaB": "Sala B",
-    "salas.salaB.desc": "Esta sala contem um B",
-    "salas.salaC": "Sala C",
-    "salas.salaC.desc": "Esta sala contem um C",
+    "salas.entradaExterna": "Exterior da entrada do instituto",
+    "salas.entradaExterna.desc": "Você vê um portão adornado com ouro à sua frente, e uma quadra e um estábulo ao seu redor.",
+    "salas.entradaInterna": "Interior da entrada do instituto",
+    "salas.entradaInterna.desc": "Esta sala contem um B",
+    "salas.hall1": "hall principal do 1º andar",
+    "salas.hall1.desc": "Esta sala contem um C",
 
     "itens.vazio": "Não há nenhum item aqui",
     "itens.chavePrateada": "Chave Prateada",
