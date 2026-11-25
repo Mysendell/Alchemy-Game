@@ -10,11 +10,10 @@ import org.jspecify.annotations.NonNull;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-
-import static io.github.mysendell.Main.basePath;
 
 /**
  * Representa o Mapa a ser utilizada no jogo, os locais são armazenados em um {@code Map<String, ILocal>}
@@ -55,9 +54,17 @@ public class Mapa {
      * @throws FileNotFoundException caso o arquivo não exista
      */
     private void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
-        JsonReader readerMapa = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
+        URL arquivoMapa = getClass().getResource("/mapa/"+mapaString + ".json");
+        if(arquivoMapa == null)
+            throw new FileNotFoundException();
+        JsonReader readerMapa = new JsonReader(new FileReader(arquivoMapa.getFile()));
+
+        URL arquivoObjetos = getClass().getResource("/mapa/"+objetoString + ".json");
+        if(arquivoObjetos == null)
+            throw new FileNotFoundException();
+        JsonReader readerObjetos = new JsonReader(new FileReader(arquivoObjetos.getFile()));
+
         JsonObject mapaJson = JsonParser.parseReader(readerMapa).getAsJsonObject();
-        JsonReader readerObjetos = new JsonReader(new FileReader(basePath.resolve( "mapa/"+objetoString + ".json").toString()));
         JsonObject objetosJson = JsonParser.parseReader(readerObjetos).getAsJsonObject();
 
         instanciaSalas(itemControlador, mapaJson, objetosJson);

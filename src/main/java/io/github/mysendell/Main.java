@@ -14,7 +14,6 @@ import java.nio.file.Path;
 import java.util.concurrent.CountDownLatch;
 
 public class Main {
-    public static final Path basePath = FileSystems.getDefault().getPath("src/main/resources").toAbsolutePath();
     private static ITerminal terminal;
     private static Leitor leitor;
     private static Mapa mapa;

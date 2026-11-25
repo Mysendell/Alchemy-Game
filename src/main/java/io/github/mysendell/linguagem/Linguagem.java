@@ -11,11 +11,10 @@ import org.jspecify.annotations.Nullable;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.net.URL;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static io.github.mysendell.Main.basePath;
 
 /**
  * Representa uma linguagem a ser utilizada no jogo
@@ -45,7 +44,11 @@ public class Linguagem {
      * @throws FileNotFoundException caso o {@code codigoLinguagem} seja invalido
      */
     public Linguagem(String codigoLinguagem) throws FileNotFoundException {
-        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "linguagem/"+codigoLinguagem + ".json").toString()));
+
+        URL nomeArquivo = getClass().getResource("/linguagem/" + codigoLinguagem + ".json");
+        if(nomeArquivo == null)
+            throw new FileNotFoundException();
+        JsonReader reader = new JsonReader(new FileReader(nomeArquivo.getFile()));
         JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
         Gson gson = new Gson();
         // Lê os mapas do arquivo json

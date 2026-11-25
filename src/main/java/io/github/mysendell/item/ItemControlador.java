@@ -5,10 +5,9 @@ import com.google.gson.stream.JsonReader;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
-
-import static io.github.mysendell.Main.basePath;
 
 /**
  * Gerencia os itens espalhados pelo jogo
@@ -21,7 +20,10 @@ public class ItemControlador {
     }
     public ItemControlador(String codigoItens) throws FileNotFoundException {
         itens = new HashMap<>();
-        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "item/"+codigoItens + ".json").toString()));
+        URL nomeArquivo = getClass().getResource("/item/"+codigoItens + ".json");
+        if(nomeArquivo == null)
+            throw new FileNotFoundException();
+        JsonReader reader = new JsonReader(new FileReader(nomeArquivo.getFile()));
         JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
         Gson gson = new Gson();
 
