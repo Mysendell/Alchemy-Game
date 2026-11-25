@@ -17,6 +17,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -36,7 +37,6 @@ public class Janela extends Application implements ITerminal {
         Platform.startup(() -> {
             try {
                 start(new Stage());
-                Platform.setImplicitExit(true);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             } finally {
@@ -67,6 +67,7 @@ public class Janela extends Application implements ITerminal {
     @Override
     public void start(Stage principal) {
         this.principal = principal;
+        principal.setOnCloseRequest(we -> System.exit(0));
         principal.setTitle("Instituto de Alquimia");
         root = new VBox();
         scene = new Scene(root, 250, 300);
