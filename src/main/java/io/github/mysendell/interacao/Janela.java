@@ -82,8 +82,10 @@ public class Janela extends Application implements ITerminal {
         entrada.getStyleClass().add("entrada");
         entrada.setPromptText("Digite aqui o seu comando");
         entrada.setOnAction((ActionEvent event) -> {
-            entradaFutura.complete(entrada.getText());
-            entrada.setText("");
+            if(entradaFutura != null) {
+                entradaFutura.complete(entrada.getText());
+                entrada.setText("");
+            }
         });
 
         historico.setEditable(false);
