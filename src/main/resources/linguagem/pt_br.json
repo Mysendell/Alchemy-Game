@@ -1,21 +1,62 @@
 {
   "comandos": {
     "ir": "comando.ir",
-    "observar": "comando.observar"
+    "observar": "comando.observar",
+    "inventario": "comando.inventario",
+    "pegar": "comando.pegar",
+    "largar": "comando.largar",
+    "usar": "comando.usar"
   },
   "direcoes": {
     "norte": "direcao.norte",
-    "sul": "direcao.sul"
+    "sul": "direcao.sul",
+    "leste": "direcao.leste",
+    "oeste": "direcao.oeste"
+  },
+  "itens": {
+    "chv-prtd": "chavePrateada",
+    "chv-drd": "chaveDourada",
+    "lv-cr": "luvaCouro"
+  },
+  "objetos": {
+    "alavanca": "alavancaAC"
   },
   "texto": {
-    "misc.teste1": "Marco",
-    "misc.teste2": "Polo",
-    "resultado.ir.sucesso": "Movido com sucesso",
-    "resultado.ir.saidaFalha": "Saida não existe",
-    "resultado.ir.saidaFechada": "Saida não esta aberta",
-    "salas.SalaA": "Sala A",
-    "salas.SalaADesc": "Esta sala contem um A",
-    "salas.SalaB": "Sala B",
-    "salas.SalaBDesc": "Esta sala contem um B"
+    "resultado.ir.sucesso": "Movido com sucesso, você se encontra em:",
+    "resultado.ir.saida.falha": "Saida não existe",
+    "resultado.ir.saida.fechada": "Saida não esta aberta",
+    "resultado.observar": "Você observa os seus arredores: Você está em",
+    "resultado.inventario": "Você confere a sua mochila:",
+    "resultado.inventario.item.inexistente": "Este item não foi encontrado",
+    "resultado.inventario.espaco": "Este item é muito pesado",
+    "resultado.pegar.sucesso": "Item pego com sucesso",
+    "resultado.largar.sucesso": "Item largado com sucesso",
+    "resultado.parametros.faltando": "Numero insuficiente de parâmetros, este comando precisa de: ",
+
+    "salas.itens": "Este local contém alguns itens:",
+    "salas.item": "Este local contém um item:",
+    "salas.porta.fechada": "A porta está trancada",
+    "salas.salaA": "Sala A",
+    "salas.salaA.desc": "Esta sala contem um A",
+    "salas.salaB": "Sala B",
+    "salas.salaB.desc": "Esta sala contem um B",
+    "salas.salaC": "Sala C",
+    "salas.salaC.desc": "Esta sala contem um C",
+
+    "itens.vazio": "Não há nenhum item aqui",
+    "itens.chavePrateada": "Chave Prateada",
+    "itens.chavePrateada.desc": "Uma chave prateada ornamental",
+    "itens.chaveDourada": "Chave Dourada",
+    "itens.chaveDourada.desc": "Uma brilhante chave dourada",
+    "itens.luvaCouro": "Luva de Couro",
+    "itens.luvaCouro.desc": "Uma luva de couro",
+
+    "objetos.alavancaAC.desc": "Uma alavanca de madeira e pedra",
+    "objetos.alavancaAC": "Uma alavanca de madeira e pedra",
+    "objetos.alavancaAC.sucesso": "A porta se abre",
+    "objetos.alavancaAC.falha": "Você não é capaz de puxar a alavanca",
+
+    "misc.kilos": "Kg"
+
   }
 }

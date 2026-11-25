@@ -1,36 +1,65 @@
 {
   "salas": [
     {
-      "codigo": "SalaA",
-      "descricao": "salas.SalaADesc",
-      "nome": "salas.SalaA",
+      "codigo": "salaA",
+      "descricao": "salas.salaA.desc",
+      "nome": "salas.salaA",
       "tipo": 1,
-      "items": [
-
+      "itens": [
+        "chavePrateada"
+      ],
+      "objetos": ["alavancaAC"]
+    },
+    {
+      "codigo": "salaB",
+      "descricao": "salas.salaB.desc",
+      "nome": "salas.salaB",
+      "tipo": 1,
+      "itens": [
+        "chaveDourada", "luvaCouro"
       ]
     },
     {
-      "codigo": "SalaB",
-      "descricao": "salas.SalaBDesc",
-      "nome": "salas.SalaB",
-      "tipo": 1,
-      "items": [
-      ]
+      "codigo": "salaC",
+      "descricao": "salas.salaC.desc",
+      "nome": "salas.salaC",
+      "tipo": 1
+    },
+    {
+      "codigo": "portaAB",
+      "descricao": "salas.portaAB.desc",
+      "tipo": 2,
+      "aberta": false,
+      "chave": "chavePrateada",
+      "componentes": []
+    },
+    {
+      "codigo": "portaAC",
+      "descricao": "salas.portaAB.desc",
+      "tipo": 2,
+      "aberta": false,
+      "componentes": []
     }
   ],
 
   "transicoes": {
-    "SalaA": [
+    "salaA": [
       {
-        "direcao": "direcao.norte",
-        "para": "SalaB"
-      }],
-    "SalaB": [
+        "bidirecional": true,
+        "direcao1": "direcao.norte",
+        "direcao2": "direcao.sul",
+        "para": "salaB",
+        "porta": "portaAB"
+      },
       {
-        "direcao": "direcao.sul",
-        "para": "SalaA"
-      }]
+        "bidirecional": true,
+        "direcao1": "direcao.leste",
+        "direcao2": "direcao.oeste",
+        "para": "salaC",
+        "porta": "portaAC"
+      }
+    ]
   },
 
-  "inicio": "SalaA"
+  "inicio": "salaA"
 }

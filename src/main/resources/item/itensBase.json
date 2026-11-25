@@ -1,0 +1,23 @@
+[
+  {
+    "codigo": "chavePrateada",
+    "nome": "itens.chavePrateada",
+    "descricao": "itens.chavePrateada.desc",
+    "peso": 0.01,
+    "componentes": [0]
+  },
+  {
+    "codigo": "chaveDourada",
+    "nome": "itens.chaveDourada",
+    "descricao": "itens.chaveDourada.desc",
+    "peso": 0.02,
+    "componentes": [0]
+  },
+  {
+    "codigo": "luvaCouro",
+    "nome": "itens.luvaCouro",
+    "descricao": "itens.luvaCouro.desc",
+    "peso": 0.02,
+    "componentes": [0]
+  }
+]

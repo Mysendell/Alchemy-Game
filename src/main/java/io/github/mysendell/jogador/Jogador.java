@@ -2,6 +2,7 @@ package io.github.mysendell.jogador;
 
 import io.github.mysendell.item.Inventario;
 import io.github.mysendell.mapa.ILocal;
+import io.github.mysendell.mapa.Sala;
 
 /**
  * Representa o jogador
@@ -9,7 +10,7 @@ import io.github.mysendell.mapa.ILocal;
 public class Jogador {
     private final Inventario mochila;
     private String nome;
-    private ILocal localAtual;
+    private Sala localAtual;
 
     public Jogador(double limiteInventario) {
         mochila = new Inventario(limiteInventario);
@@ -19,7 +20,7 @@ public class Jogador {
         this.nome = nome;
     }
 
-    public void setLocalAtual(ILocal localAtual) {
+    public void setLocalAtual(Sala localAtual) {
         this.localAtual = localAtual;
     }
 
@@ -31,7 +32,7 @@ public class Jogador {
         return nome;
     }
 
-    public ILocal getLocalAtual() {
+    public Sala getLocalAtual() {
         return localAtual;
     }
 }

@@ -1,0 +1,12 @@
+{
+  "alavancaAC": {
+    "tipo": "alavanca",
+    "codigo": "alavancaAC",
+    "descricao": "objeto.alavancaAC.desc",
+    "nome": "objeto.alavancaAC",
+    "abre": "portaAC",
+    "requerimentos": ["luvaCouro"],
+    "sucesso": "objeto.alavancaAC.sucesso",
+    "falha": "objeto.alavancaAC.falha"
+  }
+}

@@ -1,6 +1,7 @@
 package io.github.mysendell.item;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -53,6 +54,34 @@ public class Inventario {
 
     public boolean itemCabe(@NonNull Item item){
         return pesoMaximo == null || (item.getPeso() <= pesoMaximo - pesoAtual);
+    }
+
+    @Override
+    public String toString(){
+        if(itens.isEmpty())
+            return "\t!{itens.vazio}!";
+        StringBuilder descricao = new StringBuilder();
+        for(Item item : itens.values()){
+            descricao.append("\t").append(item.descricaoCompleta()).append("\n");
+        }
+        descricao.deleteCharAt(descricao.length()-1);
+        return descricao.toString();
+    }
+
+    public @Nullable Item getItem(@Nullable String codigo){
+        return itens.get(codigo);
+    }
+
+    public boolean possueItem(@NonNull String codigo){
+        return itens.containsKey(codigo);
+    }
+
+    public boolean vazio(){
+        return itens.isEmpty();
+    }
+
+    public int tamanho(){
+        return itens.size();
     }
 
     public Double getPesoMaximo() {

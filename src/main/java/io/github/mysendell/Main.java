@@ -1,8 +1,10 @@
 package io.github.mysendell;
 
 import io.github.mysendell.interacao.*;
+import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
+import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
 import javafx.application.Platform;
 
@@ -16,6 +18,7 @@ public class Main {
     private static ITerminal terminal;
     private static Leitor leitor;
     private static Mapa mapa;
+    private static ItemControlador itemControlador;
     private static Jogador jogador;
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
@@ -32,29 +35,35 @@ public class Main {
         }
 
         try {
-            mapa = new Mapa("mapaBase");
+            itemControlador = new ItemControlador("itensBase");
         } catch (FileNotFoundException e) {
+            terminal.imprimirTexto("Itens nao encontrados");
+            return;
+        }
+
+        try {
+            mapa = new Mapa("mapaBase", itemControlador);
+        } catch (FileNotFoundException | InvalidMapException e) {
             terminal.imprimirTexto("Mapa nao encontrada");
-            return; // Todo tratar esse erro
+            return;
         }
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
         terminal.imprimirTexto("Bem Vindo!");
+        terminal.imprimirTexto(linguagem.getTextoFormatado(jogador.getLocalAtual().descricaoCompleta())+"\n");
         boolean saindo = false;
-        terminal.imprimirTexto(linguagem.getTextoFormatado("Texto Formatado 123 '!{misc.teste1}!' voce ouviu isso?? '!{misc.teste2}!'"));
-        terminal.imprimirTexto(linguagem.getTextoFormatado("!{misc.teste1}!"));
 
         while(!saindo) {
             Comando comando = leitor.proximoComando(linguagem);
-            Resultado resultado = processarComando(comando);
-            saindo = resultado.estaSaindo();
-            terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
+            saindo = processarComando(comando);
         }
     }
 
-    private static Resultado processarComando(Comando comando){
-        return comando.executar();
+    private static boolean processarComando(Comando comando){
+        Resultado resultado = comando.executar(jogador, mapa);
+        terminal.imprimirTexto(linguagem.getTextoFormatado(resultado.getMensagem()) + "\n");
+        return false;
     }
 
     public static Jogador getJogador(){

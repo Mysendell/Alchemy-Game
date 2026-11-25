@@ -2,8 +2,18 @@ package io.github.mysendell.interacao;
 
 import com.google.gson.annotations.SerializedName;
 import io.github.mysendell.Main;
+import io.github.mysendell.item.Inventario;
+import io.github.mysendell.item.InventarioHelper;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
+import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.ILocal;
+import io.github.mysendell.mapa.Mapa;
+import io.github.mysendell.mapa.Sala;
+import io.github.mysendell.mapa.objeto.Objeto;
+import io.github.mysendell.mapa.objeto.ObjetoInventario;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Representa um comando executável
@@ -12,33 +22,169 @@ public enum ComandosValidos {
     @SerializedName("comando.ir")
     IR{
         @Override
-        public Resultado executar(String parametros) {
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @NonNull Mapa mapa) {
+            if(parametros == null){
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
+            }
+
             String direcao = Main.getLinguagem().getDirecao(parametros);
 
             if (direcao == null)
-                return new Resultado("resultado.ir.saidaFalha", false, false);
+                return new ResultadoSimples("resultado.ir.saida.falha", false);
 
-            Jogador jogador = Main.getJogador();
-            ILocal novoLocal = jogador.getLocalAtual().getSaida(direcao);
+            Resultado<Sala> novoLocal = jogador.getLocalAtual().acharSaida(direcao);
+            if (!novoLocal.sucediu()) {
+                if(novoLocal.getValor() == null)
+                    return new ResultadoSimples("!{resultado.ir.saida.fechada}!\n" + novoLocal.getMensagem(), false);
+                else
+                    return new ResultadoSimples("resultado.ir.saida.falha", false);
+            }
 
-            if (novoLocal == null)
-                return new Resultado("resultado.ir.saidaFalha", false, false);
-            if (!novoLocal.estaAberta())
-                return new Resultado("resultado.ir.saidaFechada", false, false);
+            mapa.moverJogador(jogador, novoLocal.getValor());
+            String mensagem = "!{resultado.ir.sucesso}!\n";
+            if(!novoLocal.getMensagem().isEmpty())
+                mensagem += novoLocal.getMensagem() + "\n";
+            mensagem += jogador.getLocalAtual().descricaoCompleta();
 
-            Main.getMapa().moverJogador(jogador, novoLocal);
-
-            return new Resultado("resultado.ir.sucesso", false, true);
+            return new ResultadoSimples(mensagem, true);
         }
     },
 
     @SerializedName("comando.observar")
     OBSERVAR{
         @Override
-        public Resultado executar(String parametros) {
-            return new Resultado(Main.getJogador().getLocalAtual().getDescricao(), false, true);
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @Nullable Mapa mapa) {
+            if(parametros == null)
+                return new ResultadoSimples("!{resultado.observar}! " + jogador.getLocalAtual().descricaoCompleta(), true);
+
+            Linguagem linguagem = Main.getLinguagem();
+
+            Sala sala = jogador.getLocalAtual();
+            String parametroTraduzido = linguagem.getEntrada(parametros);
+            if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
+
+            ILocal local = sala.getSaida(parametroTraduzido);
+            if(local != null){
+                if(local.estaAberta())
+                    return new ResultadoSimples("resultado.observar.aberto", true);
+                else
+                    return new ResultadoSimples(local.descricaoCompleta(), true);
+            }
+
+            Item item = sala.getInventario().getItem(parametroTraduzido);
+            if(item != null)
+                return new ResultadoSimples(item.descricaoCompleta(), true);
+
+            Objeto objeto = sala.getObjeto(parametroTraduzido);
+            if(objeto != null)
+                return new ResultadoSimples(objeto.getDescricao(), true);
+
+            return new ResultadoSimples("resultado.observar.falha", false);
+        }
+    },
+
+    @SerializedName("comando.inventario")
+    INVENTARIO{
+        @Override
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @Nullable Mapa mapa) {
+            return new ResultadoSimples("!{resultado.inventario}!\n" + jogador.getMochila().toString(), true);
+        }
+    },
+    @SerializedName("comando.pegar")
+    PEGAR{
+        @Override
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @Nullable Mapa mapa) {
+            if(parametros == null){
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
+            }
+            String[] parametrosSeparados = parametros.split(" ");
+            Linguagem linguagem = Main.getLinguagem();
+
+            Inventario inventario;
+            Sala sala = jogador.getLocalAtual();
+            if(parametrosSeparados.length == 2){
+                Resultado<ObjetoInventario> objetoResultado;
+                objetoResultado = InventarioHelper.getObjetoInventario(sala, parametrosSeparados[1], linguagem);
+                if(!objetoResultado.sucediu()) return new ResultadoSimples(objetoResultado.getMensagem(), false);
+                inventario = objetoResultado.getValor().getInventario();
+            }
+            else
+                inventario = jogador.getLocalAtual().getInventario();
+
+            Resultado<Item> itemResultado = InventarioHelper.getItem(inventario, parametrosSeparados[0], linguagem);
+            if(!itemResultado.sucediu()) return new ResultadoSimples(itemResultado.getMensagem(), false);
+            Item item = itemResultado.getValor();
+
+            if(jogador.getMochila().adicionarItem(item)) {
+                inventario.removeItem(item);
+                return new ResultadoSimples("resultado.pegar.sucesso", true);
+            }
+            else
+                return new ResultadoSimples("resultado.inventario.espaco", false);
+        }
+    },
+    @SerializedName("comando.largar")
+    LARGAR{
+        @Override
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @Nullable Mapa mapa) {
+            if(parametros == null){
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
+            }
+            String[] parametrosSeparados = parametros.split(" ");
+            Linguagem linguagem = Main.getLinguagem();
+
+            Resultado<Item> itemResultado = InventarioHelper.getItem(jogador.getMochila(), parametrosSeparados[0], linguagem);
+            if(!itemResultado.sucediu()) return new ResultadoSimples(itemResultado.getMensagem(), false);
+            Item item = itemResultado.getValor();
+
+            Inventario inventario;
+            Sala sala = jogador.getLocalAtual();
+            if(parametrosSeparados.length == 2){
+                Resultado<ObjetoInventario> objetoResultado;
+                objetoResultado = InventarioHelper.getObjetoInventario(sala, parametrosSeparados[1], linguagem);
+                if(!objetoResultado.sucediu()) return new ResultadoSimples(objetoResultado.getMensagem(), false);
+                inventario = objetoResultado.getValor().getInventario();
+            }
+            else{
+                inventario = sala.getInventario();
+            }
+            if(inventario.adicionarItem(item))
+                return new ResultadoSimples("resultado.inventario.sucesso", true);
+            else
+                return new ResultadoSimples("resultado.inventario.espaco", false);
+        }
+    },
+    @SerializedName("comando.usar")
+    USAR{
+        @Override
+        public ResultadoSimples executar(@Nullable String parametros, @NonNull Jogador jogador, @NonNull Mapa mapa) {
+            if(parametros == null)
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 1, false);
+            String[] parametrosSeparados = parametros.split(" ");
+
+            Linguagem linguagem = Main.getLinguagem();
+
+            Sala sala = jogador.getLocalAtual();
+            String parametroTraduzido = linguagem.getEntrada(parametrosSeparados[0]);
+            if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
+            String codigoItem = null;
+            if(parametrosSeparados.length == 2)
+                codigoItem = linguagem.getItem(parametrosSeparados[1]);
+
+            Objeto objeto = sala.getObjeto(parametroTraduzido);
+            if(objeto != null)
+                return objeto.usarItem(mapa, jogador, codigoItem);
+
+            if(codigoItem == null)
+                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 2, false);
+            ILocal local = sala.getSaida(parametroTraduzido);
+            if(local != null){
+                return local.usarItem(codigoItem);
+            }
+
+            return new ResultadoSimples("resultado.usar.falha", false);
         }
     };
 
-    public abstract Resultado executar(String parametros);
+    public abstract ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa);
 }
