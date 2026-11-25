@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
-public class TelaPrincipal extends Scene{
+public class TelaPrincipal extends Tela{
     private TextField entrada;
     private TextArea historico;
     private CompletableFuture<String> entradaFutura;

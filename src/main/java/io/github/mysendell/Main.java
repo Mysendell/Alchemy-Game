@@ -10,6 +10,7 @@ import javafx.application.Platform;
 import org.jspecify.annotations.Nullable;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.util.concurrent.CountDownLatch;
@@ -57,21 +58,21 @@ public class Main {
                                        @Nullable String itensCodigo, @Nullable String objetosCodigo){
         try {
             linguagem = new Linguagem(linguagemCodigo);
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             terminal.imprimirTexto("Linguagem nao encontrada");
             return; // Todo tratar esse erro
         }
 
         try {
             itemControlador = new ItemControlador(itensCodigo);
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             terminal.imprimirTexto("Itens nao encontrados");
             return;
         }
 
         try {
             mapa = new Mapa(mapaCodigo, objetosCodigo, itemControlador);
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             terminal.imprimirTexto("Mapa nao encontrada");
             return;
         } catch (InvalidMapException e) {

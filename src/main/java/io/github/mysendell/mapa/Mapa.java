@@ -8,8 +8,7 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.objeto.Alavanca;
 import org.jspecify.annotations.NonNull;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
+import java.io.*;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
@@ -38,13 +37,13 @@ public class Mapa {
     private final String portaKey = "porta";
 
 
-    public Mapa(ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+    public Mapa(ItemControlador itemControlador) throws IOException, InvalidMapException {
         inicializarMapa("mapaBase", "objetosBase", itemControlador);
     }
-    public Mapa(String mapaString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+    public Mapa(String mapaString, ItemControlador itemControlador) throws IOException, InvalidMapException {
         inicializarMapa(mapaString, "objetosBase", itemControlador);
     }
-    public Mapa(String mapaString, String objetoString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
+    public Mapa(String mapaString, String objetoString, ItemControlador itemControlador) throws IOException, InvalidMapException {
         inicializarMapa(mapaString, objetoString, itemControlador);
     }
 
@@ -53,25 +52,25 @@ public class Mapa {
      * @param mapaString o nome do arquivo a ser carregado
      * @throws FileNotFoundException caso o arquivo não exista
      */
-    private void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws FileNotFoundException, InvalidMapException {
-        URL arquivoMapa = getClass().getResource("/mapa/"+mapaString + ".json");
-        if(arquivoMapa == null)
-            throw new FileNotFoundException();
-        JsonReader readerMapa = new JsonReader(new FileReader(arquivoMapa.getFile()));
+    private void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws IOException, InvalidMapException {
+        try (InputStream arquivoMapa = getClass().getResourceAsStream("/mapa/"+mapaString + ".json")) {
+            if (arquivoMapa == null)
+                throw new FileNotFoundException();
+            JsonReader readerMapa = new JsonReader(new InputStreamReader(arquivoMapa));
+            JsonObject mapaJson = JsonParser.parseReader(readerMapa).getAsJsonObject();
 
-        URL arquivoObjetos = getClass().getResource("/mapa/"+objetoString + ".json");
-        if(arquivoObjetos == null)
-            throw new FileNotFoundException();
-        JsonReader readerObjetos = new JsonReader(new FileReader(arquivoObjetos.getFile()));
+            try (InputStream arquivoObjetos = getClass().getResourceAsStream("/mapa/" + objetoString + ".json")) {
+                if (arquivoObjetos == null)
+                    throw new FileNotFoundException();
+                JsonReader readerObjetos = new JsonReader(new InputStreamReader(arquivoObjetos));
+                JsonObject objetosJson = JsonParser.parseReader(readerObjetos).getAsJsonObject();
+                instanciaSalas(itemControlador, mapaJson, objetosJson);
+            }
 
-        JsonObject mapaJson = JsonParser.parseReader(readerMapa).getAsJsonObject();
-        JsonObject objetosJson = JsonParser.parseReader(readerObjetos).getAsJsonObject();
+            instanciarTransicoes(mapaJson);
 
-        instanciaSalas(itemControlador, mapaJson, objetosJson);
-
-        instanciarTransicoes(mapaJson);
-
-        inicio = (Sala) getLocal(mapaJson.get(inicioKey).getAsString());
+            inicio = (Sala) getLocal(mapaJson.get(inicioKey).getAsString());
+        }
     }
 
     private void instanciaSalas(ItemControlador itemControlador, @NonNull JsonObject mapaJson, @NonNull JsonObject objetosJson) throws InvalidMapException{

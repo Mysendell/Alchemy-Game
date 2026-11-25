@@ -10,7 +10,9 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
-public class TelaInicial extends Scene {
+public class TelaInicial extends Tela {
+    Label mensagemErro;
+
     public TelaInicial() {
         super(new ScrollPane());
         ScrollPane scrollPane = (ScrollPane) super.getRoot();
@@ -56,9 +58,13 @@ public class TelaInicial extends Scene {
                     itens.getText(), objetos.getText());
         });
 
+        mensagemErro = new Label();
+        mensagemErro.getStyleClass().add("label");
+
         scrollPane.setContent(root);
         root.getChildren().add(botaoJogar);
         root.getChildren().add(configuracoes);
+        root.getChildren().add(mensagemErro);
         configuracoes.getChildren().add(linguagemLabel);
         configuracoes.getChildren().add(linguagem);
         configuracoes.getChildren().add(mapaLabel);
@@ -67,5 +73,10 @@ public class TelaInicial extends Scene {
         configuracoes.getChildren().add(itens);
         configuracoes.getChildren().add(objetosLabel);
         configuracoes.getChildren().add(objetos);
+    }
+
+    @Override
+    public void imprimirTexto(String texto) {
+        mensagemErro.setText(texto);
     }
 }

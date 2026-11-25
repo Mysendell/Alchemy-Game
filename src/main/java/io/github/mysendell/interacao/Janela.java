@@ -16,6 +16,7 @@ import java.util.concurrent.ExecutionException;
 public class Janela extends Application implements ITerminal {
     private TelaPrincipal telaPrincipal;
     private TelaInicial telaInicial;
+    private Tela telaAtual;
     private Stage principal;
 
 
@@ -37,7 +38,7 @@ public class Janela extends Application implements ITerminal {
 
     @Override
     public void imprimirTexto(String texto) {
-        telaPrincipal.imprimirTexto(texto);
+        telaAtual.imprimirTexto(texto);
     }
 
     @Override
@@ -53,11 +54,13 @@ public class Janela extends Application implements ITerminal {
         telaPrincipal = new TelaPrincipal();
         telaInicial = new TelaInicial();
         principal.setMaximized(true);
-        principal.setScene(telaInicial);
+        telaAtual = telaInicial;
+        principal.setScene(telaAtual);
         principal.show();
     }
 
     public void iniciarJogo(){
-        principal.setScene(telaPrincipal);
+        telaAtual = telaPrincipal;
+        principal.setScene(telaAtual);
     }
 }
