@@ -17,7 +17,7 @@ O jogo é composto por várias salas, comandos e items.
 ### Mapa
 
 As salas iniciais, e os items contidos na mesma são
-armazenadas em um arquivo JSON em [mapa](/src/main/resources/mapa)
+armazenadas em um arquivo JSON em [mapa](/src/main/resources/mapa)<br>
 O formato válido é um objeto contendo três chaves:<br>
 - sala, que contém um array, com cada elemento descrevendo uma sala
   - codigo

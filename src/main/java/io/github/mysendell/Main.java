@@ -6,10 +6,12 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
+import javafx.application.Platform;
 
 import java.io.FileNotFoundException;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
 
 public class Main {
     public static final Path basePath = FileSystems.getDefault().getPath("src/main/resources").toAbsolutePath();
@@ -21,8 +23,9 @@ public class Main {
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
 
-    public static void main(String[] args) {
-        terminal = Terminal.getInstance();
+    public static void main(String[] args) throws InterruptedException {
+        terminal = new Janela();
+
         leitor = new Leitor(terminal);
         try {
             linguagem = new Linguagem("pt_br");
@@ -47,12 +50,11 @@ public class Main {
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
-        terminal.imprimirTexto("Bem Vindo!\n");
+        terminal.imprimirTexto("Bem Vindo!");
         terminal.imprimirTexto(linguagem.getTextoFormatado(jogador.getLocalAtual().descricaoCompleta())+"\n");
         boolean saindo = false;
 
         while(!saindo) {
-            terminal.imprimirTexto("> ");
             Comando comando = leitor.proximoComando(linguagem);
             saindo = processarComando(comando);
         }

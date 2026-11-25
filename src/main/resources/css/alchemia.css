@@ -1,0 +1,17 @@
+.root{
+    -fx-background-color: black;
+    -fx-alignment: center;
+}
+.entrada{
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+.historico{
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+.historico .content,
+.historico .scroll-pane,
+.historico .scroll-pane .viewport{
+    -fx-background-color: transparent;
+}

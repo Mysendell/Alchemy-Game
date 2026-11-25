@@ -8,21 +8,14 @@ import java.util.Scanner;
  * @see ITerminal
  */
 public class Terminal implements ITerminal{
-    private static Terminal terminal;
     private final Scanner scanner;
 
-    private Terminal() {
+    public Terminal() {
         scanner = new Scanner(System.in);
     }
 
-    public static Terminal getInstance(){
-        if(terminal == null)
-            terminal = new Terminal();
-        return terminal;
-    }
-
     public void imprimirTexto(String texto){
-        System.out.print(texto);
+        System.out.println(texto);
     }
 
     public String lerEntrada() {
