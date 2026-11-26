@@ -74,12 +74,6 @@
       "tipo": 1
     },
     {
-      "codigo": "corrDormitorios",
-      "descricao": "salas.corrDormitorios.desc",
-      "nome": "salas.corrDormitorios",
-      "tipo": 1
-    },
-    {
       "codigo": "enfermaria",
       "descricao": "salas.enfermaria.desc",
       "nome": "salas.enfermaria",
@@ -454,6 +448,14 @@
         "direcaoVolta": "direcao.norte",
         "para": "jardimSubterraneo"
       }
+    ],
+    "dormJogador": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "dormitorios"
+      }
     ]
   },
 
@@ -464,5 +466,5 @@
 
 
 
-  "inicio": "dormitorios"
+  "inicio": "dormJogador"
 }

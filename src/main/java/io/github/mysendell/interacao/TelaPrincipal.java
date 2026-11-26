@@ -1,18 +1,15 @@
 package io.github.mysendell.interacao;
 
 import javafx.event.ActionEvent;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
-public class TelaPrincipal extends Tela{
+public class TelaPrincipal extends Tela{ //todo fazer tela cheia
     private TextField entrada;
     private TextArea historico;
     private CompletableFuture<String> entradaFutura;

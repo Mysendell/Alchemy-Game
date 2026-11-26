@@ -9,10 +9,7 @@ import io.github.mysendell.mapa.Mapa;
 import javafx.application.Platform;
 import org.jspecify.annotations.Nullable;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
 import java.util.concurrent.CountDownLatch;
 
 public class Main {
@@ -34,7 +31,7 @@ public class Main {
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
-        terminal.imprimirTexto("Bem Vindo!");
+        //terminal.imprimirTexto("Bem Vindo!\n");
         terminal.imprimirTexto(linguagem.getTextoFormatado(jogador.getLocalAtual().descricaoCompleta())+"\n");
         boolean saindo = false;
 
