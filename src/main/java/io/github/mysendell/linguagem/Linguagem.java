@@ -5,11 +5,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
+import io.github.mysendell.ArquivoHelper;
 import io.github.mysendell.interacao.ComandosValidos;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.*;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -40,21 +42,19 @@ public class Linguagem {
     /**
      *
      * @param codigoLinguagem o codigo da linguagem a ser lido, ex: pt_br, en_us, es_mx
-     * @throws FileNotFoundException caso o {@code codigoLinguagem} seja invalido
+     * @throws IOException caso o {@code codigoLinguagem} seja invalido
      */
     public Linguagem(String codigoLinguagem) throws IOException {
-        try (InputStream nomeArquivo = getClass().getResourceAsStream("/linguagem/" + codigoLinguagem + ".json")) {
-            if(nomeArquivo == null) throw new FileNotFoundException();
-            JsonReader reader = new JsonReader(new InputStreamReader(nomeArquivo));
-            JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
-            Gson gson = new Gson();
-            // Lê os mapas do arquivo json
-            comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
-            direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), StringMapType);
-            textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), StringMapType);
-            itemsMap = gson.fromJson(jsonObject.getAsJsonObject(itensKey), StringMapType);
-            objetosMap = gson.fromJson(jsonObject.getAsJsonObject(objetosKey), StringMapType);
-        }
+        JsonReader JsonReader = ArquivoHelper.lerJson("/linguagem/", codigoLinguagem + ".json");
+        JsonObject jsonObject = JsonParser.parseReader(JsonReader).getAsJsonObject();
+        Gson gson = new Gson();
+        // Lê os mapas do arquivo json
+        comandosMap = gson.fromJson(jsonObject.getAsJsonObject(comandosKey), comandosMapType);
+        direcoesMap = gson.fromJson(jsonObject.getAsJsonObject(direcoesKey), StringMapType);
+        textosMap = gson.fromJson(jsonObject.getAsJsonObject(textoKey), StringMapType);
+        itemsMap = gson.fromJson(jsonObject.getAsJsonObject(itensKey), StringMapType);
+        objetosMap = gson.fromJson(jsonObject.getAsJsonObject(objetosKey), StringMapType);
+
 
         // Adiciona os comandos, direcoes e itens a texto
         for(String chave : comandosMap.keySet()){

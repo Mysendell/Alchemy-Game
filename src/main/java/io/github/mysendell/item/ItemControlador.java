@@ -2,6 +2,7 @@ package io.github.mysendell.item;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
+import io.github.mysendell.ArquivoHelper;
 
 import java.io.*;
 import java.net.URL;
@@ -17,27 +18,25 @@ public class ItemControlador {
     public ItemControlador() throws IOException {
         this("mapaBase");
     }
+
     public ItemControlador(String codigoItens) throws IOException {
         itens = new HashMap<>();
-        try (InputStream nomeArquivo = getClass().getResourceAsStream("/item/"+codigoItens + ".json")) {
-            if (nomeArquivo == null)
-                throw new FileNotFoundException();
-            JsonReader reader = new JsonReader(new InputStreamReader(nomeArquivo));
-            JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
-            Gson gson = new Gson();
+        JsonReader reader = ArquivoHelper.lerJson("/item/", codigoItens + ".json");
+        JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
+        Gson gson = new Gson();
 
-            for (JsonElement itemJEl : jsonArray) {
-                Item item = gson.fromJson(itemJEl, Item.class);
-                adicionarItem(item);
-            }
+        for (JsonElement itemJEl : jsonArray) {
+            Item item = gson.fromJson(itemJEl, Item.class);
+            adicionarItem(item);
         }
+
     }
 
-    public void adicionarItem(Item item){
+    public void adicionarItem(Item item) {
         itens.put(item.getCodigo(), item);
     }
 
-    public Item getItem(String codigo){
+    public Item getItem(String codigo) {
         return itens.get(codigo);
     }
 }
