@@ -2,6 +2,7 @@ package io.github.mysendell.mapa.objeto;
 
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Inventario;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
@@ -18,7 +19,7 @@ public class Caldeirao extends ObjetoInventario{
     }
 
     @Override
-    public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable String codigoItem) {
+    public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable Item item) {
         return null;
     }
 }

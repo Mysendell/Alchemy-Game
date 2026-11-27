@@ -3,6 +3,7 @@ package io.github.mysendell.mapa;
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Inventario;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.mapa.objeto.Objeto;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -66,7 +67,7 @@ public class Sala implements ILocal {
     }
 
     @Override
-    public ResultadoSimples usarItem(@NonNull String codigo) {
+    public ResultadoSimples usarItem(@NonNull Item item) {
         return new ResultadoSimples("!{salas.porta.semUso}!", false);
     }
 

@@ -1,6 +1,7 @@
 package io.github.mysendell.mapa.objeto;
 
 import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
 import io.github.mysendell.mapa.PortaSimples;
@@ -29,7 +30,7 @@ public class Alavanca extends Objeto{
     }
 
     @Override
-    public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable String codigoItem) {
+    public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable Item item) {
         return executar(mapa, jogador);
     }
 }

@@ -3,6 +3,7 @@ package io.github.mysendell.mapa;
 import io.github.mysendell.alchemia.CompostoAlchemico;
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
 import org.jspecify.annotations.NonNull;
 
 public class PortaSimples implements ILocal{
@@ -40,8 +41,8 @@ public class PortaSimples implements ILocal{
     }
 
     @Override
-    public ResultadoSimples usarItem(@NonNull String codigo) {
-        if(chave.equals(codigo) && !aberta){
+    public ResultadoSimples usarItem(@NonNull Item item) {
+        if(chave.equals(item.getCodigo()) && !aberta){
             aberta = true;
             return new ResultadoSimples("!{salas.porta.aberta}!", true);
         }

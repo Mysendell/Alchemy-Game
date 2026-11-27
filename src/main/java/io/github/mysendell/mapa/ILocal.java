@@ -2,6 +2,7 @@ package io.github.mysendell.mapa;
 
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -14,5 +15,5 @@ public interface ILocal {
     boolean estaAberta();
     String getCodigo();
     String descricaoCompleta();
-    ResultadoSimples usarItem(@NonNull String codigo);
+    ResultadoSimples usarItem(@NonNull Item item);
 }

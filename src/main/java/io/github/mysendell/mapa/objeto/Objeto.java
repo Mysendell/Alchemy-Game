@@ -1,6 +1,7 @@
 package io.github.mysendell.mapa.objeto;
 
 import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
@@ -27,7 +28,7 @@ public abstract class Objeto {
 
     abstract public @NonNull ResultadoSimples executar(@NonNull Mapa mapa, @NonNull Jogador jogador);
 
-    abstract public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable String codigoItem);
+    abstract public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @Nullable Item item);
 
     public String getDescricao(){
         return descricao;
