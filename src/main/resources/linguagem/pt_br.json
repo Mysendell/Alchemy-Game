@@ -39,6 +39,10 @@
     "resultado.largar.sucesso": "Você largou o item",
     "resultado.parametros.faltando": "Número insuficiente de parâmetros. Este comando espera: ",
 
+    "resultado.alchemia.insuficiente" : "",
+    "resultado.alchemia.removido" : "",
+    "composto.desconhecido": "",
+
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
     "salas.porta.fechada": "A porta está trancada",

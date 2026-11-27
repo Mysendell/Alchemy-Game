@@ -1,5 +1,7 @@
 package io.github.mysendell.item;
 
+import io.github.mysendell.alchemia.CompostoAlchemico;
+
 /**
  * Representa um item
  */
@@ -8,6 +10,8 @@ public class Item {
     private String descricao;
     private double peso;
     private String codigo;
+    private CompostoAlchemico composto;
+    private String catalizador;
 
     public Item(String nome, String descricao, double peso, String codigo) {
         this.nome = nome;

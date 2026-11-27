@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import io.github.mysendell.ArquivoHelper;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -55,5 +56,17 @@ public class AlchemiaControlador {
 
     public @Nullable CompostoAlchemico getComposto(@Nullable String nome){
         return compostos.get(nome);
+    }
+
+    public @Nullable CatalizadorAlchemico getCatalizador(@Nullable String nome){
+        return catalizadores.get(nome);
+    }
+
+    public @Nullable ParticulaAlchemica getParticula(@Nullable int numero){
+        return particulas[numero];
+    }
+
+    public @NonNull CompostoAlchemico[] getAllCompostos(){
+        return compostos.values().toArray(new CompostoAlchemico[0]);
     }
 }
