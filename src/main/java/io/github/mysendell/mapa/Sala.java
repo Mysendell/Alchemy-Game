@@ -54,10 +54,10 @@ public class Sala implements ILocal {
             descricaoCompleta.append("\n!{salas.item}!\n").append(inventario);
         if(saidas.isEmpty()) descricaoCompleta.append("\n!{salas.semSaida}!");
         else {
-            if(saidas.size() > 1) descricaoCompleta.append("\n!{salas.saidas}!\n").append(saidas);
+            if(saidas.size() > 1) descricaoCompleta.append("\n!{salas.saidas}!\n");
             else descricaoCompleta.append("\n!{salas.saida}!\n");
             for(String chave: saidas.keySet()) {
-                descricaoCompleta.append("!{").append(chave).append("}!/"); //todo tratar
+                descricaoCompleta.append("!{").append(chave).append("}! "); //todo tratar
             }
             descricaoCompleta = new StringBuilder(descricaoCompleta.substring(0, descricaoCompleta.length() - 1));
         }

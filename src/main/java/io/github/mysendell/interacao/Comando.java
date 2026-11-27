@@ -38,7 +38,7 @@ public class Comando {
      * @see ComandosValidos
      * @see Resultado
      */
-    public Resultado executar(Jogador jogador, Mapa mapa){
+    public ResultadoSimples executar(Jogador jogador, Mapa mapa){
         return comandoPrincipal.executar(parametros, jogador, mapa);
     }
 }

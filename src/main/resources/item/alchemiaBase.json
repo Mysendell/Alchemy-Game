@@ -1,0 +1,57 @@
+{
+  "particulas": [
+    {
+      "numero": 2,
+      "nome": "Vitae",
+      "antiNome": "Mors"
+    },
+    {
+      "numero": 3,
+      "nome": "Terra"
+    },
+    {
+      "numero": 5,
+      "nome": "Aqua"
+    },
+    {
+      "numero": 7,
+      "nome": "Aer"
+    },
+    {
+      "numero": 11,
+      "nome": "Ignis"
+    }
+  ],
+  "catalizadores": [
+    {
+      "junta": [1,1,0,0,0],
+      "cria": [0,0,0,0,0],
+      "remove": [0,0,0,0,0],
+      "nome": "BiologicalSalt"
+    },
+    {
+      "separa": [0,0,0,0,0],
+      "nome": "Alkahest"
+    },
+    {
+      "separa": [1,1,1,0,0],
+      "cria": [0,0,1,0,0],
+      "remove": [0,0,1,0,0],
+      "nome": "BiologicalSolver"
+    }
+  ],
+  "compostos": [
+    {
+      "elementos": [1,1,1,0,0],
+      "nome": "composto.planta"
+    },
+    {
+      "elementos": [1,3,0,0,0],
+      "nome": "composto.madeira"
+    },
+    {
+      "elementos": [0,3,0,0,2],
+      "nome": "composto.metal"
+    }
+  ]
+}

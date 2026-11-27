@@ -52,10 +52,16 @@ public class TelaInicial extends Tela {
         objetos.getStyleClass().add("entrada");
         objetosLabel.getStyleClass().add("label");
 
+        TextField alchemia = new TextField("alchemiaBase");
+        Label alchemiaLabel = new Label("Alchemia:");
+        alchemiaLabel.setLabelFor(alchemia);
+        alchemia.getStyleClass().add("entrada");
+        alchemiaLabel.getStyleClass().add("label");
+
         Button botaoJogar = new Button("JOGAR");
         botaoJogar.setOnAction((ActionEvent event) -> {
             Main.iniciarContexto(linguagem.getText(), mapa.getText(),
-                    itens.getText(), objetos.getText());
+                    itens.getText(), objetos.getText(), alchemia.getText());
         });
 
         mensagemErro = new Label();
@@ -73,6 +79,8 @@ public class TelaInicial extends Tela {
         configuracoes.getChildren().add(itens);
         configuracoes.getChildren().add(objetosLabel);
         configuracoes.getChildren().add(objetos);
+        configuracoes.getChildren().add(alchemiaLabel);
+        configuracoes.getChildren().add(alchemia);
     }
 
     @Override

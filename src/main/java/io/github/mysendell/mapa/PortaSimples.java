@@ -1,5 +1,6 @@
 package io.github.mysendell.mapa;
 
+import io.github.mysendell.alchemia.CompostoAlchemico;
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
 import org.jspecify.annotations.NonNull;
@@ -10,6 +11,8 @@ public class PortaSimples implements ILocal{
     private String saida1Direcao, saida2Direcao;
     private boolean aberta;
     private final String codigo;
+    private CompostoAlchemico compostos;
+    private CompostoAlchemico[] necessarios;
 
     public PortaSimples(Sala saida1, Sala saida2, String saida1Direcao, String saida2Direcao, String codigo) {
         this.saida1 = saida1;

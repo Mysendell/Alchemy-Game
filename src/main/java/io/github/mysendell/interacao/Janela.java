@@ -38,7 +38,7 @@ public class Janela extends Application implements ITerminal {
 
     @Override
     public void imprimirTexto(String texto) {
-        telaAtual.imprimirTexto(texto);
+        Platform.runLater(() -> telaAtual.imprimirTexto(texto));
     }
 
     @Override
