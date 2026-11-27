@@ -2,7 +2,6 @@ package io.github.mysendell.item;
 
 import io.github.mysendell.Main;
 import io.github.mysendell.interacao.Resultado;
-import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.Sala;
 import io.github.mysendell.mapa.objeto.Objeto;
@@ -10,10 +9,13 @@ import io.github.mysendell.mapa.objeto.ObjetoInventario;
 
 public class InventarioHelper {
     public static Resultado<Item> getItem(Inventario inventario, String entrada, Linguagem linguagem){
-        String itemCodigo = Main.getLinguagem().getItem(entrada);
+        String itemCodigo = linguagem.getItem(entrada);
         Item item = inventario.getItem(itemCodigo);
-        if(item == null)
-            return new Resultado<>("resultado.inventario.item.inexistente", false);
+        if(item == null) {
+            item = Main.getItemControlador().getItem(entrada); // Items compostos
+            if(item == null)
+                return new Resultado<>("resultado.inventario.item.inexistente", false);
+        }
         return new Resultado<>("resultado.inventario.sucesso", true, item);
     }
     public static Resultado<ObjetoInventario> getObjetoInventario(Sala sala, String entrada, Linguagem linguagem){

@@ -169,22 +169,23 @@ public enum ComandosValidos {
             Sala sala = jogador.getLocalAtual();
             String parametroTraduzido = linguagem.getEntrada(parametrosSeparados[0]);
             if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
-            Item item = null;
-            if(parametrosSeparados.length == 2)
-                item = InventarioHelper.getItem(jogador.getMochila(), parametrosSeparados[1], linguagem).getValor();
-
 
             Objeto objeto = sala.getObjeto(parametroTraduzido);
-            if(objeto != null)
-                return objeto.usarItem(mapa, jogador, item);
+            if(objeto != null && parametrosSeparados.length == 1)
+                return objeto.executar(mapa, jogador);
 
-            if(parametrosSeparados.length != 2)
-                return new ResultadoSimples("!{resultado.parametros.faltando}!" + 2, false);
-            if(item == null)
-                return new ResultadoSimples("!{resultado.inventario.item.inexistente}!", false);
-            ILocal local = sala.getSaida(parametroTraduzido);
-            if(local != null){
-                return local.usarItem(item);
+
+            if(parametrosSeparados.length == 2) {
+                Resultado<Item> itemResultado= InventarioHelper.getItem(jogador.getMochila(), parametrosSeparados[1], linguagem);
+                if (!itemResultado.sucediu()) return new ResultadoSimples(itemResultado.getMensagem(), false);
+
+                if(objeto != null)
+                    return objeto.usarItem(mapa, jogador, itemResultado.getValor());
+
+                ILocal local = sala.getSaida(parametroTraduzido);
+                if (local != null) {
+                    return local.usarItem(itemResultado.getValor());
+                }
             }
 
             return new ResultadoSimples("resultado.usar.falha", false);

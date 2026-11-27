@@ -106,4 +106,8 @@ public class Main {
     public static AlchemiaControlador getAlchemiaControlador() {
         return alchemiaControlador;
     }
+
+    public static ItemControlador getItemControlador() {
+        return itemControlador;
+    }
 }

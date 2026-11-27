@@ -1,11 +1,13 @@
 package io.github.mysendell.item;
 
-import com.google.gson.*;
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import io.github.mysendell.ArquivoHelper;
 
-import java.io.*;
-import java.net.URL;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,6 +16,7 @@ import java.util.Map;
  */
 public class ItemControlador {
     private final Map<String, Item> itens;
+    private int compostoId = 0;
 
     public ItemControlador() throws IOException {
         this("mapaBase");
@@ -38,5 +41,10 @@ public class ItemControlador {
 
     public Item getItem(String codigo) {
         return itens.get(codigo);
+    }
+
+    public String getCompostoId(){
+        ++compostoId;
+        return "CMPST-"+compostoId;
     }
 }

@@ -71,6 +71,13 @@ public class CompostoAlchemico {
         return magnitude;
     }
 
+    public void clear(){
+        int length = elementos.length;
+        for(int i=0; i < length; i++){
+            elementos[i] = 0;
+        }
+    }
+
     public int[] semelhancas(CompostoAlchemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         return semelhancas(elementosSecundario);

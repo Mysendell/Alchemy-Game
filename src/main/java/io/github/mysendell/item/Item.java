@@ -13,11 +13,12 @@ public class Item {
     private CompostoAlchemico composto;
     private String catalizador;
 
-    public Item(String nome, String descricao, double peso, String codigo) {
+    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto) {
         this.nome = nome;
         this.descricao = descricao;
         this.peso = peso;
         this.codigo = codigo;
+        this.composto = composto;
     }
 
     public String getNome() {
@@ -54,5 +55,13 @@ public class Item {
 
     public void setCodigo(String codigo) {
         this.codigo = codigo;
+    }
+
+    public CompostoAlchemico getComposto() {
+        return composto;
+    }
+
+    public String getCatalizador() {
+        return catalizador;
     }
 }

@@ -41,7 +41,11 @@
 
     "resultado.alchemia.insuficiente" : "",
     "resultado.alchemia.removido" : "",
+    "resultado.alchemia.catalizador.falta": "",
+    "resultado.alchemia.catalizador.adicionado": "",
+    "resultado.alchemia.criado": "",
     "composto.desconhecido": "",
+    "composto.desc": "",
 
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
