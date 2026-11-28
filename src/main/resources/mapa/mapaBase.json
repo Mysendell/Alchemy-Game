@@ -174,16 +174,9 @@
       "descricao": "salas.dormitorios.desc",
       "nome": "salas.dormitorios",
       "tipo": 1
-    },
-
-
-
-
-
-
-
-
-
+    }
+  ],
+  "portas": [
     {
       "codigo": "portaEstabulo",
       "descricao": "salas.portaEstabulo.desc",

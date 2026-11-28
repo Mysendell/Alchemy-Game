@@ -9,9 +9,7 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.objeto.Alavanca;
 import org.jspecify.annotations.NonNull;
 
-import java.io.*;
-import java.net.URISyntaxException;
-import java.net.URL;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -29,6 +27,7 @@ public class Mapa {
     private Sala inicio;
 
     private final String salasKey = "salas";
+    private final String portasKey = "portas";
     private final String tiposKey = "tipo";
     private final String inicioKey = "inicio";
     private final String transicoesKey = "transicoes";
@@ -79,28 +78,23 @@ public class Mapa {
         Gson gson = new Gson();
         for (JsonElement localJEl : locaisJson) {
             JsonObject localJObj = localJEl.getAsJsonObject();
-            JsonElement tipo = localJObj.get(tiposKey);
-            if (tipo == null)
-                throw new InvalidMapException("Salas não contem tipo");
-            switch (tipo.getAsInt()) {
-                case 1 -> {
-                    Sala sala = gson.fromJson(localJObj, Sala.class);
-                    adicionarLocal(sala);
-                    JsonArray itemsArray = localJObj.getAsJsonArray(itensKey);
-                    if (itemsArray != null)
-                        for (JsonElement itemJEl : itemsArray) {
-                            Item item = itemControlador.getItem(itemJEl.getAsString());
-                            sala.getInventario().adicionarItem(item);
-                        }
-                    JsonArray objetosArray = localJObj.getAsJsonArray(objetosKey);
-                    if (objetosArray != null)
-                        instanciarObjetos(sala, objetosArray, objetosJson);
+            Sala sala = gson.fromJson(localJObj, Sala.class);
+            adicionarLocal(sala);
+            JsonArray itemsArray = localJObj.getAsJsonArray(itensKey);
+            if (itemsArray != null)
+                for (JsonElement itemJEl : itemsArray) {
+                    Item item = itemControlador.getItem(itemJEl.getAsString());
+                    sala.getInventario().adicionarItem(item);
                 }
-                case 2 -> {  // TODO more compact way to start doors
-                    PortaSimples portaSimples = gson.fromJson(localJObj, PortaSimples.class);
-                    adicionarLocal(portaSimples);
-                }
+            JsonArray objetosArray = localJObj.getAsJsonArray(objetosKey);
+            if (objetosArray != null)
+                    instanciarObjetos(sala, objetosArray, objetosJson);
             }
+        JsonArray portasJson = mapaJson.getAsJsonArray(portasKey);
+        for (JsonElement localJEl : portasJson) {
+            JsonObject localJObj = localJEl.getAsJsonObject();
+            PortaSimples portaSimples = gson.fromJson(localJObj, PortaSimples.class);
+            adicionarLocal(portaSimples);
         }
     }
 
