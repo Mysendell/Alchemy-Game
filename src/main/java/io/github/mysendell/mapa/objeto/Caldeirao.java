@@ -38,22 +38,30 @@ public class Caldeirao extends ObjetoInventario{
         if(catalizador == null)
             return new ResultadoSimples("!{resultado.alchemia.catalizador.falta}!", false);
 
+        CompostoAlchemico solidoCopia = solido.clone();
+        CompostoAlchemico dissolvidoCopia = dissolvido.clone();
+        CompostoAlchemico resultadoCopia = resultado.clone();
+
         ResultadoSimples resultadoOperacao;
-        resultadoOperacao = realizarOperacao(catalizador.getSepara(), solido, dissolvido);
+        resultadoOperacao = realizarOperacao(catalizador.getSepara(), solidoCopia, dissolvidoCopia);
         if(!resultadoOperacao.sucediu()) return resultadoOperacao;
 
-        resultadoOperacao = realizarOperacao(catalizador.getJunta(), dissolvido, resultado);
+        resultadoOperacao = realizarOperacao(catalizador.getJunta(), dissolvidoCopia, resultadoCopia);
         if(!resultadoOperacao.sucediu()) return resultadoOperacao;
 
-        if(catalizador.getCria() != null)
-            resultado.adicionar(catalizador.getCria());
-
-        realizarOperacao(catalizador.getSepara(), solido, null);
+        realizarOperacao(catalizador.getRemove(), solidoCopia, null);
         if(!resultadoOperacao.sucediu()){
-            realizarOperacao(catalizador.getSepara(), dissolvido, null);
+            realizarOperacao(catalizador.getRemove(), dissolvidoCopia, null);
             if(!resultadoOperacao.sucediu())
                 return resultadoOperacao;
         }
+
+        solido = solidoCopia;
+        dissolvido = dissolvidoCopia;
+        resultado = resultadoCopia;
+
+        if(catalizador.getCria() != null)
+            resultado.adicionar(catalizador.getCria());
 
         return new ResultadoSimples("!{resultado.alchemia.compost.adicionado}!", true);
     }
@@ -70,12 +78,21 @@ public class Caldeirao extends ObjetoInventario{
         return new ResultadoSimples("!{resultado.alchemia.compost.adicionado}!", true);
     }
 
-    private void realizarOperacao(@Nullable CompostoAlchemico operacao, CompostoAlchemico receptor){
-
-    }
-
     private void atualizarSolido(){
         for(Item item : ((InventarioCaulderao) inventario).getItensNovos())
             solido.adicionar(item.getComposto());
+    }
+
+    @Override
+    public String descricaoLonga(){
+        StringBuilder desc = new StringBuilder(super.descricaoLonga());
+        if(resultado.magnitude() > 0)
+            desc.append("\n").append(resultado);
+        if(dissolvido.magnitude() > 0)
+            desc.append("\n").append(dissolvido);
+        if(solido.magnitude() > 0)
+            desc.append("\n").append(solido);
+
+        return desc.toString();
     }
 }

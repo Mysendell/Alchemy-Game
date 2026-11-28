@@ -40,6 +40,13 @@
     "resultado.largar.sucesso": "Você largou o item",
     "resultado.parametros.faltando": "Número insuficiente de parâmetros. Este comando espera: ",
 
+    "resultado.puzzle.reiniciado": "",
+    "resultado.puzzle.adicionado": "",
+    "resultado.puzzle.tentativasExcedidas": "",
+    "resultado.puzzle.completo": "",
+    "resultado.puzzle.completoLongo": "",
+    "resultado.puzzle.naoCompleto": "",
+
     "resultado.alchemia.insuficiente" : "",
     "resultado.alchemia.removido" : "",
     "resultado.alchemia.catalizador.falta": "",
@@ -126,6 +133,8 @@
     "objetos.alavancaAC": "Uma alavanca de madeira e pedra",
     "objetos.alavancaAC.sucesso": "A porta se abre",
     "objetos.alavancaAC.falha": "Você não é capaz de puxar a alavanca",
+    "objetos.itens": "",
+    "objetos.item": "",
 
     "misc.kilos": "Kg",
 

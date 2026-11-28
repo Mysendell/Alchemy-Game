@@ -77,7 +77,7 @@ public enum ComandosValidos {
 
             Objeto objeto = sala.getObjeto(parametroTraduzido);
             if(objeto != null)
-                return new ResultadoSimples(objeto.getDescricao(), true);
+                return new ResultadoSimples(objeto.descricaoLonga(), true);
 
             return new ResultadoSimples("resultado.observar.falha", false);
         }

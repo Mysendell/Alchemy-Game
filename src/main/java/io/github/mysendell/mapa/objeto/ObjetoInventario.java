@@ -13,4 +13,14 @@ public abstract class ObjetoInventario extends Objeto{
     public Inventario getInventario() {
         return inventario;
     }
+
+    @Override
+    public String descricaoLonga(){
+        StringBuilder desc = new StringBuilder(super.descricaoLonga());
+        if(inventario.tamanho() > 1)
+            desc.append("\n!{objeto.itens}!\n").append(inventario);
+        else if (inventario.tamanho() == 1)
+            desc.append("\n!{objeto.item}!\n").append(inventario);
+        return desc.toString();
+    }
 }

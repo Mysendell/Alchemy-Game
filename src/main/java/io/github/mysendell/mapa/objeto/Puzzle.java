@@ -1,0 +1,80 @@
+package io.github.mysendell.mapa.objeto;
+
+import io.github.mysendell.alchemia.CompostoAlchemico;
+import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
+import io.github.mysendell.jogador.Jogador;
+import io.github.mysendell.mapa.Mapa;
+import org.jspecify.annotations.NonNull;
+
+public abstract class Puzzle extends Objeto{
+    private CompostoAlchemico incial;
+    protected CompostoAlchemico atual;
+    private CompostoAlchemico[] alvos;
+    private int pureza;
+    private int usos;
+    private int usosAtual;
+    private boolean completado = false;
+
+    public Puzzle(String nome, String descricao, String codigo) {
+        super(nome, descricao, codigo);
+    }
+
+    protected abstract ResultadoSimples darRecompensa(@NonNull Mapa mapa, @NonNull Jogador jogador);
+    protected abstract ResultadoSimples tirarRecompensa(@NonNull Mapa mapa, @NonNull Jogador jogador);
+
+    protected ResultadoSimples reset(@NonNull Mapa mapa, @NonNull Jogador jogador){
+        usosAtual = usos;
+        atual = incial.clone();
+        if(completado){
+            ResultadoSimples resultadoSimples = tirarRecompensa(mapa, jogador);
+            if(resultadoSimples.sucediu())
+                completado = false;
+            else
+                return resultadoSimples;
+        }
+        return new ResultadoSimples("!{resultado.puzzle.reiniciado}!", true);
+    }
+
+    public boolean completo(){
+        for(CompostoAlchemico alvo : alvos){
+            if(atual.contem(alvo)){
+                int variacao = alvo.magnitude() / atual.magnitude();
+                if(pureza <= variacao)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String descricaoLonga(){
+        String desc = super.descricaoLonga();
+        if(completado)
+            desc += "| !{resultado.puzzle.completo}!";
+        else
+            desc += "| !{resultado.puzzle.naoCompleto}!";
+        return desc;
+    }
+
+    @Override
+    public @NonNull ResultadoSimples executar(@NonNull Mapa mapa, @NonNull Jogador jogador) {
+        return reset(mapa, jogador);
+    }
+
+    @Override
+    public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item){
+        if(completado)
+            return new ResultadoSimples("!{resultado.puzzle.completo}!", false);
+        if(usosAtual-- > 0)
+            atual.adicionar(item.getComposto());
+        else
+            new ResultadoSimples("!{resultado.puzzle.tentativasExcedidas}!", false);
+        if(completo()) {
+            completado = true;
+            return darRecompensa(mapa, jogador);
+        }
+        else
+            return new ResultadoSimples("!{resultado.puzzle.adicionado}!", true);
+    }
+}

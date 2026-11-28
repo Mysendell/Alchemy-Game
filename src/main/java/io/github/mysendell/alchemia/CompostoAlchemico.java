@@ -116,6 +116,10 @@ public class CompostoAlchemico {
         return elementos;
     }
 
+    public CompostoAlchemico clone(){
+        return new CompostoAlchemico(elementos.clone(), nome);
+    }
+
     public static class CompostoAlchemicoDeserializer implements JsonDeserializer<CompostoAlchemico> {
         @Override
         public CompostoAlchemico deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {

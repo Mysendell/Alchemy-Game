@@ -29,7 +29,11 @@ public abstract class Objeto {
 
     abstract public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item);
 
-    public String getDescricao(){
+    public String descricaoLonga(){
+        return descricao;
+    }
+
+    public String getDescricao() {
         return descricao;
     }
 }

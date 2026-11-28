@@ -8,5 +8,28 @@
     "requerimentos": ["luvaCouro"],
     "sucesso": "objeto.alavancaAC.sucesso",
     "falha": "objeto.alavancaAC.falha"
+  },
+  "CaldeiraoTeste": {
+    "tipo": "caldeirao",
+    "codigo": "caldeiraoTeste",
+    "descricao": "objeto.caldeiraoTeste.desc",
+    "nome": "objeto.caldeiraoTeste"
+  },
+  "mesaTransmutacaoTeste": {
+    "tipo": "mesaTransmutacao",
+    "codigo": "mesaTransmutacaoTeste",
+    "descricao": "objeto.mesaTransmutacaoTeste.desc",
+    "nome": "objeto.mesaTransmutacaoTeste"
+  },
+  "PuzzleTeste": {
+    "tipo": "CaixaPuzzle",
+    "codigo": "PuzzleTeste",
+    "descricao": "objeto.PuzzleTeste.desc",
+    "nome": "objeto.PuzzleTeste",
+    "inicial": "composto.madeira",
+    "alvos": ["compost.metal"],
+    "pureza": 1,
+    "usos": 1,
+    "item": "Corroe"
   }
 }
