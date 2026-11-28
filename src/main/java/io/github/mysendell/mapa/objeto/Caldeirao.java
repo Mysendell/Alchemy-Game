@@ -4,8 +4,8 @@ import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CatalizadorAlchemico;
 import io.github.mysendell.alchemia.CompostoAlchemico;
 import io.github.mysendell.interacao.ResultadoSimples;
-import io.github.mysendell.item.Inventario;
 import io.github.mysendell.item.InventarioCaulderao;
+import io.github.mysendell.item.InventarioHelper;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
@@ -21,21 +21,13 @@ public class Caldeirao extends ObjetoInventario{
 
     @Override
     public @NonNull ResultadoSimples executar(@NonNull Mapa mapa, @NonNull Jogador jogador) {
-        String codigo = Main.getItemControlador().getCompostoId();
-        String nome = resultado.getNome();
-        Item itemComposto = new Item(nome, "compost.desc", 1, codigo, resultado);
-        Inventario mochila = jogador.getMochila();
-        for(Item item : inventario.getItens().values()){
-            if(!mochila.adicionarItem(item))
-                return new ResultadoSimples("!{resultado.inventario.espaco}!", false);
-            inventario.removeItem(item);
+        ResultadoSimples resultadoOperacao = InventarioHelper.novoItemComposto(inventario, jogador.getMochila(), resultado);
+        if(resultadoOperacao.sucediu()) {
+            resultado.clear();
+            dissolvido.clear();
+            solido.clear();
         }
-        if(!mochila.adicionarItem(itemComposto))
-            return new ResultadoSimples("!{resultado.inventario.espaco}!", false);
-        resultado.clear();
-        dissolvido.clear();
-        solido.clear();
-        return new ResultadoSimples("!{resultado.alchemia.criado}!", true);
+        return resultadoOperacao;
     }
 
     @Override

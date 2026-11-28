@@ -22,7 +22,8 @@
   "itens": {
     "chv-prtd": "chavePrateada",
     "chv-drd": "chaveDourada",
-    "lv-cr": "luvaCouro"
+    "lv-cr": "luvaCouro",
+    "crr": "Corroe"
   },
   "objetos": {
     "alavanca": "alavancaAC"
@@ -33,7 +34,7 @@
     "resultado.ir.saida.fechada": "Esta saída não está aberta",
     "resultado.observar": "Você observa os seus arredores. Você está em",
     "resultado.inventario": "Você confere a sua mochila:",
-    "resultado.inventario.item.inexistente": "Você não tem esse item",
+    "resultado.inventario.item.inexistente": "Item não encontrado",
     "resultado.inventario.espaco": "Este item é muito pesado",
     "resultado.pegar.sucesso": "Você pegou o item",
     "resultado.largar.sucesso": "Você largou o item",
@@ -42,6 +43,7 @@
     "resultado.alchemia.insuficiente" : "",
     "resultado.alchemia.removido" : "",
     "resultado.alchemia.catalizador.falta": "",
+    "resultado.alchemia.catalizador.transmutacao": "",
     "resultado.alchemia.catalizador.adicionado": "",
     "resultado.alchemia.criado": "",
     "composto.desconhecido": "",
@@ -50,6 +52,8 @@
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
     "salas.porta.fechada": "A porta está trancada",
+    "salas.porta.aberta": "A porta sé abre",
+    "salas.porta.destruida": "A porta cai aos pedaços",
     "salas.saidas": "Esta sala possui as seguintes saídas:",
     "salas.saida": "Esta sala possui a seguinte saída:",
     "salas.semSaida": "Esta sala não possui saídas",

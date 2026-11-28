@@ -53,7 +53,8 @@
       "codigo": "jardim",
       "descricao": "salas.jardim.desc",
       "nome": "salas.jardim",
-      "tipo": 1
+      "tipo": 1,
+      "itens": ["Corroe"]
     },
     {
       "codigo": "labJardim",
@@ -233,7 +234,7 @@
       "descricao": "salas.escadaJardimPorao.desc",
       "tipo": 2,
       "aberta": false,
-      "compostos": [2,9,0,0,2],
+      "composto": [2,9,0,0,2],
       "necessarios": [[2,6,0,0,0], "composto.metal"]
     }
   ],

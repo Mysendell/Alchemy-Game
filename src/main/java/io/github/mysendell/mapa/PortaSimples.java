@@ -12,7 +12,7 @@ public class PortaSimples implements ILocal{
     private String saida1Direcao, saida2Direcao;
     private boolean aberta;
     private final String codigo;
-    private CompostoAlchemico compostos;
+    private CompostoAlchemico composto;
     private CompostoAlchemico[] necessarios;
 
     public PortaSimples(Sala saida1, Sala saida2, String saida1Direcao, String saida2Direcao, String codigo) {
@@ -42,12 +42,22 @@ public class PortaSimples implements ILocal{
 
     @Override
     public ResultadoSimples usarItem(@NonNull Item item) {
-        if(chave.equals(item.getCodigo()) && !aberta){
+        if(item.getCodigo().equals(chave) && !aberta){
             aberta = true;
             return new ResultadoSimples("!{salas.porta.aberta}!", true);
         }
-        else
-            return new ResultadoSimples("!{salas.porta.chaveErrada}!", false);
+        int[] temporario = composto.getElementos().clone();
+        composto.adicionar(item.getComposto());
+        for(CompostoAlchemico compostoNecessario : necessarios){
+            if(!composto.contem(compostoNecessario)) {
+                aberta = true;
+                return new ResultadoSimples("!{salas.porta.destruida}!", true);
+            }
+        }
+
+        composto.clear();
+        composto.adicionar(temporario);
+        return new ResultadoSimples("!{salas.porta.chaveErrada}!", false);
     }
 
     @Override

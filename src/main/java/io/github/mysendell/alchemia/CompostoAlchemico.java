@@ -9,7 +9,7 @@ import java.lang.reflect.Type;
 
 @JsonAdapter(CompostoAlchemico.CompostoAlchemicoDeserializer.class)
 public class CompostoAlchemico {
-    private final int[] elementos;
+    private int[] elementos;
     private String nome;
 
     public CompostoAlchemico(int[] elementos, String nome) {
@@ -28,7 +28,7 @@ public class CompostoAlchemico {
         CompostoAlchemico alvo = null;
         CompostoAlchemico[] compostos = Main.getAlchemiaControlador().getAllCompostos();
         for(CompostoAlchemico composto: compostos){
-            if(alvo == null || composto.magnitude() > alvo.magnitude())
+            if(this.contem(composto) && (alvo == null || composto.magnitude() > alvo.magnitude()))
                 alvo = composto;
         }
 
@@ -40,12 +40,26 @@ public class CompostoAlchemico {
 
     public ResultadoSimples remover(int[] elementosSecundarios){
         int length = elementos.length;
+        int[] temporario = elementos.clone();
         for(int i=0; i < length; i++){
-            if(elementos[i] < elementosSecundarios[i] || elementos[i] * elementosSecundarios[i] < 0)
+            if(temporario[i] < elementosSecundarios[i] || temporario[i] * elementosSecundarios[i] < 0)
                 return new ResultadoSimples("!{resultado.alchemia.insuficiente}!", false);
-            elementos[i] -= elementosSecundarios[i];
+            temporario[i] -= elementosSecundarios[i];
         }
+        elementos = temporario;
         return new ResultadoSimples("!{resultado.alchemia.removido}!", true);
+    }
+
+    public boolean contem(int[] elementosSecundarios){
+        int length = elementos.length;
+        boolean resultado = true;
+        for(int i=0; i < length; i++){
+            if(elementos[i] < elementosSecundarios[i]){
+                resultado = false;
+                break;
+            }
+        }
+        return resultado;
     }
 
     public void adicionar(int[] elementosSecundarios){
@@ -81,6 +95,11 @@ public class CompostoAlchemico {
     public int[] semelhancas(CompostoAlchemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         return semelhancas(elementosSecundario);
+    }
+
+    public boolean contem(CompostoAlchemico compostoSecundario){
+        int[] elementosSecundario = compostoSecundario.getElementos();
+        return contem(elementosSecundario);
     }
 
     public void adicionar(CompostoAlchemico compostoSecundario){
