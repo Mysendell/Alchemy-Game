@@ -4,8 +4,8 @@ import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CatalizadorAlchemico;
 import io.github.mysendell.alchemia.CompostoAlchemico;
 import io.github.mysendell.interacao.ResultadoSimples;
-import io.github.mysendell.item.Inventario;
 import io.github.mysendell.item.InventarioHelper;
+import io.github.mysendell.item.InventarioLimitado;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
@@ -15,7 +15,7 @@ public class MesaTransmutacao extends ObjetoInventario{
     private CompostoAlchemico compostoNovo;
 
     public MesaTransmutacao(String nome, String descricao, String codigo) {
-        super(nome, descricao, codigo, new Inventario());
+        super(nome, descricao, codigo, new InventarioLimitado(1));
         compostoNovo = null;
     }
 
