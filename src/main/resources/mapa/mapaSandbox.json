@@ -1,0 +1,47 @@
+{
+  "salas": [
+    {
+      "codigo": "salaInicialTeste",
+      "descricao": "salas.salaInicialTeste.desc",
+      "nome": "salas.salaInicialTeste",
+      "itens": [
+        "chavePrateada", "poteAcido"
+      ]
+    },
+    {
+      "codigo": "labTeste",
+      "descricao": "salas.labTeste.desc",
+      "nome": "salas.labTeste",
+      "itens": [
+
+      ],
+      "objetos": [
+        "caldeiraoSandbox"
+      ]
+    }
+  ],
+
+  "portas": [
+    {
+      "codigo": "portaLabTeste",
+      "descricao": "salas.portaLabTeste.desc",
+      "aberta": false,
+      "chave": "chavePrateada",
+      "componentes": []
+    }
+  ],
+
+  "transicoes": {
+    "salaInicialTeste": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.leste",
+        "direcaoVolta": "direcao.oeste",
+        "para": "labTeste",
+        "porta": "portaLabTeste"
+      }
+    ]
+  },
+
+  "inicio": "salaInicialTeste"
+}

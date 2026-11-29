@@ -23,6 +23,7 @@
     "chv-prtd": "chavePrateada",
     "chv-drd": "chaveDourada",
     "lv-cr": "luvaCouro",
+    "pt-cd": "poteAcido",
     "crr": "Corroe",
     "crr2": "Corroe2",
     "mdr": "madeira"
@@ -64,7 +65,7 @@
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
     "salas.porta.fechada": "A porta está trancada",
-    "salas.porta.aberta": "A porta sé abre",
+    "salas.porta.aberta": "A porta se abre",
     "salas.porta.destruida": "A porta cai aos pedaços",
     "salas.saidas": "Esta sala possui as seguintes saídas:",
     "salas.saida": "Esta sala possui a seguinte saída:",
@@ -126,6 +127,11 @@
     "salas.auditorio": "Auditório",
     "salas.auditorio.desc": "Um imponente salão onde anúncios oficiais, reuniões e palestras acontecem. Provavelmente cabe todos os alunos que frequentam o instituto.",
 
+    "salas.salaInicialTeste": "Sala inicial",
+    "salas.salaInicialTeste.desc": "Uma pequena salinha com ingredientes em que você acordou, sem ninguém mais à vista.",
+    "salas.labTeste": "Laboratório",
+    "salas.labTeste.desc": "Uma sala com um caldeirão para alquimia.",
+
     "itens.vazio": "Não há nenhum item aqui",
     "itens.chavePrateada": "Chave Prateada",
     "itens.chavePrateada.desc": "Uma chave prateada ornamental",
@@ -133,6 +139,8 @@
     "itens.chaveDourada.desc": "Uma brilhante chave dourada",
     "itens.luvaCouro": "Luva de Couro",
     "itens.luvaCouro.desc": "Uma luva de couro",
+    "itens.poteAcido": "Pote de ácido",
+    "itens.poteAcido.desc": "Um pote de ácido",
 
     "objetos.alavancaAC.desc": "Uma alavanca de madeira e pedra",
     "objetos.alavancaAC": "Uma alavanca de madeira e pedra",

@@ -43,6 +43,11 @@
       "cria": [0,0,1,0,0],
       "remove": [0,0,0,0,0],
       "nome": "BiologicalSolver"
+    },
+    {
+      "cria": [0,0,0,0,1],
+      "remove": [1, 1, 0, 0, 0],
+      "nome": "acido"
     }
   ],
   "compostos": [

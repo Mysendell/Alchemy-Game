@@ -4,14 +4,14 @@
     "nome": "itens.chavePrateada",
     "descricao": "itens.chavePrateada.desc",
     "peso": 0.01,
-    "composto": [0,0,0,0,0]
+    "composto": [0,2,0,0,2]
   },
   {
     "codigo": "chaveDourada",
     "nome": "itens.chaveDourada",
     "descricao": "itens.chaveDourada.desc",
     "peso": 0.02,
-    "composto": [0,0,0,0,0]
+    "composto": [0,2,0,0,3]
   },
   {
     "codigo": "luvaCouro",
@@ -26,6 +26,14 @@
     "descricao": "itens.madeira.desc",
     "peso": 0.02,
     "composto": [1,3,0,0,0]
+  },
+  {
+    "codigo": "poteAcido",
+    "nome": "itens.poteAcido",
+    "descricao": "itens.poteAcido.desc",
+    "peso": 0.5,
+    "composto": [-1,-1,0,0,0],
+    "catalizador": "acido"
   },
   {
     "codigo": "Corroe",
