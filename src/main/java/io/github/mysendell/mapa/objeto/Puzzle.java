@@ -49,12 +49,17 @@ public abstract class Puzzle extends Objeto{
 
     @Override
     public String descricaoLonga(){
-        String desc = super.descricaoLonga();
+        StringBuilder desc = new StringBuilder(super.descricaoLonga());
+        desc.append("\n!{puzzle.atual}!: ").append(atual);
+        desc.append("\n!{puzzle.alvo}!: ");
+        for(CompostoAlchemico composto : alvos)
+            desc.append("\n\t").append(composto);
+        desc.append("\n!{puzzle.pureza}!: ").append(pureza);
         if(completado)
-            desc += "| !{resultado.puzzle.completo}!";
+            desc.append("| !{resultado.puzzle.completo}!");
         else
-            desc += "| !{resultado.puzzle.naoCompleto}!";
-        return desc;
+            desc.append("| !{resultado.puzzle.naoCompleto}!");
+        return desc.toString();
     }
 
     @Override

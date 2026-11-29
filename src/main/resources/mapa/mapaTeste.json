@@ -54,7 +54,7 @@
       "descricao": "salas.jardim.desc",
       "nome": "salas.jardim",
       "tipo": 1,
-      "itens": ["madeira", "Corroe", "Corroe2"],
+      "itens": ["madeira"],
       "objetos": ["CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste"]
     },
     {

@@ -59,6 +59,10 @@
     "resultado.puzzle.completoLongo": "",
     "resultado.puzzle.naoCompleto": "",
 
+    "puzzle.atual": "Atual",
+    "puzzle.alvo": "Alvo",
+    "puzzle.pureza": "Pureza",
+
     "resultado.alchemia.insuficiente" : "",
     "resultado.alchemia.removido" : "",
     "resultado.alchemia.catalizador.falta": "",

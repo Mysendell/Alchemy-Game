@@ -75,7 +75,7 @@ public class Linguagem {
      * @return o texto traduzido
      */
     public @NonNull String getTextoFormatado(@NonNull String texto){
-        Pattern pattern = Pattern.compile("!\\{[\\w.]*}!");
+        Pattern pattern = Pattern.compile("!\\{[\\w.-]*}!");
         Matcher matcher = pattern.matcher(texto);
         if(!matcher.find()) {
             String resultado = getTexto(texto);

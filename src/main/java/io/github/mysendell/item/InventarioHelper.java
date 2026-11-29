@@ -34,7 +34,7 @@ public class InventarioHelper {
     public static ResultadoSimples novoItemComposto(Inventario inventario, Inventario mochila, CompostoAlchemico compostoAlchemico){
         String codigo = Main.getItemControlador().getCompostoId();
         String nome = compostoAlchemico.getNome();
-        Item itemComposto = new Item(nome, "compost.desc", 1, codigo, compostoAlchemico, null);
+        Item itemComposto = new Item(nome, "composto.desc", 1, codigo, compostoAlchemico, null);
         for(Item item : inventario.getItens().values()){
             if(!mochila.adicionarItem(item))
                 return new ResultadoSimples("!{resultado.inventario.espaco}!", false);

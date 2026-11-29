@@ -36,19 +36,10 @@
     "catalizador": "acido"
   },
   {
-    "codigo": "Corroe",
-    "nome": "Corroe",
-    "descricao": "Corroe",
-    "peso": 0.2,
-    "composto": [-1,-1,0,0,0],
-    "catalizador": "BiologicalSolver"
-  },
-  {
-    "codigo": "Corroe2",
-    "nome": "Corroe",
-    "descricao": "Corroe",
-    "peso": 0.2,
-    "composto": [-1,-1,0,0,0],
-    "catalizador": "BiologicalSalt"
+    "codigo": "metalImpuro",
+    "nome": "itens.metalImpuro",
+    "descricao": "itens.metalImpuro.desc",
+    "peso": 1,
+    "composto": [1,3,2,2,2]
   }
 ]

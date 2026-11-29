@@ -24,29 +24,36 @@
   ],
   "catalizadores": [
     {
-      "junta": [1,1,0,0,0],
-      "cria": [0,0,0,0,0],
-      "remove": [0,0,0,0,0],
-      "nome": "BiologicalSalt"
+      "cria": [0,0,0,1,1],
+      "remove": [1, 1, 0, 0, 0],
+      "nome": "acido"
+    },
+    {
+      "separa": [0,0,0,0,2],
+      "junta":  [0,0,0,0,0],
+      "cria":   [0,0,0,1,0],
+      "remove": [0,0,1,0,0],
+      "nome": "combustao"
     },
     {
       "separa": [0,0,0,0,0],
-      "nome": "Alkahest"
+      "junta":  [0,1,0,0,1],
+      "cria":   [0,0,1,0,0],
+      "remove": [0,0,0,2,0],
+      "nome": "refrigeramento"
     },
     {
-      "cria": [0,3,0,0,2],
-      "remove": [1,3,0,0,0],
-      "nome": "MadeiraMetal"
+      "separa": [0,1,0,0,0],
+      "junta":  [0,0,0,0,0],
+      "cria":   [0,0,0,0,1],
+      "remove": [0,2,0,0,0],
+      "nome": "solidificacao"
     },
     {
-      "separa": [1,1,0,0,0],
-      "cria": [0,0,1,0,0],
-      "remove": [0,0,0,0,0],
-      "nome": "BiologicalSolver"
-    },
-    {
-      "cria": [0,0,0,0,1],
-      "remove": [1, 1, 0, 0, 0],
+      "separa": [0,2,0,0,1],
+      "junta":  [0,0,0,0,0],
+      "cria":   [0,0,0,1,0],
+      "remove": [0,0,1,0,0],
       "nome": "acido"
     }
   ],
@@ -62,6 +69,14 @@
     {
       "elementos": [0,3,0,0,2],
       "nome": "composto.metal"
+    },
+    {
+      "elementos": [0,3,1,1,2],
+      "nome": "composto.metalImpuro"
+    },
+    {
+      "elementos": [0,9,0,0,8],
+      "nome": "composto.ouro"
     }
   ]
 }
