@@ -55,9 +55,11 @@ public class Janela extends Application implements ITerminal {
 
     private void trocarTela(Tela tela){
         Platform.runLater(() -> {
+            boolean full = principal.isFullScreen();
             telaAtual = tela;
             telaAtual.limpar();
             principal.setScene(telaAtual);
+            principal.setFullScreen(full);
         });
     }
 
