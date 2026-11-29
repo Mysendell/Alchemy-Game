@@ -62,7 +62,7 @@ public class Inventario {
             return "\t!{itens.vazio}!";
         StringBuilder descricao = new StringBuilder();
         for(Item item : itens.values()){
-            descricao.append("\t").append(item.descricaoCompleta()).append("\n");
+            descricao.append("\t").append(item.descricao()).append("\n");
         }
         descricao.deleteCharAt(descricao.length()-1);
         return descricao.toString();

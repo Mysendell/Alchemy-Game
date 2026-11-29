@@ -43,8 +43,7 @@ public class Caldeirao extends ObjetoInventario{
     @Override
     public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item) {
         atualizarSolido();
-        String catalizadorNome = item.getCatalizador();
-        CatalizadorAlchemico catalizador = Main.getAlchemiaControlador().getCatalizador(catalizadorNome);
+        CatalizadorAlchemico catalizador = item.getCatalizador();
         if(catalizador == null)
             return new ResultadoSimples("!{resultado.alchemia.catalizador.falta}!", false);
 
@@ -97,11 +96,11 @@ public class Caldeirao extends ObjetoInventario{
     public String descricaoLonga(){
         StringBuilder desc = new StringBuilder(super.descricaoLonga());
         if(resultado.magnitude() > 0)
-            desc.append("\n").append(resultado);
+            desc.append("\n!{caldeirao.resultado}!: ").append(resultado);
         if(dissolvido.magnitude() > 0)
-            desc.append("\n").append(dissolvido);
+            desc.append("\n!{caldeirao.dissolvido}!: ").append(dissolvido);
         if(solido.magnitude() > 0)
-            desc.append("\n").append(solido);
+            desc.append("\n!{caldeirao.solido}!: ").append(solido);
 
         return desc.toString();
     }

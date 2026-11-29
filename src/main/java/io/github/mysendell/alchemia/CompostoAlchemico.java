@@ -6,6 +6,7 @@ import io.github.mysendell.Main;
 import io.github.mysendell.interacao.ResultadoSimples;
 
 import java.lang.reflect.Type;
+import java.util.Arrays;
 
 @JsonAdapter(CompostoAlchemico.CompostoAlchemicoDeserializer.class)
 public class CompostoAlchemico {
@@ -118,6 +119,11 @@ public class CompostoAlchemico {
 
     public CompostoAlchemico clone(){
         return new CompostoAlchemico(elementos.clone(), nome);
+    }
+
+    @Override
+    public String toString(){
+        return Arrays.toString(elementos);
     }
 
     public static class CompostoAlchemicoDeserializer implements JsonDeserializer<CompostoAlchemico> {

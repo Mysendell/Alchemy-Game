@@ -47,6 +47,7 @@ public class Janela extends Application implements ITerminal {
         telaPrincipal = new TelaPrincipal();
         telaInicial = new TelaInicial();
         principal.setMaximized(true);
+        principal.setFullScreen(true);
         telaAtual = telaInicial;
         principal.setScene(telaAtual);
         principal.show();

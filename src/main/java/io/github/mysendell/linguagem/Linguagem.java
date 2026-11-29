@@ -10,9 +10,7 @@ import io.github.mysendell.interacao.ComandosValidos;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.io.*;
-import java.net.URISyntaxException;
-import java.net.URL;
+import java.io.IOException;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -137,6 +135,10 @@ public class Linguagem {
         return objetosMap.get(tratarChave(chave));
     }
 
+    public @NonNull String[] getAllCommandos(){
+        return comandosMap.keySet().toArray(new String[0]);
+    }
+
     public @Nullable String getEntrada(@Nullable String chave){
         String resultado = getItem(chave);
         if(resultado != null) return resultado;
@@ -169,7 +171,7 @@ public class Linguagem {
             if (resultado == null)
                 resultado = "Error, texto desconhecido! "  + chave;
             else
-                resultado += "| " + chave;
+                resultado += chave;
         }
         return resultado;
     }

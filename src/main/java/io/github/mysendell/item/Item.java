@@ -3,6 +3,7 @@ package io.github.mysendell.item;
 import com.google.gson.*;
 import com.google.gson.annotations.JsonAdapter;
 import io.github.mysendell.Main;
+import io.github.mysendell.alchemia.CatalizadorAlchemico;
 import io.github.mysendell.alchemia.CompostoAlchemico;
 
 import java.lang.reflect.Type;
@@ -17,9 +18,9 @@ public class Item {
     private double peso;
     private String codigo;
     private CompostoAlchemico composto;
-    private String catalizador;
+    private CatalizadorAlchemico catalizador;
 
-    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto, String catalizador) {
+    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto, CatalizadorAlchemico catalizador) {
         this.nome = nome;
         this.descricao = descricao;
         this.peso = peso;
@@ -36,8 +37,17 @@ public class Item {
         this.nome = nome;
     }
 
-    public String descricaoCompleta(){
+    public String descricao(){
         return "[!{"+codigo+"}!] !{"+nome+"}! | !{"+descricao+"}! ("+peso+"!{misc.kilos}!)";
+    }
+
+    public String descricaoCompleta(){
+        StringBuilder desc = new StringBuilder(descricao());
+        if(composto != null)
+            desc.append("\n!{composto}!: ").append(composto);
+        if(catalizador != null)
+            desc.append("\n!{catalizador}!: ").append(catalizador);
+        return desc.toString();
     }
 
     public String getDescricao() {
@@ -68,7 +78,7 @@ public class Item {
         return composto;
     }
 
-    public String getCatalizador() {
+    public CatalizadorAlchemico getCatalizador() {
         return catalizador;
     }
 
@@ -83,9 +93,9 @@ public class Item {
             String codigo = jsonObject.get("codigo").getAsString();
             String nome = jsonObject.get("nome").getAsString();
             String descricao = jsonObject.get("descricao").getAsString();
-            String catalizador = null;
+            CatalizadorAlchemico catalizador = null;
             if(jsonObject.has("catalizador"))
-                catalizador = jsonObject.get("catalizador").getAsString();
+                catalizador = context.deserialize(jsonObject.get("catalizador"), CatalizadorAlchemico.class);
             double peso = jsonObject.get("peso").getAsDouble();
             CompostoAlchemico compostoAlchemico = null;
             if(jsonObject.has("composto"))

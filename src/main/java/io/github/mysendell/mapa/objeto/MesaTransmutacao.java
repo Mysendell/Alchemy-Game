@@ -1,6 +1,5 @@
 package io.github.mysendell.mapa.objeto;
 
-import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CatalizadorAlchemico;
 import io.github.mysendell.alchemia.CompostoAlchemico;
 import io.github.mysendell.interacao.ResultadoSimples;
@@ -34,8 +33,7 @@ public class MesaTransmutacao extends ObjetoInventario{
 
     @Override
     public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item) {
-        String catalizadorNome = item.getCatalizador();
-        CatalizadorAlchemico catalizador = Main.getAlchemiaControlador().getCatalizador(catalizadorNome);
+        CatalizadorAlchemico catalizador = item.getCatalizador();
         if(catalizador == null)
             return new ResultadoSimples("!{resultado.alchemia.catalizador.falta}!", false);
         CompostoAlchemico op1 = catalizador.getCria();

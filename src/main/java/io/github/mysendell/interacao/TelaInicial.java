@@ -13,14 +13,16 @@ public class TelaInicial extends Tela {
 
     public TelaInicial() {
         super(new ScrollPane());
+        String css = getClass().getResource("/css/alchemia.css").toExternalForm();
         ScrollPane scrollPane = (ScrollPane) super.getRoot();
+        scrollPane.getStylesheets().add(css);
         scrollPane.setFitToWidth(true);
         scrollPane.setFitToHeight(true);
         scrollPane.getStyleClass().add("edge-to-edge");
+        scrollPane.getStyleClass().add("hitorico");
 
         VBox root = new VBox();
-        String css = getClass().getResource("/css/alchemia.css").toExternalForm();
-        root.getStylesheets().add(css);
+        //root.getStylesheets().add(css);
         root.getStyleClass().add("root");
         VBox configuracoes = new VBox();
         configuracoes.getStyleClass().add("root");

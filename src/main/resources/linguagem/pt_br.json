@@ -8,7 +8,8 @@
     "usar": "comando.usar",
     "sair": "comando.sair",
     "limpar": "comando.limpar",
-    "menu": "comando.menu"
+    "menu": "comando.menu",
+    "ajuda": "comando.ajuda"
   },
   "direcoes": {
     "norte": "direcao.norte",
@@ -66,6 +67,15 @@
     "resultado.alchemia.criado": "",
     "composto.desconhecido": "",
     "composto.desc": "",
+    "compost": "Composto",
+    "caldeirao.resultado": "resultado",
+    "caldeirao.dissolvido": "dissolvido",
+    "caldeirao.solido": "solido",
+    "catalizador": "Catalizador",
+    "catalizador.separa": "Separa",
+    "catalizador.junta": "Junta",
+    "catalizador.remove": "Remove",
+    "catalizador.cria": "Cria",
 
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",

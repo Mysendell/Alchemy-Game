@@ -43,3 +43,11 @@
 .historico .scroll-bar:vertical .thumb{
     -fx-background-color: -text;
 }
+
+.scroll-pane .scroll-bar:vertical{
+    -fx-background-color: -foreground;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb{
+    -fx-background-color: -text;
+}

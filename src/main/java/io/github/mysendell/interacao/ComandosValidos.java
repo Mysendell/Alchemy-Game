@@ -72,6 +72,8 @@ public enum ComandosValidos {
             }
 
             Item item = sala.getInventario().getItem(parametroTraduzido);
+            if(item == null)
+                item = jogador.getMochila().getItem(parametroTraduzido);
             if(item != null)
                 return new ResultadoSimples(item.descricaoCompleta(), true);
 
@@ -219,6 +221,19 @@ public enum ComandosValidos {
         public ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa) {
             Main.limpar();
             return new ResultadoSimples("", true);
+        }
+    },
+
+    @SerializedName("comando.ajuda")
+    AJUDA{
+        @Override
+        public ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa) {
+            StringBuilder ajuda = new StringBuilder();
+            String[] comandos = Main.getLinguagem().getAllCommandos();
+            for(String comando : comandos)
+                ajuda.append("!{").append(comando).append("}! |");
+            ajuda.deleteCharAt(ajuda.length()-1);
+            return new ResultadoSimples(ajuda.toString(), true);
         }
     };
 
