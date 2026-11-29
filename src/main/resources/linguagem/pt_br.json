@@ -23,10 +23,15 @@
     "chv-prtd": "chavePrateada",
     "chv-drd": "chaveDourada",
     "lv-cr": "luvaCouro",
-    "crr": "Corroe"
+    "crr": "Corroe",
+    "crr2": "Corroe2",
+    "mdr": "madeira"
   },
   "objetos": {
-    "alavanca": "alavancaAC"
+    "alavanca": "alavancaAC",
+    "caldeirao": "CaldeiraoTeste",
+    "mesa": "mesaTransmutacaoTeste",
+    "puzzle": "PuzzleTeste"
   },
   "texto": {
     "resultado.ir.sucesso": "Você agora está em:",

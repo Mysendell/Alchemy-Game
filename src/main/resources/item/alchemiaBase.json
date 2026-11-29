@@ -34,8 +34,13 @@
       "nome": "Alkahest"
     },
     {
-      "separa": [1,1,1,0,0],
-      "cria": [0,0,0,0,0],
+      "cria": [0,3,0,0,2],
+      "remove": [1,3,0,0,0],
+      "nome": "MadeiraMetal"
+    },
+    {
+      "separa": [1,1,0,0,0],
+      "cria": [0,0,1,0,0],
       "remove": [0,0,0,0,0],
       "nome": "BiologicalSolver"
     }

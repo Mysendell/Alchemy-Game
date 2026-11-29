@@ -17,6 +17,16 @@ public class Caldeirao extends ObjetoInventario{
 
     public Caldeirao(String nome, String descricao, String codigo) {
         super(nome, descricao, codigo, new InventarioCaulderao());
+        resultado = Main.getAlchemiaControlador().getComposto("composto.vazio").clone();
+        dissolvido = resultado.clone();
+        solido = resultado.clone();
+    }
+
+    public Caldeirao() {
+        super(null, null, null, new InventarioCaulderao());
+        resultado = Main.getAlchemiaControlador().getComposto("composto.vazio").clone();
+        dissolvido = resultado.clone();
+        solido = resultado.clone();
     }
 
     @Override

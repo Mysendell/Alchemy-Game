@@ -44,11 +44,14 @@ public class AlchemiaControlador {
             CompostoAlchemico compostoAlchemico = gson.fromJson(compostosJson.get(i), CompostoAlchemico.class);
             compostos.put(compostoAlchemico.getNome(), compostoAlchemico);
         }
+        CompostoAlchemico vazio = compostos.values().stream().findFirst().get().clone();
+        vazio.clear();
+        compostos.put("composto.vazio", vazio);
 
         JsonArray catalizadoresJson = jsonObject.getAsJsonArray(catalizadoresKey);
         int nCatalizadores = catalizadoresJson.size();
         catalizadores = new HashMap<>(nCatalizadores);
-        for(int i=0; i < nCompostos; i++){
+        for(int i=0; i < nCatalizadores; i++){
             CatalizadorAlchemico catalizadorAlchemico = gson.fromJson(catalizadoresJson.get(i), CatalizadorAlchemico.class);
             catalizadores.put(catalizadorAlchemico.getNome(), catalizadorAlchemico);
         }

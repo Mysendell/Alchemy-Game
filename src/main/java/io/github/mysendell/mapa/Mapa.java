@@ -6,7 +6,7 @@ import io.github.mysendell.ArquivoHelper;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
-import io.github.mysendell.mapa.objeto.Alavanca;
+import io.github.mysendell.mapa.objeto.Objeto;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -138,11 +138,8 @@ public class Mapa {
         Gson gson = new Gson();
         for (JsonElement objCodigo : objetosSalaArray) {
             JsonObject objetoJObj = objetosJObj.getAsJsonObject(objCodigo.getAsString());
-            if (objetoJObj == null) continue;
-            switch (objetoJObj.get(tiposKey).getAsString()) {
-                case "alavanca" ->
-                        sala.adicionarObjeto(objCodigo.getAsString(), gson.fromJson(objetoJObj, Alavanca.class));
-            }
+            if (objetoJObj != null)
+                sala.adicionarObjeto(objCodigo.getAsString(), gson.fromJson(objetoJObj, Objeto.class));
         }
     }
 

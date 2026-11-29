@@ -1,10 +1,16 @@
 package io.github.mysendell.item;
 
+import com.google.gson.*;
+import com.google.gson.annotations.JsonAdapter;
+import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CompostoAlchemico;
+
+import java.lang.reflect.Type;
 
 /**
  * Representa um item
  */
+@JsonAdapter(Item.ItemDeserializer.class)
 public class Item {
     private String nome;
     private String descricao;
@@ -13,12 +19,13 @@ public class Item {
     private CompostoAlchemico composto;
     private String catalizador;
 
-    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto) {
+    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto, String catalizador) {
         this.nome = nome;
         this.descricao = descricao;
         this.peso = peso;
         this.codigo = codigo;
         this.composto = composto;
+        this.catalizador = catalizador;
     }
 
     public String getNome() {
@@ -63,5 +70,27 @@ public class Item {
 
     public String getCatalizador() {
         return catalizador;
+    }
+
+    public static class ItemDeserializer implements JsonDeserializer<Item> {
+        @Override
+        public Item deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+            Gson gson = new Gson();
+            if(json.isJsonPrimitive()){
+                return Main.getItemControlador().getItem(json.getAsString());
+            }
+            JsonObject jsonObject = json.getAsJsonObject();
+            String codigo = jsonObject.get("codigo").getAsString();
+            String nome = jsonObject.get("nome").getAsString();
+            String descricao = jsonObject.get("descricao").getAsString();
+            String catalizador = null;
+            if(jsonObject.has("catalizador"))
+                catalizador = jsonObject.get("catalizador").getAsString();
+            double peso = jsonObject.get("peso").getAsDouble();
+            CompostoAlchemico compostoAlchemico = null;
+            if(jsonObject.has("composto"))
+                compostoAlchemico = gson.fromJson(jsonObject.get("composto"), CompostoAlchemico.class);
+            return new Item(nome, descricao, peso, codigo, compostoAlchemico, catalizador);
+        }
     }
 }

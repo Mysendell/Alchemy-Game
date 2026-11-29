@@ -19,6 +19,11 @@ public class MesaTransmutacao extends ObjetoInventario{
         compostoNovo = null;
     }
 
+    public MesaTransmutacao() {
+        super(null, null, null, new InventarioLimitado(1));
+        compostoNovo = null;
+    }
+
     @Override
     public @NonNull ResultadoSimples executar(@NonNull Mapa mapa, @NonNull Jogador jogador) {
         ResultadoSimples resultadoOperacao = InventarioHelper.novoItemComposto(inventario, jogador.getMochila(), compostoNovo);

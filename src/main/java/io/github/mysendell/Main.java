@@ -64,16 +64,16 @@ public class Main {
         }
 
         try {
-            itemControlador = new ItemControlador(itensCodigo);
+            alchemiaControlador = new AlchemiaControlador(alchemiaCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Itens nao encontrados");
+            terminal.imprimirTexto("Alchemia nao encontrada");
             return;
         }
 
         try {
-            alchemiaControlador = new AlchemiaControlador(alchemiaCodigo);
+            itemControlador = new ItemControlador(itensCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Alchemia nao encontrada");
+            terminal.imprimirTexto("Itens nao encontrados");
             return;
         }
 

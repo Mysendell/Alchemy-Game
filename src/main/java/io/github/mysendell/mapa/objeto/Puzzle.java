@@ -8,7 +8,7 @@ import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
 
 public abstract class Puzzle extends Objeto{
-    private CompostoAlchemico incial;
+    private CompostoAlchemico inicial;
     protected CompostoAlchemico atual;
     private CompostoAlchemico[] alvos;
     private int pureza;
@@ -25,7 +25,7 @@ public abstract class Puzzle extends Objeto{
 
     protected ResultadoSimples reset(@NonNull Mapa mapa, @NonNull Jogador jogador){
         usosAtual = usos;
-        atual = incial.clone();
+        atual = inicial.clone();
         if(completado){
             ResultadoSimples resultadoSimples = tirarRecompensa(mapa, jogador);
             if(resultadoSimples.sucediu())
@@ -39,7 +39,7 @@ public abstract class Puzzle extends Objeto{
     public boolean completo(){
         for(CompostoAlchemico alvo : alvos){
             if(atual.contem(alvo)){
-                int variacao = alvo.magnitude() / atual.magnitude();
+                double variacao = (double) alvo.magnitude() / atual.magnitude();
                 if(pureza <= variacao)
                     return true;
             }
@@ -64,6 +64,10 @@ public abstract class Puzzle extends Objeto{
 
     @Override
     public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item){
+        if(atual == null) {
+            atual = inicial.clone();
+            usosAtual = usos;
+        }
         if(completado)
             return new ResultadoSimples("!{resultado.puzzle.completo}!", false);
         if(usosAtual-- > 0)

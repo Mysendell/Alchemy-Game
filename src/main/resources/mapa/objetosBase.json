@@ -26,10 +26,10 @@
     "codigo": "PuzzleTeste",
     "descricao": "objeto.PuzzleTeste.desc",
     "nome": "objeto.PuzzleTeste",
-    "inicial": "composto.madeira",
-    "alvos": ["compost.metal"],
+    "inicial": "composto.vazio",
+    "alvos": ["composto.madeira"],
     "pureza": 1,
     "usos": 1,
-    "item": "Corroe"
+    "recompensa": "Corroe"
   }
 }

@@ -1,14 +1,21 @@
 package io.github.mysendell.mapa.objeto;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.annotations.JsonAdapter;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
+@JsonAdapter(Objeto.ObjetoDeserializer.class)
 public abstract class Objeto {
     private String nome, descricao;
     private final String codigo;
@@ -35,5 +42,37 @@ public abstract class Objeto {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public static class ObjetoDeserializer implements JsonDeserializer<Objeto> {
+        @Override
+        public Objeto deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+            JsonObject jsonObject = json.getAsJsonObject();
+            switch (jsonObject.get("tipo").getAsString()) {
+                case "alavanca" -> {
+                    return context.deserialize(jsonObject, Alavanca.class);
+                }
+                case "caldeirao" -> {
+                    return context.deserialize(jsonObject, Caldeirao.class);
+                }
+                case "mesaTransmutacao" -> {
+                    return context.deserialize(jsonObject, MesaTransmutacao.class);
+                }
+                case "CaixaPuzzle" -> {
+                    return context.deserialize(jsonObject, CaixaPuzzle.class);
+                }
+                case "PortaPuzzle" -> {
+                    return context.deserialize(jsonObject, PortaPuzzle.class);
+                }
+                case "TestePuzzle" -> {
+                    return context.deserialize(jsonObject, TestePuzzle.class);
+                }
+            }
+            return context.deserialize(jsonObject, Objeto.class);
+        }
     }
 }
