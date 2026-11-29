@@ -8,4 +8,7 @@ public interface ITerminal {
     void imprimirTexto(String texto);
     String lerEntrada();
     void iniciarJogo();
+    void reiniciar();
+    void fechar();
+    void limpar();
 }

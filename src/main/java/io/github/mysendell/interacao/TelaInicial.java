@@ -2,8 +2,6 @@ package io.github.mysendell.interacao;
 
 import io.github.mysendell.Main;
 import javafx.event.ActionEvent;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -86,5 +84,10 @@ public class TelaInicial extends Tela {
     @Override
     public void imprimirTexto(String texto) {
         mensagemErro.setText(texto);
+    }
+
+    @Override
+    public void limpar() {
+        mensagemErro.setText("");
     }
 }

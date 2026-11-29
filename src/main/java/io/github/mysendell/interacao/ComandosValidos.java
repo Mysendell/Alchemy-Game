@@ -90,6 +90,7 @@ public enum ComandosValidos {
             return new ResultadoSimples("!{resultado.inventario}!\n" + jogador.getMochila().toString(), true);
         }
     },
+
     @SerializedName("comando.pegar")
     PEGAR{
         @Override
@@ -123,6 +124,7 @@ public enum ComandosValidos {
                 return new ResultadoSimples("resultado.inventario.espaco", false);
         }
     },
+
     @SerializedName("comando.largar")
     LARGAR{
         @Override
@@ -156,6 +158,7 @@ public enum ComandosValidos {
                 return new ResultadoSimples("resultado.inventario.espaco", false);
         }
     },
+
     @SerializedName("comando.usar")
     USAR{
         @Override
@@ -190,7 +193,35 @@ public enum ComandosValidos {
 
             return new ResultadoSimples("resultado.usar.falha", false);
         }
+    },
+
+    @SerializedName("comando.sair")
+    SAIR{
+        @Override
+        public ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa) {
+            Main.sair();
+            return new ResultadoSimples("!{resultado.saindo}!", true);
+        }
+    },
+
+    @SerializedName("comando.menu")
+    MENU{
+        @Override
+        public ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa) {
+            Main.irMenu();
+            return new ResultadoSimples("!{resultado.menu}!", true);
+        }
+    },
+
+    @SerializedName("comando.limpar")
+    LIMPAR{
+        @Override
+        public ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa) {
+            Main.limpar();
+            return new ResultadoSimples("", true);
+        }
     };
+
 
     public abstract ResultadoSimples executar(String parametros, Jogador jogador, Mapa mapa);
 }

@@ -26,4 +26,19 @@ public class Terminal implements ITerminal{
     public void iniciarJogo() {
 
     }
+
+    @Override
+    public void reiniciar() {
+
+    }
+
+    @Override
+    public void fechar() {
+
+    }
+
+    @Override
+    public void limpar() {
+        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+    }
 }

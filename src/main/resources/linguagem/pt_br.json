@@ -5,7 +5,10 @@
     "inventario": "comando.inventario",
     "pegar": "comando.pegar",
     "largar": "comando.largar",
-    "usar": "comando.usar"
+    "usar": "comando.usar",
+    "sair": "comando.sair",
+    "limpar": "comando.limpar",
+    "menu": "comando.menu"
   },
   "direcoes": {
     "norte": "direcao.norte",
@@ -35,6 +38,8 @@
     "puzzle": "PuzzleTeste"
   },
   "texto": {
+    "resultado.sair": "saindo..",
+    "resultado.menu": "retornando ao menu..",
     "resultado.ir.sucesso": "Você agora está em:",
     "resultado.ir.saida.falha": "Esta saída não existe",
     "resultado.ir.saida.fechada": "Esta saída não está aberta",

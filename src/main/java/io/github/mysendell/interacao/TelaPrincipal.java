@@ -47,6 +47,11 @@ public class TelaPrincipal extends Tela{ //todo fazer tela cheia
         historico.appendText("\n"+texto);
     }
 
+    @Override
+    public void limpar() {
+        historico.clear();
+    }
+
     public String lerEntrada() {
         entradaFutura = new CompletableFuture<>();
         try {

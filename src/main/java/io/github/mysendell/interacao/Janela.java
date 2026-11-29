@@ -2,16 +2,9 @@ package io.github.mysendell.interacao;
 
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.scene.Scene;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutionException;
 
 public class Janela extends Application implements ITerminal {
     private TelaPrincipal telaPrincipal;
@@ -59,8 +52,31 @@ public class Janela extends Application implements ITerminal {
         principal.show();
     }
 
-    public void iniciarJogo(){
-        telaAtual = telaPrincipal;
-        principal.setScene(telaAtual);
+    private void trocarTela(Tela tela){
+        Platform.runLater(() -> {
+            telaAtual = tela;
+            telaAtual.limpar();
+            principal.setScene(telaAtual);
+        });
     }
+
+    public void iniciarJogo(){
+        trocarTela(telaPrincipal);
+    }
+
+    public void reiniciar(){
+        trocarTela(telaInicial);
+    }
+
+    public void limpar(){
+        Platform.runLater(() -> {
+            telaAtual.limpar();
+        });
+    }
+
+    @Override
+    public void fechar() {
+        Platform.exit();
+    }
+
 }

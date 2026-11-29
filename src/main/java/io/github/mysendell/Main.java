@@ -7,7 +7,6 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.linguagem.Linguagem;
 import io.github.mysendell.mapa.InvalidMapException;
 import io.github.mysendell.mapa.Mapa;
-import javafx.application.Platform;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -23,34 +22,56 @@ public class Main {
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
     private static CountDownLatch latchInicio = new CountDownLatch(1);
+    private static boolean saindo = false;
+    private static boolean menu = true;
 
     public static void main(String[] args) throws InterruptedException {
         terminal = new Janela();
+        while(menu){
+            fluxoJogo();
+            latchInicio = new CountDownLatch(1);
+            terminal.reiniciar();
+        }
+        terminal.fechar();
+    }
 
+    private static void fluxoJogo() throws InterruptedException {
         latchInicio.await();
-        Platform.runLater(() -> terminal.iniciarJogo());
+        menu = false;
+        terminal.iniciarJogo();
         leitor = new Leitor(terminal);
         jogador = new Jogador(PESO_MAXIMO);
         jogador.setLocalAtual(mapa.getInicio());
 
         //terminal.imprimirTexto("Bem Vindo!\n");
         terminal.imprimirTexto(linguagem.getTextoFormatado(jogador.getLocalAtual().descricaoCompleta())+"\n");
-        boolean saindo = false;
 
-        while(!saindo) {
+
+        while(!saindo && !menu) {
             try {
                 Comando comando = leitor.proximoComando(linguagem);
-                saindo = processarComando(comando);
+                processarComando(comando);
             } catch(IllegalArgumentException e) {
                 terminal.imprimirTexto(e.getMessage()+"\n");
             }
         }
     }
 
-    private static boolean processarComando(Comando comando){
+    private static void processarComando(Comando comando){
         ResultadoSimples resultado = comando.executar(jogador, mapa);
         terminal.imprimirTexto(linguagem.getTextoFormatado(resultado.getMensagem()) + "\n");
-        return false;
+    }
+
+    public static void sair(){
+        saindo = true;
+    }
+
+    public static void irMenu(){
+        menu = true;
+    }
+
+    public static void limpar(){
+        terminal.limpar();
     }
 
     public static void iniciarContexto(@NonNull String linguagemCodigo, @NonNull String mapaCodigo,

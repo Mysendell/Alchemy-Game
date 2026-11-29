@@ -8,4 +8,5 @@ public abstract class Tela extends Scene{
         super(root);
     }
     public abstract void imprimirTexto(String texto);
+    public abstract void limpar();
 }
