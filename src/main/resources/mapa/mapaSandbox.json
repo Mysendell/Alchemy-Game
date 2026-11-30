@@ -5,7 +5,7 @@
       "descricao": "salas.salaInicialTeste.desc",
       "nome": "salas.salaInicialTeste",
       "itens": [
-        "chavePrateada", "poteAcido"
+        "chavePrateada", "poteAcido", "madeira", "pedraDeFogo"
       ]
     },
     {
@@ -13,10 +13,10 @@
       "descricao": "salas.labTeste.desc",
       "nome": "salas.labTeste",
       "itens": [
-
+        "metalImpuro"
       ],
       "objetos": [
-        "caldeiraoSandbox"
+        "CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste"
       ]
     }
   ],
@@ -27,7 +27,8 @@
       "descricao": "salas.portaLabTeste.desc",
       "aberta": false,
       "chave": "chavePrateada",
-      "componentes": []
+      "composto": [0,9,0,0,2],
+      "necessarios": ["composto.madeira","composto.metal"]
     }
   ],
 

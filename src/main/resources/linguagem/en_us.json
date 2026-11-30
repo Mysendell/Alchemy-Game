@@ -83,6 +83,8 @@
 
     "salas.itens": "This place has some items:",
     "salas.item": "This place has an item:",
+    "salas.objetos": "This place has some objects:",
+    "salas.objeto": "This place has an object:",
     "salas.porta.fechada": "The door is locked",
     "salas.porta.aberta": "The door opens",
     "salas.porta.destruida": "The door falls to pieces",

@@ -12,7 +12,7 @@ public class PortaSimples implements ILocal{
     private String saida1Direcao, saida2Direcao;
     private boolean aberta;
     private final String codigo;
-    private CompostoAlquemico composto; //todo não está sendo recebido, eu quebrei algo?
+    private CompostoAlquemico composto;
     private CompostoAlquemico[] necessarios;
 
     public PortaSimples(Sala saida1, Sala saida2, String saida1Direcao, String saida2Direcao, String codigo) {
@@ -42,6 +42,9 @@ public class PortaSimples implements ILocal{
 
     @Override
     public ResultadoSimples usarItem(@NonNull Item item) {
+        if(aberta)
+            return new ResultadoSimples("!{salas.porta.aberta}!", true);
+
         if(item.getCodigo().equals(chave) && !aberta){
             aberta = true;
             return new ResultadoSimples("!{salas.porta.aberta}!", true);

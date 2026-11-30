@@ -52,7 +52,7 @@ public class Main {
                 Comando comando = leitor.proximoComando(linguagem);
                 processarComando(comando);
             } catch(IllegalArgumentException e) {
-                terminal.imprimirTexto(e.getMessage()+"\n");
+                terminal.imprimirTexto(linguagem.getTextoFormatado("!{"+e.getMessage()+"}!\n"));
             }
         }
     }

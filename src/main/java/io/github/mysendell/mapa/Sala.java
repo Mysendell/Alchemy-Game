@@ -54,7 +54,7 @@ public class Sala implements ILocal {
         else if (inventario.tamanho() == 1)
             descricaoCompleta.append("\n!{salas.item}!\n").append(inventario);
         if(!objetosMap.isEmpty()){
-            descricaoCompleta.append("\n!{sala.desc.objeto}!\n");
+            descricaoCompleta.append("\n!{salas.desc.objeto}!\n");
             for(Objeto objeto : objetosMap.values()){
                 descricaoCompleta.append(objeto.getNome()).append(" ");
             }

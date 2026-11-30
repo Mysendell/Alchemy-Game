@@ -41,5 +41,12 @@
     "descricao": "itens.metalImpuro.desc",
     "peso": 1,
     "composto": [1,3,2,2,2]
+  },
+  {
+    "codigo": "pedraDeFogo",
+    "nome": "itens.pedraDeFogo",
+    "descricao": "itens.pedraDeFogo.desc",
+    "peso": 0.5,
+    "composto": [0, 2, 0, 0, 2]
   }
 ]

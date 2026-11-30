@@ -48,13 +48,6 @@
       "cria":   [0,0,0,0,1],
       "remove": [0,2,0,0,0],
       "nome": "solidificacao"
-    },
-    {
-      "separa": [0,2,0,0,1],
-      "junta":  [0,0,0,0,0],
-      "cria":   [0,0,0,1,0],
-      "remove": [0,0,1,0,0],
-      "nome": "acido"
     }
   ],
   "compostos": [

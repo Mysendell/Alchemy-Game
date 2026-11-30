@@ -83,6 +83,8 @@
 
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
+    "salas.objetos": "Este local contém alguns objetos:",
+    "salas.objeto": "Este local contém um objeto:",
     "salas.porta.fechada": "A porta está trancada",
     "salas.porta.aberta": "A porta se abre",
     "salas.porta.destruida": "A porta cai aos pedaços",
