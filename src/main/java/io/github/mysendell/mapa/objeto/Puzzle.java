@@ -49,6 +49,10 @@ public abstract class Puzzle extends Objeto{
 
     @Override
     public String descricaoLonga(){
+        if(atual == null) {
+            atual = inicial.clone();
+            usosAtual = usos;
+        }
         StringBuilder desc = new StringBuilder(super.descricaoLonga());
         desc.append("\n!{puzzle.atual}!: ").append(atual);
         desc.append("\n!{puzzle.alvo}!: ");
@@ -75,10 +79,14 @@ public abstract class Puzzle extends Objeto{
         }
         if(completado)
             return new ResultadoSimples("!{resultado.puzzle.completo}!", false);
-        if(usosAtual-- > 0)
+        if(usosAtual > 0) {
+            if(item.getComposto() == null)
+                return new ResultadoSimples("resultado.alquimia.composto.falta", false);
+            usosAtual--;
             atual.adicionar(item.getComposto());
+        }
         else
-            new ResultadoSimples("!{resultado.puzzle.tentativasExcedidas}!", false);
+            return new ResultadoSimples("!{resultado.puzzle.tentativasExcedidas}!", false);
         if(completo()) {
             completado = true;
             return darRecompensa(mapa, jogador);

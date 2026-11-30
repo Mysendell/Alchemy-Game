@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.reflect.TypeToken;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
@@ -20,6 +21,8 @@ public abstract class Objeto {
     private String nome, descricao;
     private final String codigo;
     private final List<String> requerimentos;
+
+    protected static TypeToken<List<String>> requerimentosType = new TypeToken<>() {};
 
     public Objeto(String nome, String descricao, String codigo) {
         this.nome = nome;
@@ -37,7 +40,7 @@ public abstract class Objeto {
     abstract public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item);
 
     public String descricaoLonga(){
-        return descricao;
+        return "[!{"+codigo+"}!] !{"+ nome + "}!:\n!{" + descricao + "}!";
     }
 
     public String getDescricao() {
@@ -46,6 +49,10 @@ public abstract class Objeto {
 
     public String getNome() {
         return nome;
+    }
+
+    public String getCodigo() {
+        return codigo;
     }
 
     public static class ObjetoDeserializer implements JsonDeserializer<Objeto> {
@@ -62,8 +69,8 @@ public abstract class Objeto {
                 case "mesaTransmutacao" -> {
                     return context.deserialize(jsonObject, MesaTransmutacao.class);
                 }
-                case "CaixaPuzzle" -> {
-                    return context.deserialize(jsonObject, CaixaPuzzle.class);
+                case "ItemPuzzle" -> {
+                    return context.deserialize(jsonObject, ItemPuzzle.class);
                 }
                 case "PortaPuzzle" -> {
                     return context.deserialize(jsonObject, PortaPuzzle.class);
@@ -75,7 +82,7 @@ public abstract class Objeto {
                     return context.deserialize(jsonObject, Placa.class);
                 }
             }
-            return context.deserialize(jsonObject, Objeto.class);
+            return null;
         }
     }
 }

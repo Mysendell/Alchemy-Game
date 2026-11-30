@@ -7,6 +7,7 @@ import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import io.github.mysendell.ArquivoHelper;
 import io.github.mysendell.interacao.ComandosValidos;
+import io.github.mysendell.item.Item;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -124,6 +125,13 @@ public class Linguagem {
      */
     public @Nullable String getItem(@Nullable String chave){
         return itemsMap.get(tratarChave(chave));
+    }
+
+    public void addItemComposto(@NonNull Item item){
+        String codigoLower = item.getCodigo().toLowerCase();
+        String codigo = item.getCodigo();
+        itemsMap.put(codigoLower, codigo);
+        textosMap.put(codigo, codigoLower);
     }
 
     /**

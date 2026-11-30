@@ -6,10 +6,10 @@ import io.github.mysendell.jogador.Jogador;
 import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
 
-public class CaixaPuzzle extends Puzzle{
+public class ItemPuzzle extends Puzzle{
     private Item recompensa;
 
-    public CaixaPuzzle(String nome, String descricao, String codigo) {
+    public ItemPuzzle(String nome, String descricao, String codigo) {
         super(nome, descricao, codigo);
     }
 

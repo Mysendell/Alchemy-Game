@@ -154,7 +154,7 @@ public enum ComandosValidos {
             }
             if(inventario.adicionarItem(item)) {
                 jogador.getMochila().removeItem(item);
-                return new ResultadoSimples("resultado.inventario.sucesso", true);
+                return new ResultadoSimples("resultado.largar.sucesso", true);
             }
             else
                 return new ResultadoSimples("resultado.inventario.espaco", false);
@@ -173,7 +173,7 @@ public enum ComandosValidos {
 
             Sala sala = jogador.getLocalAtual();
             String parametroTraduzido = linguagem.getEntrada(parametrosSeparados[0]);
-            if(parametroTraduzido == null) return new ResultadoSimples("resultado.observar.falha", false);
+            if(parametroTraduzido == null) return new ResultadoSimples("resultado.usar.falha", false);
 
             Objeto objeto = sala.getObjeto(parametroTraduzido);
             if(objeto != null && parametrosSeparados.length == 1)
@@ -231,7 +231,7 @@ public enum ComandosValidos {
             StringBuilder ajuda = new StringBuilder();
             String[] comandos = Main.getLinguagem().getAllCommandos();
             for(String comando : comandos)
-                ajuda.append("!{").append(comando).append("}! |");
+                ajuda.append("!{").append(comando).append("}! | ");
             ajuda.deleteCharAt(ajuda.length()-1);
             return new ResultadoSimples(ajuda.toString(), true);
         }

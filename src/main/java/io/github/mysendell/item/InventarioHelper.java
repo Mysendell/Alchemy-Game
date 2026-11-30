@@ -13,11 +13,9 @@ public class InventarioHelper {
     public static Resultado<Item> getItem(Inventario inventario, String entrada, Linguagem linguagem){
         String itemCodigo = linguagem.getItem(entrada);
         Item item = inventario.getItem(itemCodigo);
-        if(item == null) {
-            item = Main.getItemControlador().getItem(entrada); // Items compostos
-            if(item == null)
-                return new Resultado<>("resultado.inventario.item.inexistente", false);
-        }
+        if(item == null)
+            return new Resultado<>("resultado.inventario.item.inexistente", false);
+
         return new Resultado<>("resultado.inventario.sucesso", true, item);
     }
     public static Resultado<ObjetoInventario> getObjetoInventario(Sala sala, String entrada, Linguagem linguagem){
@@ -42,6 +40,8 @@ public class InventarioHelper {
         }
         if(!mochila.adicionarItem(itemComposto))
             return new ResultadoSimples("!{resultado.inventario.espaco}!", false);
+        Main.getLinguagem().addItemComposto(itemComposto);
+        Main.getItemControlador().adicionarItem(itemComposto);
         return new ResultadoSimples("!{resultado.alquimia.criado}!", true);
     }
 }

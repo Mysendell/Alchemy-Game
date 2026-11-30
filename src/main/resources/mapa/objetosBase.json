@@ -22,7 +22,7 @@
     "nome": "objeto.mesaTransmutacaoTeste"
   },
   "PuzzleTeste": {
-    "tipo": "CaixaPuzzle",
+    "tipo": "ItemPuzzle",
     "codigo": "PuzzleTeste",
     "descricao": "objeto.PuzzleTeste.desc",
     "nome": "objeto.PuzzleTeste",
@@ -30,7 +30,7 @@
     "alvos": ["composto.planta"],
     "pureza": 1,
     "usos": 1,
-    "recompensa": "metalInpuro"
+    "recompensa": "metalImpuro"
   },
   "PurificarMetal": {
     "tipo": "ItemPuzzle",

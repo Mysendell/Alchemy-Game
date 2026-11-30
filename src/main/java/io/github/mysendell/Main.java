@@ -99,7 +99,8 @@ public class Main {
         }
 
         try {
-            mapa = new Mapa(mapaCodigo, objetosCodigo, itemControlador);
+            mapa = new Mapa();
+            mapa.inicializarMapa(mapaCodigo, objetosCodigo, itemControlador);
         } catch (IOException e) {
             terminal.imprimirTexto(linguagem.getTextoFormatado("erro.mapa"));
             return;

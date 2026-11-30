@@ -1,10 +1,20 @@
 package io.github.mysendell.mapa;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.annotations.JsonAdapter;
+import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CompostoAlquemico;
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Item;
 import org.jspecify.annotations.NonNull;
+
+import java.lang.reflect.Type;
+
+@JsonAdapter(PortaSimples.PortaSimplesDeserializer.class)
 
 public class PortaSimples implements ILocal{
     private String descricao, chave;
@@ -15,12 +25,13 @@ public class PortaSimples implements ILocal{
     private CompostoAlquemico composto;
     private CompostoAlquemico[] necessarios;
 
-    public PortaSimples(Sala saida1, Sala saida2, String saida1Direcao, String saida2Direcao, String codigo) {
-        this.saida1 = saida1;
-        this.saida2 = saida2;
-        this.saida1Direcao = saida1Direcao;
-        this.saida2Direcao = saida2Direcao;
+    public PortaSimples(String descricao, String chave, boolean aberta, String codigo, CompostoAlquemico composto, CompostoAlquemico[] necessarios) {
+        this.descricao = descricao;
+        this.chave = chave;
+        this.aberta = aberta;
         this.codigo = codigo;
+        this.composto = composto;
+        this.necessarios = necessarios;
     }
 
     @Override
@@ -86,5 +97,28 @@ public class PortaSimples implements ILocal{
         this.saida1 = saida1;
         this.saida2Direcao = saida2Direcao;
         this.saida2 = saida2;
+    }
+
+    public static class PortaSimplesDeserializer implements JsonDeserializer<PortaSimples> {
+        @Override
+        public PortaSimples deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+            if(json.isJsonPrimitive()){
+                return (PortaSimples) Main.getMapa().getLocal(json.getAsString());
+            }
+            JsonObject jsonObject = json.getAsJsonObject();
+            String codigo = jsonObject.get("codigo").getAsString();
+            String descricao = jsonObject.get("descricao").getAsString();
+            boolean aberto = jsonObject.get("aberta").getAsBoolean();
+            String chave = "";
+            if(jsonObject.has("chave"))
+                chave = jsonObject.get("chave").getAsString();
+            CompostoAlquemico composto = Main.getAlquimiaControlador().getComposto("composto.vazio");
+            if(jsonObject.has("composto"))
+                composto = context.deserialize(jsonObject.get("composto"), CompostoAlquemico.class);
+            CompostoAlquemico[] necessarios = null;
+            if(jsonObject.has("necessarios"))
+                necessarios = context.deserialize(jsonObject.get("necessarios"), CompostoAlquemico[].class);
+            return new PortaSimples(descricao, chave, aberto, codigo, composto, necessarios);
+        }
     }
 }

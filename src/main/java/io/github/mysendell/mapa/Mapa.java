@@ -38,17 +38,12 @@ public class Mapa {
     private final String bidirecionalKey = "bidirecional";
     private final String portaKey = "porta";
 
-
-    public Mapa(ItemControlador itemControlador) throws IOException, InvalidMapException {
+    public void inicializarMapa(ItemControlador itemControlador) throws IOException, InvalidMapException {
         inicializarMapa("mapaBase", "objetosBase", itemControlador);
     }
 
-    public Mapa(String mapaString, ItemControlador itemControlador) throws IOException, InvalidMapException {
+    public void inicializarMapa(String mapaString, ItemControlador itemControlador) throws IOException, InvalidMapException {
         inicializarMapa(mapaString, "objetosBase", itemControlador);
-    }
-
-    public Mapa(String mapaString, String objetoString, ItemControlador itemControlador) throws IOException, InvalidMapException {
-        inicializarMapa(mapaString, objetoString, itemControlador);
     }
 
     /**
@@ -57,7 +52,7 @@ public class Mapa {
      * @param mapaString o nome do arquivo a ser carregado
      * @throws IOException caso o arquivo não exista
      */
-    private void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws IOException, InvalidMapException {
+    public void inicializarMapa(String mapaString, String objetoString, ItemControlador itemControlador) throws IOException, InvalidMapException {
         JsonReader readerMapa = ArquivoHelper.lerJson("/mapa/", mapaString + ".json");
         JsonObject mapaJson = JsonParser.parseReader(readerMapa).getAsJsonObject();
 
