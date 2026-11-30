@@ -5,6 +5,7 @@ import com.google.gson.annotations.JsonAdapter;
 import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CatalisadorAlquemico;
 import io.github.mysendell.alchemia.CompostoAlquemico;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Type;
 
@@ -74,11 +75,11 @@ public class Item {
         this.codigo = codigo;
     }
 
-    public CompostoAlquemico getComposto() {
+    public @Nullable CompostoAlquemico getComposto() {
         return composto;
     }
 
-    public CatalisadorAlquemico getCatalisador() {
+    public @Nullable CatalisadorAlquemico getCatalisador() {
         return catalisador;
     }
 

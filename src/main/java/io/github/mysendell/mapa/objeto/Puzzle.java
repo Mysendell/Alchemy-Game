@@ -11,7 +11,7 @@ public abstract class Puzzle extends Objeto{
     private CompostoAlquemico inicial;
     protected CompostoAlquemico atual;
     private CompostoAlquemico[] alvos;
-    private int pureza;
+    private double pureza;
     private int usos;
     private int usosAtual;
     private boolean completado = false;
@@ -60,9 +60,9 @@ public abstract class Puzzle extends Objeto{
             desc.append("\n\t").append(composto);
         desc.append("\n!{puzzle.pureza}!: ").append(pureza);
         if(completado)
-            desc.append("| !{resultado.puzzle.completo}!");
+            desc.append(" | !{resultado.puzzle.completo}!");
         else
-            desc.append("| !{resultado.puzzle.naoCompleto}!");
+            desc.append(" | !{resultado.puzzle.naoCompleto}!");
         return desc.toString();
     }
 

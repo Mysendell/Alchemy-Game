@@ -60,17 +60,19 @@ public class PortaSimples implements ILocal{
             aberta = true;
             return new ResultadoSimples("!{salas.porta.aberta}!", true);
         }
-        int[] temporario = composto.getElementos().clone();
-        composto.adicionar(item.getComposto());
-        for(CompostoAlquemico compostoNecessario : necessarios){
-            if(!composto.contem(compostoNecessario)) {
-                aberta = true;
-                return new ResultadoSimples("!{salas.porta.destruida}!", true);
+        if(item.getComposto() != null) {
+            int[] temporario = composto.getElementos().clone();
+            composto.adicionar(item.getComposto());
+            for (CompostoAlquemico compostoNecessario : necessarios) {
+                if (!composto.contem(compostoNecessario)) {
+                    aberta = true;
+                    return new ResultadoSimples("!{salas.porta.destruida}!", true);
+                }
             }
-        }
 
-        composto.clear();
-        composto.adicionar(temporario);
+            composto.clear();
+            composto.adicionar(temporario);
+        }
         return new ResultadoSimples("!{salas.porta.chaveErrada}!", false);
     }
 

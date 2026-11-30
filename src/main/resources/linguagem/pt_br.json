@@ -44,7 +44,7 @@
   },
   "objetos": {
     "alavanca": "alavancaAC",
-    "caldeirao": "caldeiraoTeste",
+    "caldeirao": "CaldeiraoTeste",
     "mesa": "mesaTransmutacaoTeste",
     "puzzle-planta": "PuzzleTeste",
     "puzzle-metal": "PurificarMetal",
@@ -66,6 +66,7 @@
     "resultado.largar.sucesso": "Você largou o item",
     "resultado.parametros.faltando": "Número insuficiente de parâmetros. Este comando espera: ",
     "resultado.usar.falha": "Parâmetro(s) desconhecido(s)",
+    "resultado.inventario.objeto.inexistente": "Objeto não encontrado",
 
 
     "resultado.puzzle.reiniciado": "Puzzle reiniciado.",

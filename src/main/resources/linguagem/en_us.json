@@ -44,7 +44,7 @@
   },
   "objetos": {
     "lever": "alavancaAC",
-    "cauldron": "caldeiraoTeste",
+    "cauldron": "CaldeiraoTeste",
     "table": "mesaTransmutacaoTeste",
     "puzzle-plant": "PuzzleTeste",
     "puzzle-metal": "PurificarMetal",
@@ -66,6 +66,8 @@
     "resultado.largar.sucesso": "You dropped the item",
     "resultado.parametros.faltando": "Too little parameters. This command needs: ",
     "resultado.usar.falha": "Unknown parameter(s)",
+    "resultado.inventario.objeto.inexistente": "Object not found",
+
 
     "resultado.puzzle.reiniciado": "Puzzle restarted.",
     "resultado.puzzle.adicionado": "Item added.",

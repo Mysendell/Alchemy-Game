@@ -231,8 +231,8 @@ public enum ComandosValidos {
             StringBuilder ajuda = new StringBuilder();
             String[] comandos = Main.getLinguagem().getAllCommandos();
             for(String comando : comandos)
-                ajuda.append("!{").append(comando).append("}! | ");
-            ajuda.deleteCharAt(ajuda.length()-1);
+                ajuda.append(comando).append(" | ");
+            ajuda.deleteCharAt(ajuda.length()-2);
             return new ResultadoSimples(ajuda.toString(), true);
         }
     };
