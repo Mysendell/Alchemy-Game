@@ -5,7 +5,7 @@
       "descricao": "salas.salaInicialTeste.desc",
       "nome": "salas.salaInicialTeste",
       "itens": [
-        "chavePrateada", "poteAcido", "pedraDeFogo", "madeira", "yakult"
+        "chavePrateada", "poteAcido", "pedraDeFogo", "madeira", "yakult", "nitrogenio"
       ]
     },
     {
@@ -13,7 +13,7 @@
       "descricao": "salas.labTeste.desc",
       "nome": "salas.labTeste",
       "itens": [
-        "plantaMorta", "mofo", "suaMae", "poteVazio", "cimento", "isqueiro"
+        "plantaMorta", "mofo", "suaMae", "poteVazio", "cimento", "isqueiro", "sangueMedusa"
       ],
       "objetos": [
         "CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste", "PurificarMetal", "SintetizarOuro"

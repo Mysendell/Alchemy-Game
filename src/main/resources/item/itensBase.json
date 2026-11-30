@@ -105,5 +105,19 @@
     "descricao": "itens.suaMae.desc",
     "peso": 100,
     "composto": "composto.pesado"
+  },
+  {
+    "codigo": "sangueMedusa",
+    "nome": "itens.sangueMedusa",
+    "descricao": "itens.sangueMedusa.desc",
+    "peso": 0.4,
+    "catalisador": "solidificacao"
+  },
+  {
+    "codigo": "nitrogenio",
+    "nome": "itens.nitrogenio",
+    "descricao": "itens.nitrogenio.desc",
+    "peso": 1,
+    "catalisador": "refrigeramento"
   }
 ]

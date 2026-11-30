@@ -38,9 +38,11 @@
     "lghtr": "isqueiro",
     "cmnt": "cimento",
     "mpty-pt": "poteVazio",
-    "jnklr": "jonkler",
+    "yklt": "yakult",
     "gg": "ovo",
-    "mm": "suaMae"
+    "mm": "suaMae",
+    "ntrgn": "nitrogenio",
+    "mds-bld": "sangueMedusa"
   },
   "objetos": {
     "lever": "alavancaAC",
@@ -194,7 +196,7 @@
     "itens.plantaMorta": "Dead plant",
     "itens.plantaMorta.desc": "A dead plant",
     "itens.pedraDeFogo": "Fire stone",
-    "itens.pedraDeFogo.desc": "A hot stone, but not too hot as to burn you",
+    "itens.pedraDeFogo.desc": "A hot stone that even hurts to touch",
     "itens.madeira": "Wood",
     "itens.madeira.desc": "A piece of wood",
     "itens.mofo": "Mold",
@@ -215,6 +217,10 @@
     "itens.poteAcido.desc": "An acid pot",
     "itens.metalImpuro": "Impure metal",
     "itens.metalImpuro.desc": "Low quality metal",
+    "itens.nitrogenio": "Liquid nitrogen",
+    "itens.nitrogenio.desc": "Over a liter of liquid nitrogen",
+    "itens.sangueMedusa": "Medusa blood vial",
+    "itens.sangueMedusa.desc": "A catalyzer known for solidifying compounds",
 
     "objeto.alavancaAC.desc": "A wood and stone lever",
     "objeto.alavancaAC": "A lever made of wood and stone",

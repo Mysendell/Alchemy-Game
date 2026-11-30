@@ -40,7 +40,9 @@
     "pt-vz": "poteVazio",
     "yklt": "yakult",
     "ovo": "ovo",
-    "mae": "suaMae"
+    "mae": "suaMae",
+    "ntrgn": "nitrogenio",
+    "sng-mds": "sangueMedusa"
   },
   "objetos": {
     "alavanca": "alavancaAC",
@@ -194,7 +196,7 @@
     "itens.plantaMorta": "Planta morta",
     "itens.plantaMorta.desc": "Uma planta morta",
     "itens.pedraDeFogo": "Pedra de fogo",
-    "itens.pedraDeFogo.desc": "Uma pedra quente, mas que não chega a te queimar",
+    "itens.pedraDeFogo.desc": "Uma pedra quente que até dói de segurar",
     "itens.madeira": "Madeira",
     "itens.madeira.desc": "Um pedaço de madeira",
     "itens.mofo": "Mofo",
@@ -215,6 +217,10 @@
     "itens.poteAcido.desc": "Um pote de ácido",
     "itens.metalImpuro": "Metal impuro",
     "itens.metalImpuro.desc": "Metal de baixa qualidade",
+    "itens.nitrogenio": "Nitrogênio líquido",
+    "itens.nitrogenio.desc": "Mais de um litro de nitrogênio líquido",
+    "itens.sangueMedusa": "Frasco de sangue de Medusa",
+    "itens.sangueMedusa.desc": "Um catalisador conhecido por solidificar compostos",
 
 
     "objeto.alavancaAC.desc": "Uma alavanca de madeira e pedra",
