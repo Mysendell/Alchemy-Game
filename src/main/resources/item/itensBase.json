@@ -47,6 +47,64 @@
     "nome": "itens.pedraDeFogo",
     "descricao": "itens.pedraDeFogo.desc",
     "peso": 0.5,
-    "composto": [0, 2, 0, 0, 2]
+    "composto": [0, 2, 0, 0, 2],
+    "catalisador": "combustao"
+  },
+  {
+    "codigo": "plantaMorta",
+    "nome": "itens.plantaMorta",
+    "descricao": "itens.plantaMorta.desc",
+    "peso": 0.1,
+    "composto": "composto.plantaMorta"
+  },
+  {
+    "codigo": "mofo",
+    "nome": "itens.mofo",
+    "descricao": "itens.mofo.desc",
+    "peso": 0.1,
+    "catalisador": "decomposicao"
+  },
+  {
+    "codigo": "isqueiro",
+    "nome": "itens.isqueiro",
+    "descricao": "itens.isqueiro.desc",
+    "peso": 0.1,
+    "catalisador": "vaporizacao"
+  },
+  {
+    "codigo": "cimento",
+    "nome": "itens.cimento",
+    "descricao": "itens.cimento.desc",
+    "peso": 1,
+    "catalisador": "cimento"
+  },
+  {
+    "codigo": "poteVazio",
+    "nome": "itens.poteVazio",
+    "descricao": "itens.poteVazio.desc",
+    "peso": -2,
+    "catalisador": "sublimacao"
+  },
+  {
+    "codigo": "jonkler",
+    "nome": "itens.jonkler",
+    "descricao": "itens.jonkler.desc",
+    "peso": 0.1,
+    "catalisador": "revive"
+  },
+  {
+    "codigo": "ovo",
+    "nome": "itens.ovo",
+    "descricao": "itens.ovo.desc",
+    "peso": 0.1,
+    "composto": "composto.ovo"
+  },
+  {
+    "codigo": "suaMae",
+    "nome": "itens.suaMae",
+    "descricao": "itens.suaMae.desc",
+    "peso": 100,
+    "composto": "composto.pesado"
   }
+
 ]

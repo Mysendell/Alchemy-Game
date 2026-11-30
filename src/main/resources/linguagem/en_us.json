@@ -30,7 +30,8 @@
     "cd-pt": "poteAcido",
     "crr": "Corroe",
     "crr2": "Corroe2",
-    "wd": "madeira"
+    "wd": "madeira",
+    "fr-rck": "pedraDeFogo"
   },
   "objetos": {
     "lever": "alavancaAC",
@@ -164,16 +165,20 @@
     "itens.poteAcido.desc": "An acid pot",
 
     "objetos.alavancaAC.desc": "A wood and stone lever",
-    "objetos.alavancaAC": "Uma alavanca de madeira e pedra",
+    "objetos.alavancaAC": "A lever made of wood and stone",
     "objetos.alavancaAC.sucesso": "The door opens",
     "objetos.alavancaAC.falha": "You are not able to pull the lever",
-    "objetos.itens": "",
-    "objetos.item": "",
+    "objetos.itens": "This object has some items:",
+    "objetos.item": "This object has na item:",
+    "objetos.placa": "You read the sign",
 
     "misc.kilos": "Kg",
 
     "erro.desconhecido": "",
     "erro.comandoInvalido": "Invalid command",
-    "erro.mapa.formato": "Invalid map format"
+    "erro.mapa.formato": "Invalid map format",
+    "erro.alquimia": "Alchemy file not found",
+    "erro.item": "Items file not found",
+    "erro.mapa": "Map file not found"
   }
 }

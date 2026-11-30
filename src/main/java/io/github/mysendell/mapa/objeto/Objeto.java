@@ -71,6 +71,9 @@ public abstract class Objeto {
                 case "TestePuzzle" -> {
                     return context.deserialize(jsonObject, TestePuzzle.class);
                 }
+                case "Placa" -> {
+                    return context.deserialize(jsonObject, Placa.class);
+                }
             }
             return context.deserialize(jsonObject, Objeto.class);
         }

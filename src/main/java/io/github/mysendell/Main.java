@@ -87,24 +87,24 @@ public class Main {
         try {
             alquimiaControlador = new AlquimiaControlador(alquimiaCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Alquimia não encontrada");
+            terminal.imprimirTexto(linguagem.getTextoFormatado("erro.alquimia"));
             return;
         }
 
         try {
             itemControlador = new ItemControlador(itensCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Itens não encontrados");
+            terminal.imprimirTexto(linguagem.getTextoFormatado("erro.item"));
             return;
         }
 
         try {
             mapa = new Mapa(mapaCodigo, objetosCodigo, itemControlador);
         } catch (IOException e) {
-            terminal.imprimirTexto("Mapa não encontrado");
+            terminal.imprimirTexto(linguagem.getTextoFormatado("erro.mapa"));
             return;
         } catch (InvalidMapException e) {
-            terminal.imprimirTexto(e.getMessage());
+            terminal.imprimirTexto(linguagem.getTextoFormatado(e.getMessage()));
             return;
         }
         latchInicio.countDown();

@@ -37,7 +37,7 @@
     },
     {
       "separa": [0,0,0,0,0],
-      "junta":  [0,1,0,0,1],
+      "junta":  [0,0,0,0,1],
       "cria":   [0,0,1,0,0],
       "remove": [0,0,0,2,0],
       "nome": "refrigeramento"
@@ -46,14 +46,53 @@
       "separa": [0,1,0,0,0],
       "junta":  [0,0,0,0,0],
       "cria":   [0,0,0,0,1],
-      "remove": [0,2,0,0,0],
+      "remove": [0,0,1,0,0],
       "nome": "solidificacao"
+    },
+    {
+      "separa": [0,1,0,0,0],
+      "junta":  [0,1,0,0,0],
+      "cria":   [0,0,0,0,0],
+      "remove": [0,0,0,0,0],
+      "nome": "endurecimento"
+    },
+    {
+      "cria":   [1,0,0,0,0],
+      "remove": [-1,0,0,0,0],
+      "nome": "revive"
+    },
+    {
+      "cria":   [0,2,2,1,0],
+      "remove": [1,0,0,0,0],
+      "nome": "decomposicao"
+    },
+    {
+      "cria":   [0,0,0,2,0],
+      "remove": [0,0,1,0,0],
+      "nome": "vaporizacao"
+    },
+    {
+      "cria":   [0,0,0,1,2],
+      "remove": [0,0,1,1,0],
+      "nome": "sublimacao"
     }
   ],
   "compostos": [
     {
       "elementos": [1,1,1,0,0],
       "nome": "composto.planta"
+    },
+    {
+      "elementos": [-1,1,1,0,0],
+      "nome": "composto.plantaMorta"
+    },
+    {
+      "elementos": [2,1,1,0,0],
+      "nome": "composto.ovo"
+    },
+    {
+      "elementos": [1,1,1,0,2],
+      "nome": "composto.ovoFrito"
     },
     {
       "elementos": [1,3,0,0,0],
@@ -70,6 +109,10 @@
     {
       "elementos": [0,9,0,0,8],
       "nome": "composto.ouro"
+    },
+    {
+      "elementos": [50,50,50,50,50],
+      "nome": "composto.pesado"
     }
   ]
 }

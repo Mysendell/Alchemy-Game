@@ -27,9 +27,31 @@
     "descricao": "objeto.PuzzleTeste.desc",
     "nome": "objeto.PuzzleTeste",
     "inicial": "composto.vazio",
-    "alvos": ["composto.madeira"],
+    "alvos": ["composto.planta"],
     "pureza": 1,
     "usos": 1,
-    "recompensa": "Corroe"
+    "recompensa": "metalInpuro"
+  },
+  "PurificarMetal": {
+    "tipo": "ItemPuzzle",
+    "codigo": "PurificarMetal",
+    "descricao": "objeto.PurificarMetal.desc",
+    "nome": "objeto.PurificarMetal",
+    "inicial": "composto.vazio",
+    "alvos": ["composto.metal"],
+    "pureza": 0.8,
+    "usos": 1,
+    "recompensa": "ovo"
+  },
+  "SintetizarOuro": {
+    "tipo": "PortaPuzzle",
+    "codigo": "SintetizarOuro",
+    "descricao": "objeto.SintetizarOuro.desc",
+    "nome": "objeto.SintetizarOuro",
+    "inicial": "composto.vazio",
+    "alvos": ["composto.ouro"],
+    "pureza": 1,
+    "usos": 1,
+    "porta": "portaRecompensa"
   }
 }

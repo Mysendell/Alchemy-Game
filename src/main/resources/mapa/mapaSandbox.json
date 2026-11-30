@@ -5,7 +5,7 @@
       "descricao": "salas.salaInicialTeste.desc",
       "nome": "salas.salaInicialTeste",
       "itens": [
-        "chavePrateada", "poteAcido", "madeira", "pedraDeFogo"
+        "chavePrateada", "poteAcido", "pedraDeFogo"
       ]
     },
     {
@@ -13,10 +13,18 @@
       "descricao": "salas.labTeste.desc",
       "nome": "salas.labTeste",
       "itens": [
-        "metalImpuro"
+        "plantaMorta"
       ],
       "objetos": [
-        "CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste"
+        "CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste", "PurificarMetal", "SintetizarOuro"
+      ]
+    },
+    {
+      "codigo": "salaRecompensa",
+      "descricao": "salas.salaRecompensa.desc",
+      "nome": "salas.salaRecompensa",
+      "objetos": [
+        "placaRecompensa"
       ]
     }
   ],
@@ -29,6 +37,13 @@
       "chave": "chavePrateada",
       "composto": [0,9,0,0,2],
       "necessarios": ["composto.madeira","composto.metal"]
+    },
+    {
+      "codigo": "portaRecompensa",
+      "descricao": "salas.portaRecompensa.desc",
+      "aberta": false,
+      "composto": "composto.pesado",
+      "necessarios": ["composto.madeira","composto.metal"]
     }
   ],
 
@@ -40,6 +55,13 @@
         "direcaoVolta": "direcao.oeste",
         "para": "labTeste",
         "porta": "portaLabTeste"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.norte",
+        "direcaoVolta": "direcao.sul",
+        "para": "salaRecompensa",
+        "porta": "portaRecompensa"
       }
     ]
   },
