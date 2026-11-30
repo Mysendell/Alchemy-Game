@@ -1,6 +1,20 @@
 # Alchemy-Game
 
-[descrição do jogo]
+Você é um estudante de alquimia e precisa entregar um trabalho que você ainda não começou ainda hoje. Para formular a entrega, você deve pesquisar e experimentar usando itens adquiridos pela escola, e, além disso, sintetizar corretamente o composto.
+
+O jogo se passa em uma academia para alquimistas, com vários andares e corredores labirínticos, contendo acervos milenares e vastos jardins no qual é possível adquirir ingredientes. 
+
+Você terá que usar os conhecimentos adquiridos durante sua exploração para navegar o seu ambiente e finalizar a receita. 
+
+Abra portas, leia livros, encontre e faça novos caminhos para impressionar o seu professor com suas habilidades de alquimia medíocres. Mas, talvez, a próxima oportunidade está logo adiante. 
+
+Mecânicas: 
+
+- explorar a escola
+- inspecionar, coletar e usar itens
+- ler livros e notas
+- falar com npcs
+- fazer compostos de alquimia e usá-los de maneiras inexperadas
 
 ---
 
