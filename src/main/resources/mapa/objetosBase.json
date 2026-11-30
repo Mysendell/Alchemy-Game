@@ -11,7 +11,7 @@
   },
   "CaldeiraoTeste": {
     "tipo": "caldeirao",
-    "codigo": "caldeiraoTeste",
+    "codigo": "CaldeiraoTeste",
     "descricao": "objeto.caldeiraoTeste.desc",
     "nome": "objeto.caldeiraoTeste"
   },

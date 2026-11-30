@@ -76,7 +76,7 @@
     "nome": "itens.cimento",
     "descricao": "itens.cimento.desc",
     "peso": 1,
-    "catalisador": "cimento"
+    "catalisador": "endurecimento"
   },
   {
     "codigo": "poteVazio",

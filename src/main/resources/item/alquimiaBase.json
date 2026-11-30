@@ -37,15 +37,15 @@
     },
     {
       "separa": [0,0,0,0,0],
-      "junta":  [0,0,0,0,1],
-      "cria":   [0,0,1,0,0],
-      "remove": [0,0,0,2,0],
+      "junta":  [0,0,0,0,2],
+      "cria":   [0,0,0,0,0],
+      "remove": [0,0,1,2,0],
       "nome": "refrigeramento"
     },
     {
       "separa": [0,1,0,0,0],
       "junta":  [0,0,0,0,0],
-      "cria":   [0,0,0,0,1],
+      "cria":   [0,0,0,0,0],
       "remove": [0,0,1,0,0],
       "nome": "solidificacao"
     },
