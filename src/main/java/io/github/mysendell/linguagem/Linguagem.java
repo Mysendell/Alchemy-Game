@@ -12,6 +12,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -47,7 +50,11 @@ public class Linguagem {
      * @throws FileNotFoundException caso o {@code codigoLinguagem} seja invalido
      */
     public Linguagem(String codigoLinguagem) throws FileNotFoundException {
-        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "linguagem/"+codigoLinguagem + ".json").toString()));
+        InputStream inputStream = getClass().getResourceAsStream("/linguagem/" + codigoLinguagem + ".json");
+        if (inputStream == null) {
+            throw new FileNotFoundException("Arquivo de linguagem não encontrado no classpath: /linguagem/" + codigoLinguagem + ".json");
+        }
+        JsonReader reader = new JsonReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
         JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
         Gson gson = new Gson();
         // Lê os mapas do arquivo json
