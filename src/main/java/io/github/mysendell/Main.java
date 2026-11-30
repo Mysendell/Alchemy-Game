@@ -44,10 +44,15 @@ public class Main {
 
         while(!saindo) {
             terminal.imprimirTexto("> ");
-            Comando comando = leitor.proximoComando(linguagem);
-            Resultado resultado = processarComando(comando);
-            saindo = resultado.estaSaindo();
-            terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
+
+            try {
+                Comando comando = leitor.proximoComando(linguagem);
+                Resultado resultado = processarComando(comando);
+                saindo = resultado.estaSaindo();
+                terminal.imprimirTexto(linguagem.getTextoTratado(resultado.getMensagem()) + "\n");
+            } catch (IllegalArgumentException e){
+                terminal.imprimirTexto("Error, Comando inválido!\n");
+            }
 
         }
     }
