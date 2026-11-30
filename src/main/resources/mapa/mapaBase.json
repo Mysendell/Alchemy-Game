@@ -5,7 +5,14 @@
       "descricao": "salas.SalaADesc",
       "nome": "salas.SalaA",
       "tipo": 1,
-      "items": [
+      "items": [ 
+        {
+            "codigo": "Livro_de_alquimia",
+            "nome": "Livro de Alquimia",
+            "descricao": "Contém informações de como fazer cada alquimia, você precisa dele pra efetuá-las.",
+            "peso": 1   
+
+        } 
 
       ]
     },
