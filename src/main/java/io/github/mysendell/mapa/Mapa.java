@@ -2,10 +2,14 @@ package io.github.mysendell.mapa;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
+import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
 import org.jspecify.annotations.NonNull;
 
 import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.io.FileReader;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,6 +28,7 @@ public class Mapa {
     private ILocal inicio;
 
     private final String salasKey = "salas";
+    private final String itemsKey = "items";
     private final String tiposKey = "tipo";
     private final String inicioKey = "inicio";
     private final String transicoesKey = "transicoes";
@@ -44,7 +49,11 @@ public class Mapa {
      * @throws FileNotFoundException caso o arquivo não exista
      */
     private void inicializarMapa(String mapaString) throws FileNotFoundException {
-        JsonReader reader = new JsonReader(new FileReader(basePath.resolve( "mapa/"+mapaString + ".json").toString()));
+        InputStream inputStream = getClass().getResourceAsStream("/mapa/" + mapaString + ".json");
+        if (inputStream == null) {
+            throw new FileNotFoundException("Arquivo de mapa não encontrado no classpath: /mapa/" + mapaString + ".json");
+        }
+        JsonReader reader = new JsonReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
         JsonObject mapaJson = JsonParser.parseReader(reader).getAsJsonObject();
         JsonArray locaisJson = mapaJson.getAsJsonArray(salasKey);
         Gson gson = new Gson();
@@ -52,10 +61,16 @@ public class Mapa {
         // Instancia as salas
         for(JsonElement localJEl : locaisJson){
             JsonObject LocalJObj = localJEl.getAsJsonObject();
+            JsonArray itemsJson = LocalJObj.getAsJsonArray(itemsKey);
             switch (LocalJObj.get(tiposKey).getAsInt()){
                 case 1 -> {
                     Sala sala = gson.fromJson(LocalJObj, Sala.class);
                     adicionarLocal(sala);
+
+                    for(JsonElement itemsJEl : itemsJson){
+                        Item item = gson.fromJson(itemsJEl, Item.class);
+                        sala.getInventario().adicionarItem(item);
+                    }
                 }
             }
         }
@@ -85,7 +100,7 @@ public class Mapa {
         jogador.setLocalAtual(destino);
     }
 
-    /**
+    /**         
      * Adiciona um novo local ao mapa
      * @param local o local a ser adicionado
      */
