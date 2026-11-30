@@ -53,5 +53,11 @@
     "pureza": 1,
     "usos": 1,
     "porta": "portaRecompensa"
+  },
+  "placaRecompensa": {
+    "tipo": "Placa",
+    "codigo": "placaRecompensa",
+    "descricao": "objeto.placaRecompensa.desc",
+    "nome": "objeto.placaRecompensa"
   }
 }

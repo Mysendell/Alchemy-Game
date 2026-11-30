@@ -40,15 +40,18 @@ public class MesaTransmutacao extends ObjetoInventario{
         CompostoAlquemico op2 = catalisador.getRemove();
         if(compostoNovo == null)
             compostoNovo = lerInventario();
-        if(op1 == null || op2 == null)
+        if(op1 == null && op2 == null)
             return new ResultadoSimples("!{resultado.alquimia.catalisador.transmutacao}!", false);
 
-        ResultadoSimples resultado = compostoNovo.remover(op2);
-        if(!resultado.sucediu())
-            return resultado;
-        compostoNovo.adicionar(op1);
+        if(op2 != null) {
+            ResultadoSimples resultado = compostoNovo.remover(op2);
+            if (!resultado.sucediu())
+                return resultado;
+        }
+        if(op1 != null)
+            compostoNovo.adicionar(op1);
 
-        return new ResultadoSimples("!{resultado.alquimia.compost.adicionado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.composto.adicionado}!", true);
     }
 
     private CompostoAlquemico lerInventario(){

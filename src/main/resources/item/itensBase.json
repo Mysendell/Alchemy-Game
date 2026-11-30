@@ -86,9 +86,9 @@
     "catalisador": "sublimacao"
   },
   {
-    "codigo": "jonkler",
-    "nome": "itens.jonkler",
-    "descricao": "itens.jonkler.desc",
+    "codigo": "yakult",
+    "nome": "itens.yakult",
+    "descricao": "itens.yakult.desc",
     "peso": 0.1,
     "catalisador": "revive"
   },
@@ -106,5 +106,4 @@
     "peso": 100,
     "composto": "composto.pesado"
   }
-
 ]

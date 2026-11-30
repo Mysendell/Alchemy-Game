@@ -72,7 +72,7 @@ public class Caldeirao extends ObjetoInventario{
         if(catalisador.getCria() != null)
             resultado.adicionar(catalisador.getCria());
 
-        return new ResultadoSimples("!{resultado.alquimia.compost.adicionado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.composto.adicionado}!", true);
     }
 
     private ResultadoSimples realizarOperacao(@Nullable CompostoAlquemico operacao, CompostoAlquemico doador, @Nullable CompostoAlquemico receptor){
@@ -84,7 +84,7 @@ public class Caldeirao extends ObjetoInventario{
 
         if(receptor != null)
             receptor.adicionar(operacao);
-        return new ResultadoSimples("!{resultado.alquimia.compost.adicionado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.composto.adicionado}!", true);
     }
 
     private void atualizarSolido(){
