@@ -8,17 +8,17 @@ import io.github.mysendell.interacao.ResultadoSimples;
 import java.lang.reflect.Type;
 import java.util.Arrays;
 
-@JsonAdapter(CompostoAlchemico.CompostoAlchemicoDeserializer.class)
-public class CompostoAlchemico {
+@JsonAdapter(CompostoAlquemico.CompostoAlquemicoDeserializer.class)
+public class CompostoAlquemico {
     private int[] elementos;
     private String nome;
 
-    public CompostoAlchemico(int[] elementos, String nome) {
+    public CompostoAlquemico(int[] elementos, String nome) {
         this.elementos = elementos;
         this.nome = nome;
     }
 
-    public CompostoAlchemico(int[] elementos) {
+    public CompostoAlquemico(int[] elementos) {
         this.elementos = elementos;
     }
 
@@ -26,9 +26,9 @@ public class CompostoAlchemico {
         if(nome != null)
             return nome;
 
-        CompostoAlchemico alvo = null;
-        CompostoAlchemico[] compostos = Main.getAlchemiaControlador().getAllCompostos();
-        for(CompostoAlchemico composto: compostos){
+        CompostoAlquemico alvo = null;
+        CompostoAlquemico[] compostos = Main.getAlquimiaControlador().getAllCompostos();
+        for(CompostoAlquemico composto: compostos){
             if(this.contem(composto) && (alvo == null || composto.magnitude() > alvo.magnitude()))
                 alvo = composto;
         }
@@ -44,11 +44,11 @@ public class CompostoAlchemico {
         int[] temporario = elementos.clone();
         for(int i=0; i < length; i++){
             if(temporario[i] < elementosSecundarios[i] || temporario[i] * elementosSecundarios[i] < 0)
-                return new ResultadoSimples("!{resultado.alchemia.insuficiente}!", false);
+                return new ResultadoSimples("!{resultado.alquimia.insuficiente}!", false);
             temporario[i] -= elementosSecundarios[i];
         }
         elementos = temporario;
-        return new ResultadoSimples("!{resultado.alchemia.removido}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.removido}!", true);
     }
 
     public boolean contem(int[] elementosSecundarios){
@@ -93,22 +93,22 @@ public class CompostoAlchemico {
         }
     }
 
-    public int[] semelhancas(CompostoAlchemico compostoSecundario){
+    public int[] semelhancas(CompostoAlquemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         return semelhancas(elementosSecundario);
     }
 
-    public boolean contem(CompostoAlchemico compostoSecundario){
+    public boolean contem(CompostoAlquemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         return contem(elementosSecundario);
     }
 
-    public void adicionar(CompostoAlchemico compostoSecundario){
+    public void adicionar(CompostoAlquemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         adicionar(elementosSecundario);
     }
 
-    public ResultadoSimples remover(CompostoAlchemico compostoSecundario){
+    public ResultadoSimples remover(CompostoAlquemico compostoSecundario){
         int[] elementosSecundario = compostoSecundario.getElementos();
         return remover(elementosSecundario);
     }
@@ -117,8 +117,8 @@ public class CompostoAlchemico {
         return elementos;
     }
 
-    public CompostoAlchemico clone(){
-        return new CompostoAlchemico(elementos.clone(), nome);
+    public CompostoAlquemico clone(){
+        return new CompostoAlquemico(elementos.clone(), nome);
     }
 
     @Override
@@ -126,21 +126,21 @@ public class CompostoAlchemico {
         return Arrays.toString(elementos);
     }
 
-    public static class CompostoAlchemicoDeserializer implements JsonDeserializer<CompostoAlchemico> {
+    public static class CompostoAlquemicoDeserializer implements JsonDeserializer<CompostoAlquemico> {
         @Override
-        public CompostoAlchemico deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+        public CompostoAlquemico deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
             Gson gson = new Gson();
             if(json.isJsonArray()) {
                 int[] particulas = gson.fromJson(json, int[].class);
-                return new CompostoAlchemico(particulas);
+                return new CompostoAlquemico(particulas);
             }
             if(json.isJsonPrimitive()){
-                return Main.getAlchemiaControlador().getComposto(json.getAsString());
+                return Main.getAlquimiaControlador().getComposto(json.getAsString());
             }
             JsonObject jsonObject = json.getAsJsonObject();
             int[] particulas = gson.fromJson(jsonObject.get("elementos"), int[].class);
             String nome = jsonObject.get("nome").getAsString();
-            return new CompostoAlchemico(particulas, nome);
+            return new CompostoAlquemico(particulas, nome);
         }
     }
 }

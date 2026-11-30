@@ -63,23 +63,23 @@
     "puzzle.alvo": "Alvo",
     "puzzle.pureza": "Pureza",
 
-    "resultado.alchemia.insuficiente" : "",
-    "resultado.alchemia.removido" : "",
-    "resultado.alchemia.catalizador.falta": "",
-    "resultado.alchemia.catalizador.transmutacao": "",
-    "resultado.alchemia.catalizador.adicionado": "",
-    "resultado.alchemia.criado": "",
+    "resultado.alquimia.insuficiente" : "",
+    "resultado.alquimia.removido" : "",
+    "resultado.alquimia.catalisador.falta": "",
+    "resultado.alquimia.catalisador.transmutacao": "",
+    "resultado.alquimia.catalisador.adicionado": "",
+    "resultado.alquimia.criado": "",
     "composto.desconhecido": "",
     "composto.desc": "",
     "compost": "Composto",
     "caldeirao.resultado": "resultado",
     "caldeirao.dissolvido": "dissolvido",
     "caldeirao.solido": "solido",
-    "catalizador": "Catalizador",
-    "catalizador.separa": "Separa",
-    "catalizador.junta": "Junta",
-    "catalizador.remove": "Remove",
-    "catalizador.cria": "Cria",
+    "catalisador": "Catalisador",
+    "catalisador.separa": "Separa",
+    "catalisador.junta": "Junta",
+    "catalisador.remove": "Remove",
+    "catalisador.cria": "Cria",
 
     "salas.itens": "Este local contém alguns itens:",
     "salas.item": "Este local contém um item:",
@@ -170,6 +170,8 @@
 
     "misc.kilos": "Kg",
 
-    "erro.desconhecido": ""
+    "erro.desconhecido": "",
+    "erro.comandoInvalido": "Comando inválido",
+    "erro.mapa.formato": "Formato de mapa inválido"
   }
 }

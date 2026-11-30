@@ -13,7 +13,7 @@ public class TelaInicial extends Tela {
 
     public TelaInicial() {
         super(new ScrollPane());
-        String css = getClass().getResource("/css/alchemia.css").toExternalForm();
+        String css = getClass().getResource("/css/alquimia.css").toExternalForm();
         ScrollPane scrollPane = (ScrollPane) super.getRoot();
         scrollPane.getStylesheets().add(css);
         scrollPane.setFitToWidth(true);
@@ -52,16 +52,16 @@ public class TelaInicial extends Tela {
         objetos.getStyleClass().add("entrada");
         objetosLabel.getStyleClass().add("label");
 
-        TextField alchemia = new TextField("alchemiaBase");
-        Label alchemiaLabel = new Label("Alchemia:");
-        alchemiaLabel.setLabelFor(alchemia);
-        alchemia.getStyleClass().add("entrada");
-        alchemiaLabel.getStyleClass().add("label");
+        TextField alquimia = new TextField("alquimiaBase");
+        Label alquimiaLabel = new Label("Alquimia:");
+        alquimiaLabel.setLabelFor(alquimia);
+        alquimia.getStyleClass().add("entrada");
+        alquimiaLabel.getStyleClass().add("label");
 
         Button botaoJogar = new Button("JOGAR");
         botaoJogar.setOnAction((ActionEvent event) -> {
             Main.iniciarContexto(linguagem.getText(), mapa.getText(),
-                    itens.getText(), objetos.getText(), alchemia.getText());
+                    itens.getText(), objetos.getText(), alquimia.getText());
         });
 
         mensagemErro = new Label();
@@ -79,8 +79,8 @@ public class TelaInicial extends Tela {
         configuracoes.getChildren().add(itens);
         configuracoes.getChildren().add(objetosLabel);
         configuracoes.getChildren().add(objetos);
-        configuracoes.getChildren().add(alchemiaLabel);
-        configuracoes.getChildren().add(alchemia);
+        configuracoes.getChildren().add(alquimiaLabel);
+        configuracoes.getChildren().add(alquimia);
     }
 
     @Override

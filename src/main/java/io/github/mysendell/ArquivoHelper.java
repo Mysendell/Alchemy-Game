@@ -1,7 +1,6 @@
 package io.github.mysendell;
 
 import com.google.gson.stream.JsonReader;
-import org.jspecify.annotations.Nullable;
 
 import java.io.*;
 import java.net.URISyntaxException;

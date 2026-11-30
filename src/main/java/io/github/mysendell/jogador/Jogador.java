@@ -1,7 +1,6 @@
 package io.github.mysendell.jogador;
 
 import io.github.mysendell.item.Inventario;
-import io.github.mysendell.mapa.ILocal;
 import io.github.mysendell.mapa.Sala;
 
 /**

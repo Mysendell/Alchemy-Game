@@ -169,7 +169,7 @@ public class Linguagem {
         if(resultado == null) {
             resultado = textosMap.get(DESCONHECIDO);
             if (resultado == null)
-                resultado = "Error, texto desconhecido! "  + chave;
+                resultado = "Erro, texto desconhecido! "  + chave;
             else
                 resultado += chave;
         }

@@ -1,7 +1,7 @@
 package io.github.mysendell.item;
 
 import io.github.mysendell.Main;
-import io.github.mysendell.alchemia.CompostoAlchemico;
+import io.github.mysendell.alchemia.CompostoAlquemico;
 import io.github.mysendell.interacao.Resultado;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.linguagem.Linguagem;
@@ -31,10 +31,10 @@ public class InventarioHelper {
             return new Resultado<>("resultado.inventario.objeto.invalido", false);
     }
 
-    public static ResultadoSimples novoItemComposto(Inventario inventario, Inventario mochila, CompostoAlchemico compostoAlchemico){
+    public static ResultadoSimples novoItemComposto(Inventario inventario, Inventario mochila, CompostoAlquemico compostoAlquemico){
         String codigo = Main.getItemControlador().getCompostoId();
-        String nome = compostoAlchemico.getNome();
-        Item itemComposto = new Item(nome, "composto.desc", 1, codigo, compostoAlchemico, null);
+        String nome = compostoAlquemico.getNome();
+        Item itemComposto = new Item(nome, "composto.desc", 1, codigo, compostoAlquemico, null);
         for(Item item : inventario.getItens().values()){
             if(!mochila.adicionarItem(item))
                 return new ResultadoSimples("!{resultado.inventario.espaco}!", false);
@@ -42,6 +42,6 @@ public class InventarioHelper {
         }
         if(!mochila.adicionarItem(itemComposto))
             return new ResultadoSimples("!{resultado.inventario.espaco}!", false);
-        return new ResultadoSimples("!{resultado.alchemia.criado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.criado}!", true);
     }
 }

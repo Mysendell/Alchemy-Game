@@ -1,8 +1,8 @@
 package io.github.mysendell.mapa.objeto;
 
 import io.github.mysendell.Main;
-import io.github.mysendell.alchemia.CatalizadorAlchemico;
-import io.github.mysendell.alchemia.CompostoAlchemico;
+import io.github.mysendell.alchemia.CatalisadorAlquemico;
+import io.github.mysendell.alchemia.CompostoAlquemico;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.InventarioCaulderao;
 import io.github.mysendell.item.InventarioHelper;
@@ -13,18 +13,18 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class Caldeirao extends ObjetoInventario{
-    CompostoAlchemico resultado, dissolvido, solido;
+    CompostoAlquemico resultado, dissolvido, solido;
 
     public Caldeirao(String nome, String descricao, String codigo) {
         super(nome, descricao, codigo, new InventarioCaulderao());
-        resultado = Main.getAlchemiaControlador().getComposto("composto.vazio").clone();
+        resultado = Main.getAlquimiaControlador().getComposto("composto.vazio").clone();
         dissolvido = resultado.clone();
         solido = resultado.clone();
     }
 
     public Caldeirao() {
         super(null, null, null, new InventarioCaulderao());
-        resultado = Main.getAlchemiaControlador().getComposto("composto.vazio").clone();
+        resultado = Main.getAlquimiaControlador().getComposto("composto.vazio").clone();
         dissolvido = resultado.clone();
         solido = resultado.clone();
     }
@@ -43,24 +43,24 @@ public class Caldeirao extends ObjetoInventario{
     @Override
     public @NonNull ResultadoSimples usarItem(@NonNull Mapa mapa, @NonNull Jogador jogador, @NonNull Item item) {
         atualizarSolido();
-        CatalizadorAlchemico catalizador = item.getCatalizador();
-        if(catalizador == null)
-            return new ResultadoSimples("!{resultado.alchemia.catalizador.falta}!", false);
+        CatalisadorAlquemico catalisador = item.getCatalisador();
+        if(catalisador == null)
+            return new ResultadoSimples("!{resultado.alquimia.catalisador.falta}!", false);
 
-        CompostoAlchemico solidoCopia = solido.clone();
-        CompostoAlchemico dissolvidoCopia = dissolvido.clone();
-        CompostoAlchemico resultadoCopia = resultado.clone();
+        CompostoAlquemico solidoCopia = solido.clone();
+        CompostoAlquemico dissolvidoCopia = dissolvido.clone();
+        CompostoAlquemico resultadoCopia = resultado.clone();
 
         ResultadoSimples resultadoOperacao;
-        resultadoOperacao = realizarOperacao(catalizador.getSepara(), solidoCopia, dissolvidoCopia);
+        resultadoOperacao = realizarOperacao(catalisador.getSepara(), solidoCopia, dissolvidoCopia);
         if(!resultadoOperacao.sucediu()) return resultadoOperacao;
 
-        resultadoOperacao = realizarOperacao(catalizador.getJunta(), dissolvidoCopia, resultadoCopia);
+        resultadoOperacao = realizarOperacao(catalisador.getJunta(), dissolvidoCopia, resultadoCopia);
         if(!resultadoOperacao.sucediu()) return resultadoOperacao;
 
-        realizarOperacao(catalizador.getRemove(), solidoCopia, null);
+        realizarOperacao(catalisador.getRemove(), solidoCopia, null);
         if(!resultadoOperacao.sucediu()){
-            realizarOperacao(catalizador.getRemove(), dissolvidoCopia, null);
+            realizarOperacao(catalisador.getRemove(), dissolvidoCopia, null);
             if(!resultadoOperacao.sucediu())
                 return resultadoOperacao;
         }
@@ -69,13 +69,13 @@ public class Caldeirao extends ObjetoInventario{
         dissolvido = dissolvidoCopia;
         resultado = resultadoCopia;
 
-        if(catalizador.getCria() != null)
-            resultado.adicionar(catalizador.getCria());
+        if(catalisador.getCria() != null)
+            resultado.adicionar(catalisador.getCria());
 
-        return new ResultadoSimples("!{resultado.alchemia.compost.adicionado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.compost.adicionado}!", true);
     }
 
-    private ResultadoSimples realizarOperacao(@Nullable CompostoAlchemico operacao, CompostoAlchemico doador, @Nullable CompostoAlchemico receptor){
+    private ResultadoSimples realizarOperacao(@Nullable CompostoAlquemico operacao, CompostoAlquemico doador, @Nullable CompostoAlquemico receptor){
         if(operacao == null)
             return new ResultadoSimples(null, true);
         ResultadoSimples resultadoOperacao = doador.remover(operacao);
@@ -84,7 +84,7 @@ public class Caldeirao extends ObjetoInventario{
 
         if(receptor != null)
             receptor.adicionar(operacao);
-        return new ResultadoSimples("!{resultado.alchemia.compost.adicionado}!", true);
+        return new ResultadoSimples("!{resultado.alquimia.compost.adicionado}!", true);
     }
 
     private void atualizarSolido(){

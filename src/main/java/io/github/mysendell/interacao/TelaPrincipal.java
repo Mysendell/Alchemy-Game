@@ -17,7 +17,7 @@ public class TelaPrincipal extends Tela{ //todo fazer tela cheia
     public TelaPrincipal(){
         super(new VBox());
         VBox root = (VBox) super.getRoot();
-        String css = getClass().getResource("/css/alchemia.css").toExternalForm();
+        String css = getClass().getResource("/css/alquimia.css").toExternalForm();
         root.getStylesheets().add(css);
         root.getStyleClass().add("root");
 

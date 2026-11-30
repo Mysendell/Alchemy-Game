@@ -28,7 +28,7 @@ public class Leitor {
         ComandosValidos comando = linguagem.getComando(entradaSeparada[0]);
 
         if(comando == null)
-            throw new IllegalArgumentException("error.invalidCommand"); //TODO error melhor
+            throw new IllegalArgumentException("erro.comandoInvalido"); //TODO error melhor
 
         String parametros = entradaSeparada.length > 1 ? entradaSeparada[1] : null;
         if(parametros != null)

@@ -3,8 +3,8 @@ package io.github.mysendell.item;
 import com.google.gson.*;
 import com.google.gson.annotations.JsonAdapter;
 import io.github.mysendell.Main;
-import io.github.mysendell.alchemia.CatalizadorAlchemico;
-import io.github.mysendell.alchemia.CompostoAlchemico;
+import io.github.mysendell.alchemia.CatalisadorAlquemico;
+import io.github.mysendell.alchemia.CompostoAlquemico;
 
 import java.lang.reflect.Type;
 
@@ -17,16 +17,16 @@ public class Item {
     private String descricao;
     private double peso;
     private String codigo;
-    private CompostoAlchemico composto;
-    private CatalizadorAlchemico catalizador;
+    private CompostoAlquemico composto;
+    private CatalisadorAlquemico catalisador;
 
-    public Item(String nome, String descricao, double peso, String codigo, CompostoAlchemico composto, CatalizadorAlchemico catalizador) {
+    public Item(String nome, String descricao, double peso, String codigo, CompostoAlquemico composto, CatalisadorAlquemico catalisador) {
         this.nome = nome;
         this.descricao = descricao;
         this.peso = peso;
         this.codigo = codigo;
         this.composto = composto;
-        this.catalizador = catalizador;
+        this.catalisador = catalisador;
     }
 
     public String getNome() {
@@ -45,8 +45,8 @@ public class Item {
         StringBuilder desc = new StringBuilder(descricao());
         if(composto != null)
             desc.append("\n!{composto}!: ").append(composto);
-        if(catalizador != null)
-            desc.append("\n!{catalizador}!: ").append(catalizador);
+        if(catalisador != null)
+            desc.append("\n!{catalisador}!: ").append(catalisador);
         return desc.toString();
     }
 
@@ -74,12 +74,12 @@ public class Item {
         this.codigo = codigo;
     }
 
-    public CompostoAlchemico getComposto() {
+    public CompostoAlquemico getComposto() {
         return composto;
     }
 
-    public CatalizadorAlchemico getCatalizador() {
-        return catalizador;
+    public CatalisadorAlquemico getCatalisador() {
+        return catalisador;
     }
 
     public static class ItemDeserializer implements JsonDeserializer<Item> {
@@ -93,14 +93,14 @@ public class Item {
             String codigo = jsonObject.get("codigo").getAsString();
             String nome = jsonObject.get("nome").getAsString();
             String descricao = jsonObject.get("descricao").getAsString();
-            CatalizadorAlchemico catalizador = null;
-            if(jsonObject.has("catalizador"))
-                catalizador = context.deserialize(jsonObject.get("catalizador"), CatalizadorAlchemico.class);
+            CatalisadorAlquemico catalisador = null;
+            if(jsonObject.has("catalisador"))
+                catalisador = context.deserialize(jsonObject.get("catalisador"), CatalisadorAlquemico.class);
             double peso = jsonObject.get("peso").getAsDouble();
-            CompostoAlchemico compostoAlchemico = null;
+            CompostoAlquemico compostoAlquemico = null;
             if(jsonObject.has("composto"))
-                compostoAlchemico = gson.fromJson(jsonObject.get("composto"), CompostoAlchemico.class);
-            return new Item(nome, descricao, peso, codigo, compostoAlchemico, catalizador);
+                compostoAlquemico = gson.fromJson(jsonObject.get("composto"), CompostoAlquemico.class);
+            return new Item(nome, descricao, peso, codigo, compostoAlquemico, catalisador);
         }
     }
 }

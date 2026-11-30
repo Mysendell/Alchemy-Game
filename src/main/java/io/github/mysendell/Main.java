@@ -1,6 +1,6 @@
 package io.github.mysendell;
 
-import io.github.mysendell.alchemia.AlchemiaControlador;
+import io.github.mysendell.alchemia.AlquimiaControlador;
 import io.github.mysendell.interacao.*;
 import io.github.mysendell.item.ItemControlador;
 import io.github.mysendell.jogador.Jogador;
@@ -17,7 +17,7 @@ public class Main {
     private static Leitor leitor;
     private static Mapa mapa;
     private static ItemControlador itemControlador;
-    private static AlchemiaControlador alchemiaControlador;
+    private static AlquimiaControlador alquimiaControlador;
     private static Jogador jogador;
     private static Linguagem linguagem;
     private static final double PESO_MAXIMO = 50.0;
@@ -76,7 +76,7 @@ public class Main {
 
     public static void iniciarContexto(@NonNull String linguagemCodigo, @NonNull String mapaCodigo,
                                        @NonNull String itensCodigo, @NonNull String objetosCodigo,
-                                       @NonNull String alchemiaCodigo){
+                                       @NonNull String alquimiaCodigo){
         try {
             linguagem = new Linguagem(linguagemCodigo);
         } catch (IOException e) {
@@ -85,23 +85,23 @@ public class Main {
         }
 
         try {
-            alchemiaControlador = new AlchemiaControlador(alchemiaCodigo);
+            alquimiaControlador = new AlquimiaControlador(alquimiaCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Alchemia nao encontrada");
+            terminal.imprimirTexto("Alquimia não encontrada");
             return;
         }
 
         try {
             itemControlador = new ItemControlador(itensCodigo);
         } catch (IOException e) {
-            terminal.imprimirTexto("Itens nao encontrados");
+            terminal.imprimirTexto("Itens não encontrados");
             return;
         }
 
         try {
             mapa = new Mapa(mapaCodigo, objetosCodigo, itemControlador);
         } catch (IOException e) {
-            terminal.imprimirTexto("Mapa nao encontrada");
+            terminal.imprimirTexto("Mapa não encontrado");
             return;
         } catch (InvalidMapException e) {
             terminal.imprimirTexto(e.getMessage());
@@ -124,8 +124,8 @@ public class Main {
         return linguagem;
     }
 
-    public static AlchemiaControlador getAlchemiaControlador() {
-        return alchemiaControlador;
+    public static AlquimiaControlador getAlquimiaControlador() {
+        return alquimiaControlador;
     }
 
     public static ItemControlador getItemControlador() {

@@ -1,6 +1,6 @@
 package io.github.mysendell.mapa.objeto;
 
-import io.github.mysendell.alchemia.CompostoAlchemico;
+import io.github.mysendell.alchemia.CompostoAlquemico;
 import io.github.mysendell.interacao.ResultadoSimples;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
@@ -8,9 +8,9 @@ import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
 
 public abstract class Puzzle extends Objeto{
-    private CompostoAlchemico inicial;
-    protected CompostoAlchemico atual;
-    private CompostoAlchemico[] alvos;
+    private CompostoAlquemico inicial;
+    protected CompostoAlquemico atual;
+    private CompostoAlquemico[] alvos;
     private int pureza;
     private int usos;
     private int usosAtual;
@@ -37,7 +37,7 @@ public abstract class Puzzle extends Objeto{
     }
 
     public boolean completo(){
-        for(CompostoAlchemico alvo : alvos){
+        for(CompostoAlquemico alvo : alvos){
             if(atual.contem(alvo)){
                 double variacao = (double) alvo.magnitude() / atual.magnitude();
                 if(pureza <= variacao)
@@ -52,7 +52,7 @@ public abstract class Puzzle extends Objeto{
         StringBuilder desc = new StringBuilder(super.descricaoLonga());
         desc.append("\n!{puzzle.atual}!: ").append(atual);
         desc.append("\n!{puzzle.alvo}!: ");
-        for(CompostoAlchemico composto : alvos)
+        for(CompostoAlquemico composto : alvos)
             desc.append("\n\t").append(composto);
         desc.append("\n!{puzzle.pureza}!: ").append(pureza);
         if(completado)
