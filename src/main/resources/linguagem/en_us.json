@@ -69,6 +69,7 @@
     "resultado.parametros.faltando": "Too little parameters. This command needs: ",
     "resultado.usar.falha": "Unknown parameter(s)",
     "resultado.inventario.objeto.inexistente": "Object not found",
+    "resultado.saindo": "Closing...",
 
 
     "resultado.puzzle.reiniciado": "Puzzle restarted.",

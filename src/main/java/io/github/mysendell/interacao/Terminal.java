@@ -1,6 +1,8 @@
 package io.github.mysendell.interacao;
 
 
+import io.github.mysendell.Main;
+
 import java.util.Scanner;
 
 /**
@@ -12,6 +14,7 @@ public class Terminal implements ITerminal{
 
     public Terminal() {
         scanner = new Scanner(System.in);
+        Main.iniciarContexto("pt_br", "mapaBase", "itensBase", "objetosBase", "alquimiaBase");
     }
 
     public void imprimirTexto(String texto){
@@ -24,7 +27,6 @@ public class Terminal implements ITerminal{
 
     @Override
     public void iniciarJogo() {
-
     }
 
     @Override
@@ -34,7 +36,7 @@ public class Terminal implements ITerminal{
 
     @Override
     public void fechar() {
-
+        Main.sair();
     }
 
     @Override

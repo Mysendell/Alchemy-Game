@@ -26,7 +26,7 @@ public class Main {
     private static boolean menu = true;
 
     public static void main(String[] args) throws InterruptedException {
-        terminal = new Janela();
+        terminal = new Terminal();
         while(menu){
             fluxoJogo();
             latchInicio = new CountDownLatch(1);

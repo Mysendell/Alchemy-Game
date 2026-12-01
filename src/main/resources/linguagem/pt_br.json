@@ -69,6 +69,7 @@
     "resultado.parametros.faltando": "Número insuficiente de parâmetros. Este comando espera: ",
     "resultado.usar.falha": "Parâmetro(s) desconhecido(s)",
     "resultado.inventario.objeto.inexistente": "Objeto não encontrado",
+    "resultado.saindo": "Saindo...",
 
 
     "resultado.puzzle.reiniciado": "Puzzle reiniciado.",
