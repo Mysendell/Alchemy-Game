@@ -1,5 +1,7 @@
 package io.github.mysendell.interacao;
 
+import io.github.mysendell.jogador.Jogador;
+import io.github.mysendell.mapa.Mapa;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -36,7 +38,7 @@ public class Comando {
      * @see ComandosValidos
      * @see Resultado
      */
-    public Resultado executar(){
-        return comandoPrincipal.executar(parametros);
+    public ResultadoSimples executar(Jogador jogador, Mapa mapa){
+        return comandoPrincipal.executar(parametros, jogador, mapa);
     }
 }

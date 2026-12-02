@@ -1,0 +1,63 @@
+{
+  "alavancaAC": {
+    "tipo": "alavanca",
+    "codigo": "alavancaAC",
+    "descricao": "objeto.alavancaAC.desc",
+    "nome": "objeto.alavancaAC",
+    "abre": "portaAC",
+    "requerimentos": ["luvaCouro"],
+    "sucesso": "objeto.alavancaAC.sucesso",
+    "falha": "objeto.alavancaAC.falha"
+  },
+  "CaldeiraoTeste": {
+    "tipo": "caldeirao",
+    "codigo": "CaldeiraoTeste",
+    "descricao": "objeto.caldeiraoTeste.desc",
+    "nome": "objeto.caldeiraoTeste"
+  },
+  "mesaTransmutacaoTeste": {
+    "tipo": "mesaTransmutacao",
+    "codigo": "mesaTransmutacaoTeste",
+    "descricao": "objeto.mesaTransmutacaoTeste.desc",
+    "nome": "objeto.mesaTransmutacaoTeste"
+  },
+  "PuzzleTeste": {
+    "tipo": "ItemPuzzle",
+    "codigo": "PuzzleTeste",
+    "descricao": "objeto.PuzzleTeste.desc",
+    "nome": "objeto.PuzzleTeste",
+    "inicial": "composto.vazio",
+    "alvos": ["composto.planta"],
+    "pureza": 1,
+    "usos": 1,
+    "recompensa": "metalImpuro"
+  },
+  "PurificarMetal": {
+    "tipo": "ItemPuzzle",
+    "codigo": "PurificarMetal",
+    "descricao": "objeto.PurificarMetal.desc",
+    "nome": "objeto.PurificarMetal",
+    "inicial": "composto.vazio",
+    "alvos": ["composto.metal"],
+    "pureza": 0.8,
+    "usos": 1,
+    "recompensa": "ovo"
+  },
+  "SintetizarOuro": {
+    "tipo": "PortaPuzzle",
+    "codigo": "SintetizarOuro",
+    "descricao": "objeto.SintetizarOuro.desc",
+    "nome": "objeto.SintetizarOuro",
+    "inicial": "composto.vazio",
+    "alvos": ["composto.ouro"],
+    "pureza": 1,
+    "usos": 1,
+    "porta": "portaRecompensa"
+  },
+  "placaRecompensa": {
+    "tipo": "Placa",
+    "codigo": "placaRecompensa",
+    "descricao": "objeto.placaRecompensa.desc",
+    "nome": "objeto.placaRecompensa"
+  }
+}

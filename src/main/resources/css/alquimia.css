@@ -1,0 +1,63 @@
+
+
+.root{
+    -background: #131313;
+    -foreground: #171b39;
+    -text: white;
+    -fx-background-color: -background;
+    -fx-alignment: center;
+    -fx-padding: 0.9em;
+    -fx-spacing: 1em;
+    -fx-font-size: 2em;
+}
+#configuracoes{
+    -fx-alignment: center-left;
+    -fx-max-width: 20em;
+}
+.entrada{
+    -fx-text-fill: -text;
+    -fx-background-color: -foreground;
+    -fx-border-radius: 3;
+}
+.label{
+    -fx-text-fill: -text;
+}
+.button{
+    -fx-background-color: -foreground;
+    -fx-text-fill: -text;
+    -fx-border-color: -text;
+    -fx-border-radius: 6;
+}
+.historico{
+    -fx-text-fill: -text;
+    -fx-background-color: transparent;
+}
+.historico .content,
+.historico .scroll-pane,
+.historico .scroll-pane .viewport{
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical{
+    -fx-background-color: -foreground;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb{
+    -fx-background-color: -text;
+}
+
+.scroll-pane .scroll-bar:vertical{
+    -fx-background-color: -foreground;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb{
+    -fx-background-color: -text;
+}
+
+.scroll-pane .scroll-bar:vertical{
+    -fx-background-color: -foreground;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb{
+    -fx-background-color: -text;
+}

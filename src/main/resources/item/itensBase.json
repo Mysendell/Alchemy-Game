@@ -1,0 +1,123 @@
+[
+  {
+    "codigo": "chavePrateada",
+    "nome": "itens.chavePrateada",
+    "descricao": "itens.chavePrateada.desc",
+    "peso": 0.01,
+    "composto": [0,2,0,0,2]
+  },
+  {
+    "codigo": "chaveDourada",
+    "nome": "itens.chaveDourada",
+    "descricao": "itens.chaveDourada.desc",
+    "peso": 0.02,
+    "composto": [0,2,0,0,3]
+  },
+  {
+    "codigo": "luvaCouro",
+    "nome": "itens.luvaCouro",
+    "descricao": "itens.luvaCouro.desc",
+    "peso": 0.02,
+    "composto": [0,0,0,0,0]
+  },
+  {
+    "codigo": "madeira",
+    "nome": "itens.madeira",
+    "descricao": "itens.madeira.desc",
+    "peso": 0.02,
+    "composto": [1,3,0,0,0]
+  },
+  {
+    "codigo": "poteAcido",
+    "nome": "itens.poteAcido",
+    "descricao": "itens.poteAcido.desc",
+    "peso": 0.5,
+    "composto": [-1,-1,0,0,0],
+    "catalisador": "acido"
+  },
+  {
+    "codigo": "metalImpuro",
+    "nome": "itens.metalImpuro",
+    "descricao": "itens.metalImpuro.desc",
+    "peso": 1,
+    "composto": [1,3,2,2,2]
+  },
+  {
+    "codigo": "pedraDeFogo",
+    "nome": "itens.pedraDeFogo",
+    "descricao": "itens.pedraDeFogo.desc",
+    "peso": 0.5,
+    "composto": [0, 2, 0, 0, 2],
+    "catalisador": "combustao"
+  },
+  {
+    "codigo": "plantaMorta",
+    "nome": "itens.plantaMorta",
+    "descricao": "itens.plantaMorta.desc",
+    "peso": 0.1,
+    "composto": "composto.plantaMorta"
+  },
+  {
+    "codigo": "mofo",
+    "nome": "itens.mofo",
+    "descricao": "itens.mofo.desc",
+    "peso": 0.1,
+    "catalisador": "decomposicao"
+  },
+  {
+    "codigo": "isqueiro",
+    "nome": "itens.isqueiro",
+    "descricao": "itens.isqueiro.desc",
+    "peso": 0.1,
+    "catalisador": "vaporizacao"
+  },
+  {
+    "codigo": "cimento",
+    "nome": "itens.cimento",
+    "descricao": "itens.cimento.desc",
+    "peso": 1,
+    "catalisador": "endurecimento"
+  },
+  {
+    "codigo": "poteVazio",
+    "nome": "itens.poteVazio",
+    "descricao": "itens.poteVazio.desc",
+    "peso": -2,
+    "catalisador": "sublimacao"
+  },
+  {
+    "codigo": "yakult",
+    "nome": "itens.yakult",
+    "descricao": "itens.yakult.desc",
+    "peso": 0.1,
+    "catalisador": "revive"
+  },
+  {
+    "codigo": "ovo",
+    "nome": "itens.ovo",
+    "descricao": "itens.ovo.desc",
+    "peso": 0.1,
+    "composto": "composto.ovo"
+  },
+  {
+    "codigo": "suaMae",
+    "nome": "itens.suaMae",
+    "descricao": "itens.suaMae.desc",
+    "peso": 100,
+    "composto": "composto.pesado"
+  },
+  {
+    "codigo": "sangueMedusa",
+    "nome": "itens.sangueMedusa",
+    "descricao": "itens.sangueMedusa.desc",
+    "peso": 0.4,
+    "catalisador": "solidificacao"
+  },
+  {
+    "codigo": "nitrogenio",
+    "nome": "itens.nitrogenio",
+    "descricao": "itens.nitrogenio.desc",
+    "peso": 1,
+    "catalisador": "refrigeramento"
+  }
+]

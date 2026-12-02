@@ -1,7 +1,9 @@
 package io.github.mysendell.mapa;
 
+import io.github.mysendell.interacao.Resultado;
+import io.github.mysendell.interacao.ResultadoSimples;
+import io.github.mysendell.item.Item;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Representa um local, seja um sala, corredor, porta
@@ -9,10 +11,9 @@ import org.jspecify.annotations.Nullable;
  * Todo local tem que possuir ao menos uma saida, descricao e codigo, podendo tambem estar fechada ou aberta
  */
 public interface ILocal {
-    ILocal getSaida(@Nullable String direcao);
-    void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala);
+    Resultado<Sala> acharSaida(@NonNull String direcao);
     boolean estaAberta();
-    String getDescricao();
     String getCodigo();
-    String getNome();
+    String descricaoCompleta();
+    ResultadoSimples usarItem(@NonNull Item item);
 }

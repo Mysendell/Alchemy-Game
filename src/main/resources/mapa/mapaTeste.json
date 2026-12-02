@@ -1,0 +1,459 @@
+{
+  "salas": [
+    {
+      "codigo": "entradaExterna",
+      "descricao": "salas.entradaExterna.desc",
+      "nome": "salas.entradaExterna",
+      "tipo": 1,
+      "itens": [
+        "chavePrateada"
+      ],
+      "objetos": ["alavancaAC"]
+    },
+    {
+      "codigo": "entradaInterna",
+      "descricao": "salas.entradaInterna.desc",
+      "nome": "salas.entradaInterna",
+      "tipo": 1,
+      "itens": [
+        "chaveDourada", "luvaCouro"
+      ]
+    },
+    {
+      "codigo": "quadra",
+      "descricao": "salas.quadra.desc",
+      "nome": "salas.quadra",
+      "tipo": 1
+    },
+    {
+      "codigo": "estabulo",
+      "descricao": "salas.estabulo.desc",
+      "nome": "salas.estabulo",
+      "tipo": 1
+    },
+    {
+      "codigo": "hall1",
+      "descricao": "salas.hall1.desc",
+      "nome": "salas.hall1",
+      "tipo": 1
+    },
+    {
+      "codigo": "escritorios",
+      "descricao": "salas.escritorios.desc",
+      "nome": "salas.escritorios",
+      "tipo": 1
+    },
+    {
+      "codigo": "banheiro1",
+      "descricao": "salas.banheiro1.desc",
+      "nome": "salas.banheiro1",
+      "tipo": 1
+    },
+    {
+      "codigo": "jardim",
+      "descricao": "salas.jardim.desc",
+      "nome": "salas.jardim",
+      "tipo": 1,
+      "itens": ["madeira"],
+      "objetos": ["CaldeiraoTeste", "mesaTransmutacaoTeste", "PuzzleTeste"]
+    },
+    {
+      "codigo": "labJardim",
+      "descricao": "salas.labJardim.desc",
+      "nome": "salas.labJardim",
+      "tipo": 1
+    },
+    {
+      "codigo": "hall2",
+      "descricao": "salas.hall2.desc",
+      "nome": "salas.hall2",
+      "tipo": 1
+    },
+    {
+      "codigo": "banheiro2",
+      "descricao": "salas.banheiro2.desc",
+      "nome": "salas.banheiro2",
+      "tipo": 1
+    },
+    {
+      "codigo": "enfermaria",
+      "descricao": "salas.enfermaria.desc",
+      "nome": "salas.enfermaria",
+      "tipo": 1
+    },
+    {
+      "codigo": "dormJogador",
+      "descricao": "salas.dormJogador.desc",
+      "nome": "salas.dormJogador",
+      "tipo": 1
+    },
+    {
+      "codigo": "cafeteria",
+      "descricao": "salas.cafeteria.desc",
+      "nome": "salas.cafeteria",
+      "tipo": 1
+    },
+    {
+      "codigo": "jogos",
+      "descricao": "salas.jogos.desc",
+      "nome": "salas.jogos",
+      "tipo": 1
+    },
+    {
+      "codigo": "banheiro3",
+      "descricao": "salas.banheiro3.desc",
+      "nome": "salas.banheiro3",
+      "tipo": 1
+    },
+    {
+      "codigo": "corredores3",
+      "descricao": "salas.corredores3.desc",
+      "nome": "salas.corredores3",
+      "tipo": 1
+    },
+    {
+      "codigo": "salasAula",
+      "descricao": "salas.salasAula.desc",
+      "nome": "salas.salasAula",
+      "tipo": 1
+    },
+    {
+      "codigo": "laboratorios",
+      "descricao": "salas.laboratorios.desc",
+      "nome": "salas.laboratorios",
+      "tipo": 1
+    },
+    {
+      "codigo": "biblioteca",
+      "descricao": "salas.biblioteca.desc",
+      "nome": "salas.biblioteca",
+      "tipo": 1
+    },
+    {
+      "codigo": "torres",
+      "descricao": "salas.torres.desc",
+      "nome": "salas.torres",
+      "tipo": 1
+    },
+    {
+      "codigo": "corrPorao",
+      "descricao": "salas.corrPorao.desc",
+      "nome": "salas.corrPorao",
+      "tipo": 1
+    },
+    {
+      "codigo": "estoque",
+      "descricao": "salas.estoque.desc",
+      "nome": "salas.estoque",
+      "tipo": 1
+    },
+    {
+      "codigo": "cavernas",
+      "descricao": "salas.cavernas.desc",
+      "nome": "salas.cavernas",
+      "tipo": 1
+    },
+    {
+      "codigo": "necromancia",
+      "descricao": "salas.necromancia.desc",
+      "nome": "salas.necromancia",
+      "tipo": 1
+    },
+    {
+      "codigo": "jardimSubterraneo",
+      "descricao": "salas.jardimSubterraneo.desc",
+      "nome": "salas.jardimSubterraneo",
+      "tipo": 1
+    },
+    {
+      "codigo": "auditorio",
+      "descricao": "salas.auditorio.desc",
+      "nome": "salas.auditorio",
+      "tipo": 1
+    },
+    {
+      "codigo": "dormitorios",
+      "descricao": "salas.dormitorios.desc",
+      "nome": "salas.dormitorios",
+      "tipo": 1
+    }
+  ],
+  "portas":[
+    {
+      "codigo": "portaEstabulo",
+      "descricao": "salas.portaEstabulo.desc",
+      "tipo": 2,
+      "aberta": false,
+      "chave": "chavePrateada"
+    },
+    {
+      "codigo": "portaQuadra",
+      "descricao": "salas.portaQuadra.desc",
+      "tipo": 2,
+      "aberta": false,
+      "chave": "chavePrateada"
+    },
+    {
+      "codigo": "escada1_2",
+      "descricao": "salas.escada1_2.desc",
+      "tipo": 2,
+      "aberta": true
+    },
+    {
+      "codigo": "escada1_porao",
+      "descricao": "salas.escada1_porao.desc",
+      "tipo": 2,
+      "aberta": true
+    },
+    {
+      "codigo": "escada2_3",
+      "descricao": "salas.escada2_3.desc",
+      "tipo": 2,
+      "aberta": true
+    },
+    {
+      "codigo": "escada3_4",
+      "descricao": "salas.escada3_4.desc",
+      "tipo": 2,
+      "aberta": true
+    },
+    {
+      "codigo": "escada4_5",
+      "descricao": "salas.escada4_5.desc",
+      "tipo": 2,
+      "aberta": false
+    },
+    {
+      "codigo": "escadaJardimPorao",
+      "descricao": "salas.escadaJardimPorao.desc",
+      "tipo": 2,
+      "aberta": false,
+      "composto": [2,9,0,0,2],
+      "necessarios": [[2,6,0,0,0], "composto.metal"]
+    }
+  ],
+
+
+
+
+
+
+
+
+
+
+  "transicoes": {
+    "entradaExterna": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "entradaInterna"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "quadra",
+        "porta": "portaQuadra"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.leste",
+        "direcaoVolta": "direcao.oeste",
+        "para": "estabulo",
+        "porta": "portaEstabulo"
+      }
+    ],
+    "entradaInterna": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "hall1"
+      }
+    ],
+    "hall1": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "banheiro1"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.cima",
+        "direcaoVolta": "direcao.baixo",
+        "para": "hall2",
+        "porta": "escada1_2"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.baixo",
+        "direcaoVolta": "direcao.cima",
+        "para": "corrPorao",
+        "porta": "escada1_porao"
+      }
+    ],
+    "quadra": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "jardim"
+      }
+    ],
+    "estabulo": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "jardim"
+      }
+    ],
+    "jardim": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.leste",
+        "direcaoVolta": "direcao.oeste",
+        "para": "labJardim"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.baixo",
+        "direcaoVolta": "direcao.cima",
+        "para": "jardimSubterraneo",
+        "porta": "escadaJardimPorao"
+      }
+    ],
+    "hall2": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "banheiro2"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.norte",
+        "direcaoVolta": "direcao.sul",
+        "para": "cafeteria"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "dormitorios"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.cima",
+        "direcaoVolta": "direcao.baixo",
+        "para": "corredores3",
+        "porta": "escada2_3"
+      }
+    ],
+    "cafeteria": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "jogos"
+      }
+    ],
+    "dormitorios": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "enfermaria"
+      }
+    ],
+    "corredores3": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.noroeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "laboratorios"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.nordeste",
+        "direcaoVolta": "direcao.oeste",
+        "para": "auditorio"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "salasAula"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "banheiro3"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.cima",
+        "direcaoVolta": "direcao.baixo",
+        "para": "biblioteca",
+        "porta": "escada3_4"
+      }
+    ],
+    "biblioteca": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.cima",
+        "direcaoVolta": "direcao.baixo",
+        "para": "torres"
+      }
+    ],
+    "corrPorao": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "estoque"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.norte",
+        "direcaoVolta": "direcao.sul",
+        "para": "cavernas"
+      },
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "necromancia"
+      }
+    ],
+    "necromancia": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.sul",
+        "direcaoVolta": "direcao.norte",
+        "para": "jardimSubterraneo"
+      }
+    ],
+    "dormJogador": [
+      {
+        "bidirecional": true,
+        "direcaoIda": "direcao.oeste",
+        "direcaoVolta": "direcao.leste",
+        "para": "dormitorios"
+      }
+    ]
+  },
+
+
+
+
+
+
+
+
+  "inicio": "jardim"
+}
