@@ -1,6 +1,10 @@
 # Alchemy-Game
 
-[descrição do jogo]
+Um jogo de puzzle e exploração customizável que se passa em um instituto de alquimia.
+
+IA generativa não foi usada de nenhuma forma neste projeto.
+
+O diagrama de classes pode ser encontrado em [diagramaAlchemia.png](diagramaAlchemia.png).
 
 ---
 

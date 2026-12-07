@@ -5,10 +5,10 @@ import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 
-public class InventarioCaulderao extends Inventario{
+public class InventarioCaldeirao extends Inventario{
     private final Map<String, Item> itensNovos;
 
-    public InventarioCaulderao() {
+    public InventarioCaldeirao() {
         super();
         this.itensNovos = new HashMap<>();
     }
@@ -19,6 +19,12 @@ public class InventarioCaulderao extends Inventario{
         return itensArray;
     }
 
+    /**
+     * Adiciona um item ao caldeirão.
+     * @param item o item a ser adicionado.
+     * @return true se foi possível adicionar o item.
+     */
+
     @Override
     public boolean adicionarItem(@NonNull Item item){
         boolean adicionado = super.adicionarItem(item);
@@ -26,6 +32,12 @@ public class InventarioCaulderao extends Inventario{
             itensNovos.put(item.getCodigo(), item);
         return adicionado;
     }
+
+    /**
+     * Remove um item do caldeirão.
+     * @param item o item a ser removido.
+     * @return true se foi possível remover o item.
+     */
 
     @Override
     public boolean removeItem(@NonNull Item item){

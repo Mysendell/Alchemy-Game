@@ -94,6 +94,14 @@ public class PortaSimples implements ILocal{
         return codigo;
     }
 
+    /**
+     * Define as salas nos dois lados da porta.
+     * @param saida1Direcao a direção da saída em relação à segunda sala.
+     * @param saida1 a primeira sala.
+     * @param saida2Direcao a direção da saída em relação à primeira sala.
+     * @param saida2 a segunda sala.
+     */
+
     public void setTransicoes(String saida1Direcao, Sala saida1, String saida2Direcao, Sala saida2){
         this.saida1Direcao = saida1Direcao;
         this.saida1 = saida1;

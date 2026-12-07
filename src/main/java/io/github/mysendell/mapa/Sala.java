@@ -39,13 +39,30 @@ public class Sala implements ILocal {
         inventario = new Inventario();
     }
 
+    /**
+     * Adiciona um {@code ILocal} associado a uma saída específica à sala.
+     * @param direcao direção em que a saída será adicionada.
+     * @param sala a sala ou porta que será adicionada à saída.
+     */
+
     public void adicionarSaida(@NonNull String direcao, @Nullable ILocal sala){
         saidas.put(direcao, sala);
     }
 
+    /**
+     * Adiciona um {@code Objeto} à sala.
+     * @param codigo código que deverá ser usado pelo jogador para se referir ao objeto.
+     * @param objeto o objeto a ser adicionado.
+     */
+
     public void adicionarObjeto(@NonNull String codigo, @Nullable Objeto objeto){
         objetosMap.put(codigo, objeto);
     }
+
+    /**
+     * Cria uma descrição textual da sala no seu estado atual.
+     * @return uma {@code String} contendo nome, descrição estática base, itens, objetos e saídas da sala, nessa ordem.
+     */
 
     public String descricaoCompleta(){
         StringBuilder descricaoCompleta = new StringBuilder("##!{" + nome + "}!##\n" + "!{" + descricao + "}!");
@@ -80,6 +97,12 @@ public class Sala implements ILocal {
     public ResultadoSimples usarItem(@NonNull Item item) {
         return new ResultadoSimples("!{salas.porta.semUso}!", false);
     }
+
+    /**
+     * Procura a sala associada a dada direção entre as saídas.
+     * @param direcao a direção que se deseja saber a saída.
+     * @return um {@code Resultado<Sala>} contendo a sala correspondente à saída, caso exista, ou contendo esta sala, caso contrário.
+     */
 
     public Resultado<Sala> acharSaida(@NonNull String direcao){
         ILocal local = saidas.get(direcao);

@@ -4,7 +4,7 @@ import io.github.mysendell.Main;
 import io.github.mysendell.alchemia.CatalisadorAlquemico;
 import io.github.mysendell.alchemia.CompostoAlquemico;
 import io.github.mysendell.interacao.ResultadoSimples;
-import io.github.mysendell.item.InventarioCaulderao;
+import io.github.mysendell.item.InventarioCaldeirao;
 import io.github.mysendell.item.InventarioHelper;
 import io.github.mysendell.item.Item;
 import io.github.mysendell.jogador.Jogador;
@@ -16,14 +16,14 @@ public class Caldeirao extends ObjetoInventario{
     CompostoAlquemico resultado, dissolvido, solido;
 
     public Caldeirao(String nome, String descricao, String codigo) {
-        super(nome, descricao, codigo, new InventarioCaulderao());
+        super(nome, descricao, codigo, new InventarioCaldeirao());
         resultado = Main.getAlquimiaControlador().getComposto("composto.vazio").clone();
         dissolvido = resultado.clone();
         solido = resultado.clone();
     }
 
     public Caldeirao() {
-        super(null, null, null, new InventarioCaulderao());
+        super(null, null, null, new InventarioCaldeirao());
         resultado = Main.getAlquimiaControlador().getComposto("composto.vazio").clone();
         dissolvido = resultado.clone();
         solido = resultado.clone();
@@ -88,7 +88,7 @@ public class Caldeirao extends ObjetoInventario{
     }
 
     private void atualizarSolido(){
-        for(Item item : ((InventarioCaulderao) inventario).getItensNovos())
+        for(Item item : ((InventarioCaldeirao) inventario).getItensNovos())
             solido.adicionar(item.getComposto());
     }
 
