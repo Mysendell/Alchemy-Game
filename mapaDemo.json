@@ -1,0 +1,20 @@
+{
+  "salas": [
+    {
+      "codigo": "salaRecompensa",
+      "descricao": "salas.salaRecompensa.desc",
+      "nome": "salas.salaRecompensa",
+      "objetos": [
+        "placaRecompensa"
+      ]
+    }
+  ],
+
+  "portas": [
+  ],
+
+  "transicoes": {
+  },
+
+  "inicio": "salaRecompensa"
+}
